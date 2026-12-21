@@ -128,7 +128,7 @@ async function expectRecordCountHolds(page: Page, expected: number): Promise<voi
 /** What the init script below leaves on `window`, for the test to arm, read and release. */
 type OpenHold = { armed: boolean; held: number; release: () => void };
 
-type WindowWithOpenHold = Window & { cambiumOpenHold: OpenHold };
+type WindowWithOpenHold = Window & { unbrandedThemeOpenHold: OpenHold };
 
 /**
  * Lets a scenario park a save partway through, at the moment it opens the app's database.
@@ -163,7 +163,7 @@ async function installOpenHold(page: Page, databaseName: string): Promise<void> 
 			},
 		};
 
-		(window as unknown as WindowWithOpenHold).cambiumOpenHold = hold;
+		(window as unknown as WindowWithOpenHold).unbrandedThemeOpenHold = hold;
 
 		IDBFactory.prototype.open = function open(this: IDBFactory, ...args: [string, number?]) {
 			const request = realOpen.apply(this, args);
@@ -269,14 +269,16 @@ test('Remove during a held save leaves the list as the record will store it', as
 	await expect(rows).toHaveCount(2);
 
 	await page.evaluate(() => {
-		(window as unknown as WindowWithOpenHold).cambiumOpenHold.armed = true;
+		(window as unknown as WindowWithOpenHold).unbrandedThemeOpenHold.armed = true;
 	});
 
 	await page.getByRole('button', { name: 'Save these references' }).click();
 
 	// Without this, a save that never reached the open would pass having held nothing.
 	await expect
-		.poll(() => page.evaluate(() => (window as unknown as WindowWithOpenHold).cambiumOpenHold.held))
+		.poll(() =>
+			page.evaluate(() => (window as unknown as WindowWithOpenHold).unbrandedThemeOpenHold.held),
+		)
 		.toBeGreaterThan(0);
 
 	// `dispatchEvent` rather than `click`, because `click` waits for a disabled button to enable and
@@ -285,7 +287,7 @@ test('Remove during a held save leaves the list as the record will store it', as
 	await expect(rows).toHaveCount(2);
 
 	await page.evaluate(() => {
-		(window as unknown as WindowWithOpenHold).cambiumOpenHold.release();
+		(window as unknown as WindowWithOpenHold).unbrandedThemeOpenHold.release();
 	});
 
 	await expectSaved(page);

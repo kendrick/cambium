@@ -1,6 +1,6 @@
 # Demo Fixtures
 
-Eight reference images, each with the brand record Cambium generated from it. They are for the keyless demo in #40. Each image is in the set because it pushes the seed somewhere the others don't, so the demo shows the pipeline across different kinds of input.
+Eight reference images, each with the brand record unbranded-theme generated from it. They are for the keyless demo in #40. Each image is in the set because it pushes the seed somewhere the others don't, so the demo shows the pipeline across different kinds of input.
 
 Where each image came from, and its licence, is in [SOURCES.md](SOURCES.md).
 

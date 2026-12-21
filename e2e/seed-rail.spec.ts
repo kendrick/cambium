@@ -122,12 +122,12 @@ function buildRecordWithSeed(
 				ordinal: 1,
 				seed,
 				tokenSet: null,
-				provider: 'cambium-e2e-fixture',
-				model: 'cambium-e2e-fixture',
-				promptVersion: 'cambium-e2e-fixture',
+				provider: 'unbranded-theme-e2e-fixture',
+				model: 'unbranded-theme-e2e-fixture',
+				promptVersion: 'unbranded-theme-e2e-fixture',
 				rawResponse: 'raw model output held by the e2e fixture',
-				scaleEngine: 'cambium-oklch-1',
-				fontTable: { source: 'cambium-e2e-fixture', version: '1' },
+				scaleEngine: 'unbranded-theme-oklch-1',
+				fontTable: { source: 'unbranded-theme-e2e-fixture', version: '1' },
 				interpretation: 'balanced',
 				overrides: [],
 				// Every key colour starts pinned, the same as a freshly generated version: `saveGeneratedVersion`
@@ -1007,10 +1007,10 @@ test('setting a missing shadow character leaves every exported shadow value wher
 	// Provenance is the one thing Set should move: the shadow now names the field a person stated
 	// rather than inheriting the page surface's, which this seed traces to `neutralTemperature`.
 	expect(before.light.md!.$extensions).toMatchObject({
-		'com.cambium': { seedField: 'neutralTemperature' },
+		'com.unbranded.theme': { seedField: 'neutralTemperature' },
 	});
 	expect(after.light.md!.$extensions).toMatchObject({
-		'com.cambium': { provenance: 'derived', seedField: 'shadowCharacter' },
+		'com.unbranded.theme': { provenance: 'derived', seedField: 'shadowCharacter' },
 	});
 
 	const save = page.getByRole('button', { name: 'Save', exact: true });

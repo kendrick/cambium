@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { BrandRecordSchema, SCHEMA_VERSION } from './brand-record';
 import { type BrandSeed, BrandSeedSchema } from './brand-seed';
 import { createOklchScaleEngine } from './oklch-scale-engine';
-import { CAMBIUM_NAMESPACE, derived, invented, observed } from './provenance';
+import { UNBRANDED_THEME_NAMESPACE, derived, invented, observed } from './provenance';
 import { BALANCED } from './interpretation';
 import { defaultSeedPins } from './seed-pins';
 import { buildTokenSet } from './semantic-layer';
@@ -77,9 +77,9 @@ function tokenSetFor(seed: BrandSeed): TokenSet {
 	return buildTokenSet(generated.schemes, seed);
 }
 
-/** How many `com.cambium` payloads a serialized token set holds, which is what a strip would drop. */
+/** How many `com.unbranded.theme` payloads a serialized token set holds, which is what a strip would drop. */
 function countPayloads(json: string): number {
-	return json.match(/com\.cambium/g)?.length ?? 0;
+	return json.match(/com\.unbranded\.theme/g)?.length ?? 0;
 }
 
 /** The smallest record `BrandRecordSchema` accepts, wrapped around whatever token set it is given. */
@@ -107,8 +107,8 @@ function recordHolding(tokenSet: unknown) {
 				model: 'claude-opus-5',
 				promptVersion: 'seed-v4',
 				rawResponse: '{"keyColors":[{"proposedRole":"brand"}]}',
-				scaleEngine: 'cambium-oklch-1',
-				fontTable: { source: 'in-repo', version: 'cambium-curated-1' },
+				scaleEngine: 'unbranded-theme-oklch-1',
+				fontTable: { source: 'in-repo', version: 'unbranded-theme-curated-1' },
 				interpretation: 'balanced',
 				overrides: [],
 				pins: defaultSeedPins(STATED_SEED),
@@ -118,7 +118,7 @@ function recordHolding(tokenSet: unknown) {
 }
 
 /**
- * A namespace Cambium does not understand, shaped like the things most likely to be lost quietly:
+ * A namespace unbranded-theme does not understand, shaped like the things most likely to be lost quietly:
  * a nested object, an array, and a null.
  */
 const FOREIGN = {
@@ -142,7 +142,7 @@ const annotate = (layer: TokenSet['schemes']['light'] | TokenSet) => ({
  * `set` with a foreign namespace planted on the first brand step of whichever copies `on` names.
  *
  * The top level and `schemes.light` hold the same tokens twice, and a foreign tool has no way to
- * learn that, so annotating one copy is the ordinary outcome of walking a Cambium file.
+ * learn that, so annotating one copy is the ordinary outcome of walking a unbranded-theme file.
  */
 function plantForeign(set: TokenSet, on: 'top' | 'light' | 'both'): unknown {
 	const light =
@@ -168,7 +168,7 @@ function foreignBytes(token: unknown): string {
 function payloadOf(token: { $extensions: TokenExtensions } | undefined) {
 	if (!token) throw new Error('nothing at that token path');
 
-	return token.$extensions[CAMBIUM_NAMESPACE];
+	return token.$extensions[UNBRANDED_THEME_NAMESPACE];
 }
 
 /**
@@ -346,7 +346,7 @@ describe('token provenance', () => {
 	/**
 	 * The mirror's foreign-data policy, which is the surprising half of `checkMirroredLayers`.
 	 *
-	 * A tool walking a Cambium file cannot know the top level repeats `schemes.light`, so annotating
+	 * A tool walking a unbranded-theme file cannot know the top level repeats `schemes.light`, so annotating
 	 * one copy is the ordinary outcome and has to parse. Asserted on both sides: the annotated copy
 	 * keeps the bytes, and the copy nobody touched is left alone rather than back-filled.
 	 */
@@ -363,7 +363,7 @@ describe('token provenance', () => {
 	);
 
 	/**
-	 * The half of the mirror that did not move. Cambium's own payload describes one derivation, so
+	 * The half of the mirror that did not move. unbranded-theme's own payload describes one derivation, so
 	 * two copies disagreeing about it is corruption of data this pipeline wrote, and a value that
 	 * differs across the mirror still means two light themes from one file.
 	 */
@@ -378,7 +378,8 @@ describe('token provenance', () => {
 						{
 							...set.primitives.brand![0]!,
 							$extensions: {
-								[CAMBIUM_NAMESPACE]: invented('nothing reached this')[CAMBIUM_NAMESPACE],
+								[UNBRANDED_THEME_NAMESPACE]:
+									invented('nothing reached this')[UNBRANDED_THEME_NAMESPACE],
 							},
 						},
 						...set.primitives.brand!.slice(1),
@@ -459,9 +460,9 @@ describe('token provenance', () => {
  * downstream DTCG tool reads.
  */
 describe('the provenance builders', () => {
-	it('namespaces every payload under com.cambium and nothing else', () => {
+	it('namespaces every payload under com.unbranded.theme and nothing else', () => {
 		expect(Object.keys(observed('keyColors', 'places the brand key colour'))).toEqual([
-			CAMBIUM_NAMESPACE,
+			UNBRANDED_THEME_NAMESPACE,
 		]);
 	});
 
@@ -470,6 +471,6 @@ describe('the provenance builders', () => {
 		[derived('trackingFeel', 'shifts the whole scale by half a step'), 'derived', 'trackingFeel'],
 		[invented('the schema requires a modal layer and no seed measures one'), 'invented', null],
 	])('carries the seed field on %#', (built, provenance, seedField) => {
-		expect(built[CAMBIUM_NAMESPACE]).toMatchObject({ provenance, seedField });
+		expect(built[UNBRANDED_THEME_NAMESPACE]).toMatchObject({ provenance, seedField });
 	});
 });

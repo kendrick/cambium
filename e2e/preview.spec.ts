@@ -325,12 +325,12 @@ function buildRecord(): BrandRecord {
 				ordinal: 1,
 				seed: SEED,
 				tokenSet: null,
-				provider: 'cambium-e2e-fixture',
-				model: 'cambium-e2e-fixture',
-				promptVersion: 'cambium-e2e-fixture',
+				provider: 'unbranded-theme-e2e-fixture',
+				model: 'unbranded-theme-e2e-fixture',
+				promptVersion: 'unbranded-theme-e2e-fixture',
 				rawResponse: 'raw model output held by the e2e fixture',
-				scaleEngine: 'cambium-oklch-1',
-				fontTable: { source: 'cambium-e2e-fixture', version: '1' },
+				scaleEngine: 'unbranded-theme-oklch-1',
+				fontTable: { source: 'unbranded-theme-e2e-fixture', version: '1' },
 				interpretation: 'balanced',
 				overrides: [],
 				pins: defaultSeedPins(SEED),
@@ -630,7 +630,7 @@ test('overriding primary in the token list repaints the preview without a reload
 
 	// A navigation replaces `window`, so the marker surviving is the proof no reload happened.
 	await page.evaluate(() => {
-		(window as Window & { cambiumNoReload?: true }).cambiumNoReload = true;
+		(window as Window & { unbrandedThemeNoReload?: true }).unbrandedThemeNoReload = true;
 	});
 
 	await page.getByRole('button', { name: 'Edit semantic.primary', exact: true }).click();
@@ -641,7 +641,9 @@ test('overriding primary in the token list repaints the preview without a reload
 		.poll(() => action.evaluate((node) => getComputedStyle(node).backgroundColor))
 		.toBe(after);
 	expect(
-		await page.evaluate(() => (window as Window & { cambiumNoReload?: true }).cambiumNoReload),
+		await page.evaluate(
+			() => (window as Window & { unbrandedThemeNoReload?: true }).unbrandedThemeNoReload,
+		),
 	).toBe(true);
 });
 

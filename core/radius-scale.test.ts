@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { CAMBIUM_NAMESPACE } from './provenance';
+import { UNBRANDED_THEME_NAMESPACE } from './provenance';
 import { radiusScale } from './radius-scale';
 
 /**
@@ -106,7 +106,7 @@ describe('radiusScale', () => {
 		const { values } = radiusScale(soft);
 
 		STEPS.forEach((step) => {
-			expect(values[step]!.$extensions[CAMBIUM_NAMESPACE]).toMatchObject({
+			expect(values[step]!.$extensions[UNBRANDED_THEME_NAMESPACE]).toMatchObject({
 				provenance: 'derived',
 				seedField: 'radiusCharacter',
 			});
@@ -117,7 +117,7 @@ describe('radiusScale', () => {
 		const { values } = radiusScale(null);
 
 		STEPS.forEach((step) => {
-			expect(values[step]!.$extensions[CAMBIUM_NAMESPACE]).toMatchObject({
+			expect(values[step]!.$extensions[UNBRANDED_THEME_NAMESPACE]).toMatchObject({
 				provenance: 'invented',
 				seedField: null,
 			});

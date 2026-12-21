@@ -14,7 +14,7 @@ import { type Page, expect, test as base } from '@playwright/test';
  * file here, `scripts/serve-out.mjs` answers 404, and Chromium logs a failed resource load as a
  * console error, so every scenario would fail teardown on a request this harness made.
  */
-const BLANK_ORIGIN_PATH = '/__cambium-harness__/blank';
+const BLANK_ORIGIN_PATH = '/__unbranded-theme-harness__/blank';
 
 const BLANK_ORIGIN_GLOB = `**${BLANK_ORIGIN_PATH}`;
 

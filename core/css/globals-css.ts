@@ -44,7 +44,7 @@ const DEFAULT_PREFIX = 'cmb';
  *
  * Anything else is refused because nothing here has shown it safe. A space or a colon ends the
  * property name early for any CSS parser. A leading or trailing hyphen, or non-ASCII, would
- * probably parse, and nothing Cambium generates needs either.
+ * probably parse, and nothing unbranded-theme generates needs either.
  */
 const SOUND_PREFIX = /^[A-Za-z0-9_]+(?:-+[A-Za-z0-9_]+)*$/;
 
@@ -143,7 +143,7 @@ export function requireGeneratedVocabulary(tokenSet: TokenSet): void {
 	if (foreign.length === 0) return;
 
 	throw new Error(
-		`the CSS adapters export only the names Cambium generates, and this set carries ${foreign.join(', ')}; rename it to one the generator emits, or widen GENERATED_VOCABULARY deliberately`,
+		`the CSS adapters export only the names unbranded-theme generates, and this set carries ${foreign.join(', ')}; rename it to one the generator emits, or widen GENERATED_VOCABULARY deliberately`,
 	);
 }
 
@@ -487,7 +487,7 @@ function shadowDeclarations(scale: ShadowScale, naming: CssNaming): CssDeclarati
 /**
  * Every ramp step under its conventional number, plus the unnumbered brand alias.
  *
- * Cambium's ramps run 1 through 12 and the ecosystem this exports into runs 25 through 950, so a
+ * unbranded-theme's ramps run 1 through 12 and the ecosystem this exports into runs 25 through 950, so a
  * step emitted under its own index would hand a consumer `bg-brand-9` where every Tailwind habit
  * says `bg-brand-500`. `stepNumberName` is the table that mapping lives in, and it argues there why
  * it is a lookup rather than a formatter.

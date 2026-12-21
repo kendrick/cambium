@@ -1,5 +1,5 @@
 import { type Oklch, toSrgbHex } from '../oklch';
-import { CAMBIUM_NAMESPACE } from '../provenance';
+import { UNBRANDED_THEME_NAMESPACE } from '../provenance';
 import {
 	type CubicBezier,
 	type Dimension,
@@ -16,7 +16,7 @@ import {
 	TokenSetSchema,
 } from '../token-set';
 import {
-	CAMBIUM_DTCG_NAMESPACE,
+	UNBRANDED_THEME_DTCG_NAMESPACE,
 	DTCG_GROUP,
 	DTCG_SEGMENT_PATTERN,
 	type DtcgColorToken,
@@ -138,7 +138,7 @@ const GROUP_PATH = {
  *
  * Nothing the pipeline builds today has such a key, because every family's names come from a fixed
  * list. This guards the other door: `serializeDtcg` parses whatever it is handed, and #20 hands it
- * archive JSON that no Cambium run necessarily produced.
+ * archive JSON that no unbranded-theme run necessarily produced.
  *
  * Throwing here rather than widening `TokenSetSchema` is deliberate. The restriction is DTCG's,
  * not the model's, so it belongs on the edge that talks to DTCG; putting it in the schema would
@@ -155,18 +155,18 @@ function checkSegment(name: string, group: string): void {
 }
 
 /**
- * `com.cambium.dtcg` is this serializer's to write and nobody else's, so a `TokenSet` carrying one
+ * `com.unbranded.theme.dtcg` is this serializer's to write and nobody else's, so a `TokenSet` carrying one
  * is malformed by our own rule even though `TokenExtensionsSchema` is loose enough to hold it.
  *
  * The damage is quiet without this. `trackingToken` spreads the payload it is given and then
- * writes `{ unit: 'em' }` over any `com.cambium.dtcg` already there, and the deserializer strips
+ * writes `{ unit: 'em' }` over any `com.unbranded.theme.dtcg` already there, and the deserializer strips
  * the namespace on the way back because it knows serialization invented it, so the original
  * annotation is gone and the round trip comes back deep-unequal with nothing to show which token
  * lost what.
  *
  * Foreign `$extensions` payloads are not walked into. A namespace belonging to another tool may
  * hold whatever keys it likes, including one spelled `$extensions` holding one spelled
- * `com.cambium.dtcg`, and that is its data rather than a claim about one of our tokens.
+ * `com.unbranded.theme.dtcg`, and that is its data rather than a claim about one of our tokens.
  */
 function rejectReservedNamespace(node: unknown, path: string): void {
 	if (typeof node !== 'object' || node === null) return;
@@ -176,10 +176,10 @@ function rejectReservedNamespace(node: unknown, path: string): void {
 			if (
 				typeof value === 'object' &&
 				value !== null &&
-				Object.hasOwn(value, CAMBIUM_DTCG_NAMESPACE)
+				Object.hasOwn(value, UNBRANDED_THEME_DTCG_NAMESPACE)
 			) {
 				throw new Error(
-					`${path} carries ${CAMBIUM_DTCG_NAMESPACE}, which only serialization may write`,
+					`${path} carries ${UNBRANDED_THEME_DTCG_NAMESPACE}, which only serialization may write`,
 				);
 			}
 
@@ -280,11 +280,11 @@ function rampGroup(ramp: Ramp, path: string): DtcgGroup {
 }
 
 /**
- * Cambium's alias is `ramp.step` and DTCG's is `{group.token}`, so this is a translation rather
+ * unbranded-theme's alias is `ramp.step` and DTCG's is `{group.token}`, so this is a translation rather
  * than a copy. It splits on the last dot the way `stepForAlias` does instead of re-running the
  * alias pattern: form is the schema's job and `checkAliasesResolve` has already proved both that
  * the alias parses and that it lands on a step that exists, which is why nothing here re-checks
- * the target. `toDtcgAlias` still grades each segment, because the segment Cambium accepts in a
+ * the target. `toDtcgAlias` still grades each segment, because the segment unbranded-theme accepts in a
  * ramp name and the segment the DTCG schema accepts in a path are two different rules.
  */
 function aliasToken(entry: SemanticEntry): DtcgColorToken {
@@ -362,13 +362,15 @@ function numberToken(scalar: ScalarToken<number>): DtcgNumberToken {
  */
 function trackingToken(tracking: SignedDimension, path: string): DtcgNumberToken {
 	if (tracking.unit !== 'em') {
-		throw new Error(`${path} is in ${tracking.unit}, and only em rides ${CAMBIUM_DTCG_NAMESPACE}`);
+		throw new Error(
+			`${path} is in ${tracking.unit}, and only em rides ${UNBRANDED_THEME_DTCG_NAMESPACE}`,
+		);
 	}
 
 	return {
 		$type: 'number',
 		$value: tracking.value,
-		$extensions: { ...tracking.$extensions, [CAMBIUM_DTCG_NAMESPACE]: { unit: 'em' } },
+		$extensions: { ...tracking.$extensions, [UNBRANDED_THEME_DTCG_NAMESPACE]: { unit: 'em' } },
 	};
 }
 
@@ -466,7 +468,7 @@ function mirroredLightScheme(set: TokenSet): Scheme {
 }
 
 /**
- * `com.cambium` is skipped rather than compared: the mirror check already proved both copies carry
+ * `com.unbranded.theme` is skipped rather than compared: the mirror check already proved both copies carry
  * the same payload, so the only thing a second comparison here could do is disagree with the
  * schema.
  */
@@ -480,7 +482,7 @@ function unionExtensions(
 	const merged: Record<string, unknown> = { ...own };
 
 	for (const [namespace, annotation] of Object.entries(mirror)) {
-		if (namespace === CAMBIUM_NAMESPACE) continue;
+		if (namespace === UNBRANDED_THEME_NAMESPACE) continue;
 
 		if (!Object.hasOwn(merged, namespace)) {
 			merged[namespace] = annotation;

@@ -71,7 +71,7 @@ function recordSchemaFailure(rawResponse: string): GenerationFailure {
 			model: 'claude-opus-5-5',
 			promptVersion: 'seed-v4',
 			rawResponse,
-			fontTable: { source: 'in-repo', version: 'cambium-curated-1' },
+			fontTable: { source: 'in-repo', version: 'unbranded-theme-curated-1' },
 		},
 	};
 }
@@ -86,7 +86,7 @@ function storageFailure(error: StorageFailure['error']): GenerationFailure {
 			model: 'claude-opus-5-5',
 			promptVersion: 'seed-v4',
 			rawResponse: UNKNOWN_KEY,
-			fontTable: { source: 'in-repo', version: 'cambium-curated-1' },
+			fontTable: { source: 'in-repo', version: 'unbranded-theme-curated-1' },
 		},
 	};
 }
@@ -278,7 +278,7 @@ const ROWS: Row[] = [
 		repairUsed: false,
 		expected: {
 			kind: 'malformed',
-			message: "Anthropic's answer had nothing Cambium could read. Try again.",
+			message: "Anthropic's answer had nothing unbranded-theme could read. Try again.",
 			recovery: 'manual-retry',
 			raw: MALFORMED_BODY,
 			requestId: REQUEST_ID,
@@ -339,7 +339,7 @@ const ROWS: Row[] = [
 		repairUsed: false,
 		expected: {
 			kind: 'schema',
-			message: "Anthropic's seed had fields Cambium can't use. Ask it to fix them.",
+			message: "Anthropic's seed had fields unbranded-theme can't use. Ask it to fix them.",
 			recovery: 'repair-retry',
 			raw: UNKNOWN_KEY,
 			repair: {
@@ -355,7 +355,7 @@ const ROWS: Row[] = [
 		expected: {
 			kind: 'schema',
 			message:
-				"Anthropic's fixed seed still had fields Cambium can't use. Try again from the start.",
+				"Anthropic's fixed seed still had fields unbranded-theme can't use. Try again from the start.",
 			recovery: 'manual-retry',
 			raw: UNKNOWN_KEY,
 		},
@@ -463,7 +463,8 @@ const ROWS: Row[] = [
 		repairUsed: false,
 		expected: {
 			kind: 'font-table-unavailable',
-			message: "Cambium couldn't load its font list, so nothing was sent to Anthropic. Try again.",
+			message:
+				"unbranded-theme couldn't load its font list, so nothing was sent to Anthropic. Try again.",
 			recovery: 'manual-retry',
 		},
 	},

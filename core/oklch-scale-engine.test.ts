@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { BrandSeedSchema } from './brand-seed';
 import { hueDistance, isInSrgb } from './oklch';
-import { CAMBIUM_NAMESPACE } from './provenance';
+import { UNBRANDED_THEME_NAMESPACE } from './provenance';
 import { type Ramp, RampSchema, type RampStep } from './token-set';
 import {
 	createOklchScaleEngine,
@@ -57,7 +57,7 @@ const generate = (overrides = {}, params = BALANCED) => {
 describe('createOklchScaleEngine specifics', () => {
 	it('carries the identifier every stored version records as its scale engine', () => {
 		expect(createOklchScaleEngine().id).toBe(OKLCH_SCALE_ENGINE_ID);
-		expect(OKLCH_SCALE_ENGINE_ID).toBe('cambium-oklch-3');
+		expect(OKLCH_SCALE_ENGINE_ID).toBe('unbranded-theme-oklch-3');
 	});
 
 	it('places the canonical status hues rather than hues near the brand', () => {
@@ -259,7 +259,7 @@ describe('createOklchScaleEngine across the hue circle', () => {
 	});
 });
 
-const payload = (step: RampStep) => step.$extensions[CAMBIUM_NAMESPACE];
+const payload = (step: RampStep) => step.$extensions[UNBRANDED_THEME_NAMESPACE];
 
 /** `provenance:seedField` per step, so a payload landing on the wrong step fails on position. */
 const trace = (ramp: Ramp) =>
@@ -345,7 +345,7 @@ describe('createOklchScaleEngine provenance', () => {
 		},
 	);
 
-	// Under Balanced `harmonization` is 0 and the status hues are Cambium's constants, untouched by
+	// Under Balanced `harmonization` is 0 and the status hues are unbranded-theme's constants, untouched by
 	// the seed. Claiming `keyColors` there would be pointing at evidence that never reached the value.
 	it.each(STATUS_RAMPS)('invents %s while harmonisation leaves its hue alone', (name) => {
 		const invented = everyStep('invented:null');

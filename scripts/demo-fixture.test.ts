@@ -198,7 +198,7 @@ function withoutVolatileFields(record: { id: string; versions: { createdAt: stri
 const tempDirs: string[] = [];
 
 async function makeTempDir(): Promise<string> {
-	const dir = await mkdtemp(join(tmpdir(), 'cambium-demo-fixture-'));
+	const dir = await mkdtemp(join(tmpdir(), 'unbranded-theme-demo-fixture-'));
 	tempDirs.push(dir);
 	return dir;
 }

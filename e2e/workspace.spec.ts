@@ -89,12 +89,12 @@ function buildRecordWithOneVersion(
 				ordinal: 1,
 				seed,
 				tokenSet: null,
-				provider: 'cambium-e2e-fixture',
-				model: 'cambium-e2e-fixture',
-				promptVersion: 'cambium-e2e-fixture',
+				provider: 'unbranded-theme-e2e-fixture',
+				model: 'unbranded-theme-e2e-fixture',
+				promptVersion: 'unbranded-theme-e2e-fixture',
 				rawResponse,
-				scaleEngine: 'cambium-oklch-1',
-				fontTable: { source: 'cambium-e2e-fixture', version: '1' },
+				scaleEngine: 'unbranded-theme-oklch-1',
+				fontTable: { source: 'unbranded-theme-e2e-fixture', version: '1' },
 				interpretation: 'balanced',
 				overrides: [],
 				pins: defaultSeedPins(seed),
@@ -180,7 +180,7 @@ async function seedWorkspaceRecord(page: Page, record: BrandRecord): Promise<voi
 /** What the init script below leaves on `window`, for a scenario to arm, read and release. */
 type OpenHold = { armed: boolean; held: number; release: () => void };
 
-type WindowWithOpenHold = Window & { cambiumOpenHold: OpenHold };
+type WindowWithOpenHold = Window & { unbrandedThemeOpenHold: OpenHold };
 
 /**
  * Lets a scenario park a database open partway through, at the moment a caller is waiting on its
@@ -221,7 +221,7 @@ async function installOpenHold(page: Page, databaseName: string): Promise<void> 
 			},
 		};
 
-		(window as unknown as WindowWithOpenHold).cambiumOpenHold = hold;
+		(window as unknown as WindowWithOpenHold).unbrandedThemeOpenHold = hold;
 
 		IDBFactory.prototype.open = function open(this: IDBFactory, ...args: [string, number?]) {
 			const request = realOpen.apply(this, args);
@@ -497,7 +497,7 @@ test('opening record A then client-navigating to record B shows only B, never a 
 	// only runs once `recordId` changes) has no gap in which to slip past an unarmed hold.
 	await page.evaluate(
 		([param, bId]) => {
-			(window as unknown as WindowWithOpenHold).cambiumOpenHold.armed = true;
+			(window as unknown as WindowWithOpenHold).unbrandedThemeOpenHold.armed = true;
 			history.pushState({}, '', `/workspace?${param}=${bId}`);
 		},
 		[RECORD_PARAM, recordB.id] as const,
@@ -506,7 +506,9 @@ test('opening record A then client-navigating to record B shows only B, never a 
 	// Without this, a hold that never caught record B's own open would pass having held nothing —
 	// the id guard could be missing entirely and this would still see zero.
 	await expect
-		.poll(() => page.evaluate(() => (window as unknown as WindowWithOpenHold).cambiumOpenHold.held))
+		.poll(() =>
+			page.evaluate(() => (window as unknown as WindowWithOpenHold).unbrandedThemeOpenHold.held),
+		)
 		.toBeGreaterThan(0);
 
 	await expect(page).toHaveURL(new RegExp(`${RECORD_PARAM}=${recordB.id}$`));
@@ -517,7 +519,7 @@ test('opening record A then client-navigating to record B shows only B, never a 
 	await expect(page.locator('dl')).toHaveCount(0);
 
 	await page.evaluate(() => {
-		(window as unknown as WindowWithOpenHold).cambiumOpenHold.release();
+		(window as unknown as WindowWithOpenHold).unbrandedThemeOpenHold.release();
 	});
 
 	// Record B has no versions, so no seed once it actually settles:

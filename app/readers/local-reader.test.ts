@@ -4,7 +4,7 @@ import type { ReferenceImage } from '../../core/brand-record';
 import { BrandSeedSchema } from '../../core/brand-seed';
 import { createOklchScaleEngine } from '../../core/oklch-scale-engine';
 import { parseSeed } from '../../core/parse-seed';
-import { CAMBIUM_NAMESPACE, type TokenProvenance } from '../../core/provenance';
+import { UNBRANDED_THEME_NAMESPACE, type TokenProvenance } from '../../core/provenance';
 import { rankFonts } from '../../core/rank-fonts';
 import { BALANCED } from '../../core/interpretation';
 import { buildTokenSet } from '../../core/semantic-layer';
@@ -216,7 +216,7 @@ function payloads(node: unknown, path = ''): Array<{ path: string; payload: Toke
 
 	const record = node as Record<string, unknown>;
 	const extensions = record.$extensions as TokenExtensions | undefined;
-	const own = extensions ? [{ path, payload: extensions[CAMBIUM_NAMESPACE] }] : [];
+	const own = extensions ? [{ path, payload: extensions[UNBRANDED_THEME_NAMESPACE] }] : [];
 
 	return own.concat(
 		Object.entries(record)

@@ -26,7 +26,7 @@ export function DeleteDialog({
 					<DialogTitle>{label === null ? 'Delete this brand?' : `Delete ${label}?`}</DialogTitle>
 					<DialogDescription>
 						{label === null
-							? "This version of Cambium can't open this brand. Deleting it removes it from this browser for good."
+							? "This version of unbranded-theme can't open this brand. Deleting it removes it from this browser for good."
 							: "This removes the brand, its reference images and every version from this browser. It can't be undone."}
 					</DialogDescription>
 					<div className="flex justify-end gap-2">

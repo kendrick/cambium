@@ -15,7 +15,7 @@ import { withContrastRepairs } from '../core/contrast/repair';
 import { serializeDtcg } from '../core/dtcg/serialize';
 import { BALANCED } from '../core/interpretation';
 import { createOklchScaleEngine } from '../core/oklch-scale-engine';
-import { CAMBIUM_NAMESPACE } from '../core/provenance';
+import { UNBRANDED_THEME_NAMESPACE } from '../core/provenance';
 import { defaultSeedPins } from '../core/seed-pins';
 import { buildTokenSet } from '../core/semantic-layer';
 import { STEP_ROLES } from '../core/step-roles';
@@ -203,7 +203,7 @@ const EXPORTED_ROWS: ReadonlyMap<string, ExportedRow> = (() => {
 			string,
 			{ provenance: string; rationale: string }
 		>;
-		const { provenance, rationale } = extensions[CAMBIUM_NAMESPACE]!;
+		const { provenance, rationale } = extensions[UNBRANDED_THEME_NAMESPACE]!;
 		const value = record.$value;
 
 		// The export nests both colour groups under `color`; the list names them on their own.
@@ -297,12 +297,12 @@ function buildRecordWithSeed(seed: BrandSeed, overrides: TokenOverride[] = []): 
 				ordinal: 1,
 				seed,
 				tokenSet: null,
-				provider: 'cambium-e2e-fixture',
-				model: 'cambium-e2e-fixture',
-				promptVersion: 'cambium-e2e-fixture',
+				provider: 'unbranded-theme-e2e-fixture',
+				model: 'unbranded-theme-e2e-fixture',
+				promptVersion: 'unbranded-theme-e2e-fixture',
 				rawResponse: 'raw model output held by the e2e fixture',
-				scaleEngine: 'cambium-oklch-1',
-				fontTable: { source: 'cambium-e2e-fixture', version: '1' },
+				scaleEngine: 'unbranded-theme-oklch-1',
+				fontTable: { source: 'unbranded-theme-e2e-fixture', version: '1' },
 				interpretation: 'balanced',
 				overrides,
 				pins: defaultSeedPins(seed),
@@ -795,7 +795,7 @@ test('every category is grouped, and every token opens an editor whose controls,
 
 	// One row's exact text, tied to the Node-computed set rather than to the count above: `primary`
 	// is a fixed alias (`brand.9`), so its provenance and rationale are the same on every run.
-	const primaryProvenance = LIGHT.semantic.primary!.$extensions[CAMBIUM_NAMESPACE];
+	const primaryProvenance = LIGHT.semantic.primary!.$extensions[UNBRANDED_THEME_NAMESPACE];
 	const primaryRow = tokensSection.locator('[data-token="semantic.primary"]');
 
 	await expect(primaryRow.getByText(primaryProvenance.provenance, { exact: true })).toBeVisible();
@@ -901,7 +901,7 @@ test('the full rationale stays closed until its Why disclosure opens it', async 
 
 	await page.goto(`/workspace?${RECORD_PARAM}=${record.id}`);
 
-	const provenance = LIGHT.semantic.primary!.$extensions[CAMBIUM_NAMESPACE];
+	const provenance = LIGHT.semantic.primary!.$extensions[UNBRANDED_THEME_NAMESPACE];
 	const stepRole = STEP_ROLES.find((role) => role.step === 9)!.role;
 	const expandedTrace = provenance.seedField
 		? `From the seed's ${provenance.seedField}`

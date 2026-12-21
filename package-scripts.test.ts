@@ -475,7 +475,7 @@ async function formatGuard(
 
 	const failures: string[] = [];
 	const guard = await startRun(root);
-	const outside = await mkdtemp(join(tmpdir(), 'cambium-format-'));
+	const outside = await mkdtemp(join(tmpdir(), 'unbranded-theme-format-'));
 	let canaries: string[] = [];
 	let thrown: { error: unknown } | undefined;
 
@@ -602,7 +602,7 @@ const FORMATTED = 'export const x = 1;\n';
  * `node_modules` is a link to this checkout's, so oxfmt and its config resolve without an install.
  */
 async function scratchRepo(formatScript: string): Promise<string> {
-	const root = await realpath(await mkdtemp(join(tmpdir(), 'cambium-scratch-')));
+	const root = await realpath(await mkdtemp(join(tmpdir(), 'unbranded-theme-scratch-')));
 	const files: Record<string, string> = {
 		'package.json': JSON.stringify({
 			name: 'scratch',

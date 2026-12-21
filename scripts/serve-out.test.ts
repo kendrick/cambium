@@ -35,7 +35,7 @@ const TIMEOUT = 30_000;
  * ask whether a route serves the file the walk indexed or whatever now answers to its name.
  */
 async function buildExport(): Promise<string> {
-	const root = await mkdtemp(join(tmpdir(), 'cambium-serve-out-'));
+	const root = await mkdtemp(join(tmpdir(), 'unbranded-theme-serve-out-'));
 
 	await mkdir(join(root, 'scripts'));
 	await mkdir(join(root, 'out', '_not-found'), { recursive: true });
@@ -84,7 +84,7 @@ async function buildExportWithLinks(): Promise<string> {
  * that reads healthy.
  */
 async function buildLinkedExport(): Promise<string> {
-	const root = await mkdtemp(join(tmpdir(), 'cambium-serve-out-linked-'));
+	const root = await mkdtemp(join(tmpdir(), 'unbranded-theme-serve-out-linked-'));
 
 	await mkdir(join(root, 'scripts'));
 	await mkdir(join(root, 'real-export'));
@@ -381,7 +381,7 @@ describe('scripts/serve-out.mjs', () => {
 	it(
 		'exits non-zero naming out/ when the export is missing',
 		async () => {
-			const root = await mkdtemp(join(tmpdir(), 'cambium-serve-out-bare-'));
+			const root = await mkdtemp(join(tmpdir(), 'unbranded-theme-serve-out-bare-'));
 
 			await mkdir(join(root, 'scripts'));
 			await copyFile(SERVER, join(root, 'scripts', 'serve-out.mjs'));

@@ -1,9 +1,9 @@
-# Cambium
+# unbranded-theme
 
 Turn a reference image into an accessible, semantic design token set that explains every choice.
 
 > [!NOTE]
-> **Status: specified, not yet built.** The design is settled and sliced into work. There is no application code in this repo yet. [Issue #1](https://github.com/kendrick/cambium/issues/1) holds the full spec; 32 tickets hang off it. Start at [#2](https://github.com/kendrick/cambium/issues/2), the only one with no blockers.
+> **Status: specified, not yet built.** The design is settled and sliced into work. There is no application code in this repo yet. [Issue #1](https://github.com/kendrick/unbranded-theme/issues/1) holds the full spec; 32 tickets hang off it. Start at [#2](https://github.com/kendrick/unbranded-theme/issues/2), the only one with no blockers.
 
 ## The Problem
 
@@ -15,11 +15,11 @@ Tools that exist give you a palette dump. Here are the twelve most common colors
 
 And when you do it by hand, the reasoning evaporates. Six months later the file says `border: oklch(0.89 0.01 265)` and nobody remembers why.
 
-## What Cambium Does
+## What unbranded-theme Does
 
 It reads your image as **inspiration, not inventory**. Rather than recovering the exact colors you uploaded, it uses them to seed a system that is internally consistent, accessible in both color schemes, and complete enough to build on.
 
-Most screenshots contain no destructive color, no full neutral ramp, and no popover surface. Cambium invents those deliberately, then tells you it did.
+Most screenshots contain no destructive color, no full neutral ramp, and no popover surface. unbranded-theme invents those deliberately, then tells you it did.
 
 ```mermaid
 flowchart LR
@@ -65,11 +65,11 @@ Until the scaffold lands, this repo is documentation and a work graph.
 | [`docs/research/oss-landscape.md`](docs/research/oss-landscape.md) | Which libraries to use for color math, contrast, and DTCG, and which to avoid. Sizes measured locally, every claim cited. |
 | [`docs/agents/`](docs/agents/) | Conventions for agents working in this repo: issue tracker, triage labels, domain docs. |
 | [`AGENTS.md`](AGENTS.md) | Entry point for coding agents. `CLAUDE.md` imports it. |
-| [Issue #1](https://github.com/kendrick/cambium/issues/1) | The spec. Problem, solution, 76 user stories, implementation and testing decisions. |
+| [Issue #1](https://github.com/kendrick/unbranded-theme/issues/1) | The spec. Problem, solution, 76 user stories, implementation and testing decisions. |
 
 ## Development
 
-There's nothing to run yet. [Ticket #2](https://github.com/kendrick/cambium/issues/2) establishes the build, the test runner, and the static-export configuration, and every other ticket waits on it.
+There's nothing to run yet. [Ticket #2](https://github.com/kendrick/unbranded-theme/issues/2) establishes the build, the test runner, and the static-export configuration, and every other ticket waits on it.
 
 Build order is deliberate. The color pipeline gets built and evaluated headless, behind a CLI, before any interface exists. Generating a twelve-step scale that lands on its contrast targets is the part that can fail on quality rather than plumbing, and finding that out on day one beats finding it out after a week of UI work.
 
@@ -81,4 +81,4 @@ This is a personal project, so there's no contribution process to speak of. Issu
 
 [MIT](LICENSE)
 
-Brand names and any reference images used in demos belong to their owners. Cambium is not affiliated with them.
+Brand names and any reference images used in demos belong to their owners. unbranded-theme is not affiliated with them.

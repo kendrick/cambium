@@ -26,7 +26,7 @@ await runCli('evaluate <seed-file.json>', async (seedPath) => {
 	await mkdir(OUT_DIR, { recursive: true });
 	await writeFile(
 		new URL('seed.html', OUT_DIR),
-		renderSwatchPage(groups, 'Cambium seed evaluation'),
+		renderSwatchPage(groups, 'unbranded-theme seed evaluation'),
 	);
 
 	console.log('Wrote swatches/seed.html');

@@ -427,7 +427,7 @@ export function GeneratePanel({
 				{estimate.kind === 'ready' &&
 					`Generating costs about ${estimate.maxUsdText} on your Anthropic account, an estimate from about ${count.format(estimate.value.inputTokens)} input tokens and at most ${count.format(estimate.value.maxOutputTokens)} output tokens.`}
 				{estimate.kind === 'failed' &&
-					"Cambium couldn't read these images back to estimate the cost, so it can't say what generating will spend."}
+					"unbranded-theme couldn't read these images back to estimate the cost, so it can't say what generating will spend."}
 			</p>
 
 			<Button disabled={generateDisabled} onClick={() => startGenerate()}>
@@ -456,8 +456,8 @@ export function GeneratePanel({
 
 			{keyNotKept && (
 				<p className="text-muted-foreground text-sm">
-					This browser wouldn&apos;t keep the key for the tab, so Cambium will ask for it again next
-					time.
+					This browser wouldn&apos;t keep the key for the tab, so unbranded-theme will ask for it
+					again next time.
 				</p>
 			)}
 
@@ -533,8 +533,8 @@ function FailureNotice({
 				role="alert"
 			>
 				<p className="text-destructive text-sm">
-					Generation stopped on an error Cambium didn&apos;t expect. Reload the page to see whether
-					anything was saved.
+					Generation stopped on an error unbranded-theme didn&apos;t expect. Reload the page to see
+					whether anything was saved.
 				</p>
 
 				{shown.requestId && <RequestId id={shown.requestId} />}
@@ -586,7 +586,7 @@ function FailureNotice({
 				<p className="text-muted-foreground text-sm" data-estimate>
 					{repairEstimate.kind === 'ready'
 						? `A repair is a second request that sends your images again, so it costs about ${repairEstimate.maxUsdText} more on your Anthropic account.`
-						: "A repair is a second request that sends your images again. Cambium couldn't work out what it will cost."}
+						: "A repair is a second request that sends your images again. unbranded-theme couldn't work out what it will cost."}
 				</p>
 			)}
 

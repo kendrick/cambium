@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-	title: 'Cambium',
+	title: 'unbranded-theme',
 	description:
 		'Turn a reference image into an accessible, semantic design token set in W3C DTCG format.',
 };

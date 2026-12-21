@@ -185,8 +185,8 @@ function LandingOutcome({ onKeyStored }: { onKeyStored: (stored: boolean) => voi
 		return (
 			<Outcome action="Start a new brand">
 				<p className="text-sm">
-					A record is stored under that id, but this version of Cambium could not read it. The usual
-					cause is that a different version saved it.
+					A record is stored under that id, but this version of unbranded-theme could not read it.
+					The usual cause is that a different version saved it.
 				</p>
 				{/* The one instruction that matters, because this failure looks like absence and the
 				    reflex it invites is what would make the loss real. */}
@@ -205,8 +205,8 @@ function LandingOutcome({ onKeyStored }: { onKeyStored: (stored: boolean) => voi
 				    that opened fine. Only the middle one is "storage is unreachable", so the sentence
 				    claims the one thing true of all three, which is that the lookup did not finish. */}
 				<p className="text-sm">
-					Cambium could not look that record up, so this page cannot say whether it exists. Blocked
-					site data, private browsing, and a dropped connection are the usual causes.
+					unbranded-theme could not look that record up, so this page cannot say whether it exists.
+					Blocked site data, private browsing, and a dropped connection are the usual causes.
 				</p>
 				<p className="text-muted-foreground text-sm">Reloading is worth a try.</p>
 			</Outcome>

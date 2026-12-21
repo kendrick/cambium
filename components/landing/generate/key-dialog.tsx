@@ -66,9 +66,9 @@ export default function KeyDialog({ open, onOpenChange, onSubmit, notice }: KeyD
 						</p>
 					)}
 					<DialogDescription>
-						Cambium sends your reference images to Anthropic with this key, from this browser. The
-						key stays for this tab's session, and a tab opened from this one can carry a copy. Use
-						Clear key when you're done with it.
+						unbranded-theme sends your reference images to Anthropic with this key, from this
+						browser. The key stays for this tab's session, and a tab opened from this one can carry
+						a copy. Use Clear key when you're done with it.
 					</DialogDescription>
 					<div className="flex flex-col gap-2">
 						<label className="text-sm font-medium" htmlFor={inputId}>

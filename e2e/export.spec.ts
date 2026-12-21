@@ -161,12 +161,12 @@ function buildRecord(brandUrl: string | null, overrides: TokenOverride[] = []): 
 				ordinal: 1,
 				seed: SEED,
 				tokenSet: null,
-				provider: 'cambium-e2e-fixture',
-				model: 'cambium-e2e-fixture',
-				promptVersion: 'cambium-e2e-fixture',
+				provider: 'unbranded-theme-e2e-fixture',
+				model: 'unbranded-theme-e2e-fixture',
+				promptVersion: 'unbranded-theme-e2e-fixture',
 				rawResponse: 'raw model output held by the e2e fixture',
-				scaleEngine: 'cambium-oklch-1',
-				fontTable: { source: 'cambium-e2e-fixture', version: '1' },
+				scaleEngine: 'unbranded-theme-oklch-1',
+				fontTable: { source: 'unbranded-theme-e2e-fixture', version: '1' },
 				interpretation: 'balanced',
 				overrides,
 				pins: defaultSeedPins(SEED),
@@ -224,7 +224,7 @@ async function spyOnBlobTypes(page: Page): Promise<void> {
 		const seen: string[] = [];
 		const original = URL.createObjectURL.bind(URL);
 
-		(window as Window & { cambiumBlobTypes?: string[] }).cambiumBlobTypes = seen;
+		(window as Window & { unbrandedThemeBlobTypes?: string[] }).unbrandedThemeBlobTypes = seen;
 
 		URL.createObjectURL = (object: Blob | MediaSource): string => {
 			if (object instanceof Blob) seen.push(object.type);
@@ -236,7 +236,7 @@ async function spyOnBlobTypes(page: Page): Promise<void> {
 /** The most recent `Blob` type the spy caught, i.e. the one the click just before it produced. */
 async function lastBlobType(page: Page): Promise<string> {
 	const types = await page.evaluate(
-		() => (window as Window & { cambiumBlobTypes?: string[] }).cambiumBlobTypes ?? [],
+		() => (window as Window & { unbrandedThemeBlobTypes?: string[] }).unbrandedThemeBlobTypes ?? [],
 	);
 	const type = types.at(-1);
 
@@ -385,7 +385,7 @@ test('a download whose click throws still revokes its object URL, and the panel 
 		const create = URL.createObjectURL.bind(URL);
 		const revoke = URL.revokeObjectURL.bind(URL);
 
-		(window as Window & { cambiumUrls?: typeof state }).cambiumUrls = state;
+		(window as Window & { unbrandedThemeUrls?: typeof state }).unbrandedThemeUrls = state;
 		URL.createObjectURL = (object: Blob | MediaSource): string => {
 			const url = create(object);
 			state.created.push(url);
@@ -409,8 +409,8 @@ test('a download whose click throws still revokes its object URL, and the panel 
 		.poll(() =>
 			page.evaluate(() => {
 				const state = (
-					window as Window & { cambiumUrls?: { created: string[]; revoked: string[] } }
-				).cambiumUrls!;
+					window as Window & { unbrandedThemeUrls?: { created: string[]; revoked: string[] } }
+				).unbrandedThemeUrls!;
 				return (
 					state.created.length > 0 && state.created.every((url) => state.revoked.includes(url))
 				);

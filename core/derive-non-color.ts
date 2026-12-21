@@ -1,5 +1,5 @@
 import type { BrandSeed } from './brand-seed';
-import { CAMBIUM_NAMESPACE, invented } from './provenance';
+import { UNBRANDED_THEME_NAMESPACE, invented } from './provenance';
 import { radiusScale } from './radius-scale';
 import type { InterpretationParams } from './interpretation';
 import type { SchemeName } from './scale-engine';
@@ -156,5 +156,5 @@ function surfaceOf(scheme: ColorScheme, name: SchemeName): ShadowSurface {
 	// The shadow needs what reached the surface, not just the colour it landed on. `background`
 	// already carries that: a semantic token inherits the provenance of the ramp step it resolves
 	// to, so reading its payload here is reading the neutral ramp's answer one hop back.
-	return { color, provenance: entry.$extensions[CAMBIUM_NAMESPACE] };
+	return { color, provenance: entry.$extensions[UNBRANDED_THEME_NAMESPACE] };
 }

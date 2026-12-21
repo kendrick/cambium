@@ -10,7 +10,7 @@ import { type DtcgViolation, validateDtcg } from './validate';
 
 // `fileURLToPath`, not `.pathname`: a checkout path containing a space arrives percent-encoded.
 const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
-const scratch = mkdtempSync(join(tmpdir(), 'cambium-dtcg-'));
+const scratch = mkdtempSync(join(tmpdir(), 'unbranded-theme-dtcg-'));
 
 afterAll(() => {
 	rmSync(scratch, { recursive: true, force: true });
@@ -50,7 +50,7 @@ const validDocument = {
 		brand: {
 			$value: { colorSpace: 'oklch', components: [0.62, 0.19, 259.8], alpha: 1 },
 			$description: 'The seed colour, unmodified.',
-			$extensions: { 'com.cambium.provenance': { origin: 'observed' } },
+			$extensions: { 'com.unbranded.theme.provenance': { origin: 'observed' } },
 		},
 		border: { $value: '{color.brand}' },
 	},

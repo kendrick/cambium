@@ -30,9 +30,9 @@ describe('firstLoadScripts', () => {
 	// The deploy prefix is set at build time from the environment, so the same build measured under
 	// GitHub Pages and under a bare domain has to produce the same paths.
 	it('strips a deploy prefix so the path still matches the file on disk', () => {
-		expect(firstLoadScripts('<script src="/cambium/_next/static/chunks/a.js"></script>')).toEqual([
-			'_next/static/chunks/a.js',
-		]);
+		expect(
+			firstLoadScripts('<script src="/unbranded-theme/_next/static/chunks/a.js"></script>'),
+		).toEqual(['_next/static/chunks/a.js']);
 	});
 
 	it('ignores tags that are not scripts', () => {

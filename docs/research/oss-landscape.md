@@ -1,4 +1,4 @@
-# OSS Landscape for Cambium
+# OSS Landscape for unbranded-theme
 
 Survey date: 2026-09-16. Everything below was checked against the npm registry API, the package's own repository and source, or the specification that owns the claim. Bundle sizes were measured locally, not quoted from a size badge.
 
@@ -11,7 +11,7 @@ esbuild <entry> --bundle --minify --format=esm --platform=browser --target=es202
 gzip -9
 ```
 
-The entry file imports only the symbols Cambium would actually use. That matters: for several packages the difference between "import the whole thing" and "import what you need" is nothing at all, and a size badge will not tell you which case you are in.
+The entry file imports only the symbols unbranded-theme would actually use. That matters: for several packages the difference between "import the whole thing" and "import what you need" is nothing at all, and a size badge will not tell you which case you are in.
 
 ## Summary
 
@@ -84,7 +84,7 @@ The entry file imports only the symbols Cambium would actually use. That matters
 | Last commit | 2026-07-02 | 2026-09-14 | 2026-09-14 |
 | Runtime deps | none | none | none |
 | Minimal OKLCH kit, gzip | **1.6 kB** | 19.0 kB | 17.2 kB |
-| Realistic Cambium kit, gzip | **8.0 kB** | 19.3 kB | 17.2 kB |
+| Realistic unbranded-theme kit, gzip | **8.0 kB** | 19.3 kB | 17.2 kB |
 | Everything, gzip | 23.4 kB | 33.7 kB | 17.2 kB |
 
 Version and publish dates from the registry: [culori](https://registry.npmjs.org/culori), [colorjs.io](https://registry.npmjs.org/colorjs.io), [chroma-js](https://registry.npmjs.org/chroma-js).
@@ -100,9 +100,9 @@ oklch(0.7 0.35 150)  ->  sRGB: oklch(0.709 0.210 147.1)
                      ->  P3:   oklch(0.708 0.288 147.9)
 ```
 
-That single function covers the gamut-mapping requirement for both sRGB and P3, in the space Cambium already works in. `clampChroma` is the cheaper, blunter variant that holds L and H and bisects chroma alone.
+That single function covers the gamut-mapping requirement for both sRGB and P3, in the space unbranded-theme already works in. `clampChroma` is the cheaper, blunter variant that holds L and H and bisects chroma alone.
 
-Parsing is fine for the shapes that matter: `oklch()`, `lab()`, `color(display-p3 …)` all round-trip. `color-mix()` returns `undefined`; Cambium does not need it.
+Parsing is fine for the shapes that matter: `oklch()`, `lab()`, `color(display-p3 …)` all round-trip. `color-mix()` returns `undefined`; unbranded-theme does not need it.
 
 `wcagContrast` is present and correct (black on white returns exactly 21) and accepts culori color objects directly, so contrast can be measured without a detour through hex.
 
@@ -115,10 +115,10 @@ useMode(modeOklch); useMode(modeP3); useMode(modeRgb);
 
 At 8.0 kB gzip for the full working set (converter, formatter, parser, contrast, gamut mapping, four modes), this is the cheapest correct option available.
 
-**Maintenance, honestly.** culori is a one-maintainer project on a slow cadence and you should plan around that. Version 4.0.2 shipped [2025-06-27](https://registry.npmjs.org/culori), fifteen months ago. Ten PRs are open, the oldest from [February 2024](https://github.com/Evercoder/culori/pulls). Merges happen roughly twice a year. Three open items touch Cambium's path directly:
+**Maintenance, honestly.** culori is a one-maintainer project on a slow cadence and you should plan around that. Version 4.0.2 shipped [2025-06-27](https://registry.npmjs.org/culori), fifteen months ago. Ten PRs are open, the oldest from [February 2024](https://github.com/Evercoder/culori/pulls). Merges happen roughly twice a year. Three open items touch unbranded-theme's path directly:
 
 - [#276](https://github.com/Evercoder/culori/issues/276)—uppercase function names and angle units throw, though CSS allows them. Relevant if users paste `OKLCH(...)`.
-- [#272](https://github.com/Evercoder/culori/pull/272)—`parse` throws instead of returning `undefined` on invalid input. Relevant because Cambium accepts model output and user edits.
+- [#272](https://github.com/Evercoder/culori/pull/272)—`parse` throws instead of returning `undefined` on invalid input. Relevant because unbranded-theme accepts model output and user edits.
 - [#270](https://github.com/Evercoder/culori/pull/270)—`clampChroma` desaturates colors that were already in gamut.
 
 None are fatal and all are wrappable. Pin the version, wrap `parse` in a try/catch, and normalize case before parsing. The library is correct and unusually well-tested; it is just quiet.
@@ -145,7 +145,7 @@ Use it as a correctness oracle in tests if you want a second opinion on culori's
 
 chroma-js has had a real revival: commits on [2026-09-14](https://github.com/gka/chroma.js/commits/main) fixing OKLCH interpolation endpoints, HSL alpha, and HSV converter naming. That is a healthier repo than it was two years ago.
 
-It is not the right foundation for Cambium—no CSS Color 4 gamut mapping, and its scale API is positional rather than contrast-targeted (see area 2)—but it becomes relevant for two other reasons. It carries a genuinely useful APCA implementation (area 3), and it arrives transitively if you adopt Leonardo.
+It is not the right foundation for unbranded-theme—no CSS Color 4 gamut mapping, and its scale API is positional rather than contrast-targeted (see area 2)—but it becomes relevant for two other reasons. It carries a genuinely useful APCA implementation (area 3), and it arrives transitively if you adopt Leonardo.
 
 **One packaging bug worth knowing.** The `exports` map declares a `./light` subpath pointing at `./index-light.js`, and that file is not in the published tarball. `import chroma from 'chroma-js/light'` fails to resolve against 3.2.0. Verified by listing the registry tarball contents. Use the main entry.
 
@@ -159,11 +159,11 @@ Two candidates surfaced. Neither displaces culori.
 
 It is genuinely excellent and genuinely lower-level: raw functions over `[number, number, number]` arrays with no color object, no parser, no formatter. Choosing it means writing the parse and serialize layers yourself. Worth keeping in mind as a fallback if culori ever stalls, and worth reading for its ray-trace gamut mapping, which is faster than binary search.
 
-**`@colordx/core` 6.5.0** ([registry](https://registry.npmjs.org/@colordx/core), [repo](https://github.com/dkryaklin/colordx)) is 8.6 kB gzip for everything, MIT, plugin-architected, with `oklchTo*` fast paths and an `a11y` plugin offering `fixContrast`, `apcaContrast`, and `minReadable`. On paper it is the most Cambium-shaped library in this list.
+**`@colordx/core` 6.5.0** ([registry](https://registry.npmjs.org/@colordx/core), [repo](https://github.com/dkryaklin/colordx)) is 8.6 kB gzip for everything, MIT, plugin-architected, with `oklchTo*` fast paths and an `a11y` plugin offering `fixContrast`, `apcaContrast`, and `minReadable`. On paper it is the most unbranded-theme-shaped library in this list.
 
 It is also six months old. The repository was [created 2026-03-22](https://github.com/dkryaklin/colordx), has one maintainer, three forks, and has shipped 62 versions, six of them in the past two weeks. Its reported download count is wildly out of proportion to a project with 126 stars, which is its own signal. Revisit in a year. Do not build a correctness-critical color pipeline on it today.
 
-### What culori Replaces in Cambium
+### What culori Replaces in unbranded-theme
 
 | Planned by hand | culori gives you |
 |---|---|
@@ -178,7 +178,7 @@ It is also six months old. The repository was [created 2026-03-22](https://githu
 
 ## 2. Contrast-Targeted Scale Generation
 
-This is the area the Cambium spec itself names as "the principal technical risk in the project," and the research changes the shape of that risk rather than removing it.
+This is the area the unbranded-theme spec itself names as "the principal technical risk in the project," and the research changes the shape of that risk rather than removing it.
 
 ### The Finding That Reframes the Problem
 
@@ -190,11 +190,11 @@ Everything else is qualitative. [Steps 1–2](https://www.radix-ui.com/colors/do
 
 Two consequences follow, and both are load-bearing.
 
-**First, the documented target is APCA, not WCAG.** Cambium plans WCAG 2.2 AA repair with APCA as an advisory figure (spec stories 37 and 38). That is the right call, but it means Cambium is not implementing Radix's stated guarantee—it is implementing a different one. Those criteria disagree, most visibly for mid-tone colors and for light-on-dark pairs where APCA's polarity handling diverges from WCAG's symmetric ratio. Say so in the product rather than implying Radix compliance.
+**First, the documented target is APCA, not WCAG.** unbranded-theme plans WCAG 2.2 AA repair with APCA as an advisory figure (spec stories 37 and 38). That is the right call, but it means unbranded-theme is not implementing Radix's stated guarantee—it is implementing a different one. Those criteria disagree, most visibly for mid-tone colors and for light-on-dark pairs where APCA's polarity handling diverges from WCAG's symmetric ratio. Say so in the product rather than implying Radix compliance.
 
 **Second, Radix changed this guarantee and did not fix the scales.** Issue [radix-ui/colors#42](https://github.com/radix-ui/colors/issues/42), open since 2024-02-28, reports that Yellow, Amber, and Orange fail the guarantee the docs stated at the time—"Steps 11 and 12 are guaranteed to pass 4.5:1 contrast ratio on top of a step 3 background." The docs now say Lc 60/90 against step 2 instead. The issue has one comment, a `cc` to a maintainer, and no reply in nineteen months.
 
-So the hand-tuned reference scales do not hold the invariant Cambium wants to hold automatically. This is good news for the product thesis and bad news for using Radix as an oracle: **the fixtures cannot be a correctness target, only a taste target.**
+So the hand-tuned reference scales do not hold the invariant unbranded-theme wants to hold automatically. This is good news for the product thesis and bad news for using Radix as an oracle: **the fixtures cannot be a correctness target, only a taste target.**
 
 ### Is There a Published Radix Scale Generator?
 
@@ -210,7 +210,7 @@ Community ports are not a path either. `radix-theme-generator` 0.1.1 shipped [tw
 
 ### @adobe/leonardo-contrast-colors—Watch, With Real Caveats
 
-Leonardo does generate scales by target contrast ratio, which is exactly the primitive Cambium needs, and it does it well.
+Leonardo does generate scales by target contrast ratio, which is exactly the primitive unbranded-theme needs, and it does it well.
 
 **Version 1.1.0, published [2026-02-18](https://registry.npmjs.org/@adobe/leonardo-contrast-colors), Apache-2.0, 35.1 kB gzip.** Pure ESM with no Node built-ins; it bundles for the browser cleanly. TypeScript types ship in the package as a hand-written `index.d.ts`.
 
@@ -321,7 +321,7 @@ The structural insight that falls out: **because lightness is fixed per step, co
 | Neutral ramp from a temperature hint | Nothing | All of it |
 | Accent derivation by hue rotation | Nothing | All of it |
 
-The honest summary: **adopting the best available library removes roughly the bottom third of the problem, the color math, and none of the top two-thirds.** No library encodes Radix's step semantics, because Radix has never published them numerically. Cambium has to define that target table itself, and then defend it on taste. That is the actual project, and it was always going to be.
+The honest summary: **adopting the best available library removes roughly the bottom third of the problem, the color math, and none of the top two-thirds.** No library encodes Radix's step semantics, because Radix has never published them numerically. unbranded-theme has to define that target table itself, and then defend it on taste. That is the actual project, and it was always going to be.
 
 The mitigating finding is that the deterministic scaffolding around it is small, fast, and testable, and that the twelve-step-plus-repair machinery is a day of work rather than the multi-week risk the spec anticipates. Budget the time for tuning curves and building a visual regression harness against the Radix fixtures, not for building infrastructure.
 
@@ -351,7 +351,7 @@ Its npm license field reads `Limited W3 License`, which is not an SPDX identifie
 
 > Developers incorporating this code into their applications… **have a duty to ensure that the most recent version of this code is used in their current or any future release.**
 
-Patent claims, field-of-use restrictions, an AGPL fallback, trademark conditions on the name, and an affirmative obligation to keep current. That fails Cambium's permissive-license constraint on several independent grounds.
+Patent claims, field-of-use restrictions, an AGPL fallback, trademark conditions on the name, and an affirmative obligation to keep current. That fails unbranded-theme's permissive-license constraint on several independent grounds.
 
 It is also frozen. Version 0.1.9 published [2022-07-04](https://registry.npmjs.org/apca-w3); the last substantive commit to [Myndex/apca-w3](https://github.com/Myndex/apca-w3) was 2023-09-14, and the only 2026 commit adds a code of conduct. Open issues date to 2022 and 2023 with no maintainer resolution. No TypeScript types ship; `@types/apca-w3` 0.1.3 exists separately and is itself three years old.
 
@@ -372,15 +372,15 @@ I checked whether it is actually correct by running it head-to-head with `apca-w
 | `#e11d48` on `#1a1a1a` | −29.8260 | −29.8260 | 0.000000 |
 | `#6b7280` on `#f9fafb` | 70.4744 | 70.4744 | 0.000000 |
 
-Identical to the last decimal place, including sign. **Adopt `chroma.contrastAPCA` for Cambium's advisory APCA figure.**
+Identical to the last decimal place, including sign. **Adopt `chroma.contrastAPCA` for unbranded-theme's advisory APCA figure.**
 
 Two honest caveats. The copyright problem is solved by reimplementation; the **trademark and patent overhang is not.** Myndex's license asserts that the name "APCA" may be used only for implementations that are "correctly implemented, maintained, and up to date," and asserts pending patents. chroma-js's own header calls its implementation "still beta." Present the number as an advisory figure and consider labelling it "APCA-1.0.98G (independent implementation)" rather than claiming conformance.
 
-The cost is 17.2 kB gzip for chroma-js, which is a lot for one function. If you adopt Leonardo, chroma-js is already there. If you do not, the formula is roughly 30 lines and the constants are published in the specification—porting it into Cambium under your own license is a legitimate option and avoids the dependency entirely.
+The cost is 17.2 kB gzip for chroma-js, which is a lot for one function. If you adopt Leonardo, chroma-js is already there. If you do not, the formula is roughly 30 lines and the constants are published in the specification—porting it into unbranded-theme under your own license is a legitimate option and avoids the dependency entirely.
 
 ### APCA Is Not in WCAG 3
 
-Worth settling, because it determines how confidently Cambium can frame the advisory number. In the [WCAG 3.0 Working Draft of 10 September 2026](https://www.w3.org/TR/wcag-3.0/):
+Worth settling, because it determines how confidently unbranded-theme can frame the advisory number. In the [WCAG 3.0 Working Draft of 10 September 2026](https://www.w3.org/TR/wcag-3.0/):
 
 - The string "APCA" appears **zero times**.
 - An editor's note states plainly: "**The contrast algorithm used in WCAG 3 is yet to be determined.**"
@@ -393,7 +393,7 @@ Spec story 38—"I want APCA shown alongside as an advisory figure, so that I ca
 
 **Version 0.6.4, published [2023-11-13](https://registry.npmjs.org/apcach)**—nearly three years ago. The [repository](https://github.com/antiflasher/apcach) was last pushed 2025-02-04. Issue [#21](https://github.com/antiflasher/apcach/issues/21), "publish a new release targeting culori 4.x," was filed 2026-04-10 and has zero comments. Issue [#20](https://github.com/antiflasher/apcach/issues/20) asks for TypeScript definitions; there are none, and no `@types/apcach` exists.
 
-The concrete damage: it depends on `culori@^3.2.0`, so npm installs culori 3.3.0 nested under `apcach` alongside your culori 4.0.2. **You bundle culori twice.** That is most of why it measures 18.6 kB gzip, more than twice Cambium's entire culori kit, and it drags `apca-w3` in with it, reintroducing the license problem.
+The concrete damage: it depends on `culori@^3.2.0`, so npm installs culori 3.3.0 nested under `apcach` alongside your culori 4.0.2. **You bundle culori twice.** That is most of why it measures 18.6 kB gzip, more than twice unbranded-theme's entire culori kit, and it drags `apca-w3` in with it, reintroducing the license problem.
 
 3,340 downloads a month. Avoid.
 
@@ -491,7 +491,7 @@ Verified working in a browser bundle with `globalThis.process = undefined`: pars
 
 **It targets 2025.10 strictly.** The 2.0.0 changelog: "Full support for the DTCG v2025.10 spec, including resolvers" and "Breaking change; DTCG 2nd Editors draft format will throw errors by default." The TypeScript type pins it literally as `version: '2025.10'`.
 
-**Aliases are resolved thoroughly.** Every token gets `aliasOf` (final target) and `aliasChain` (full path). Both reference syntaxes work, including §7.3.1 property-level component references: `$ref: '#/base/blue/$value/components/0'` resolves correctly. That is genuine 2025.10 conformance most tools lack, and it matters for Cambium's semantic-aliases-onto-primitives design.
+**Aliases are resolved thoroughly.** Every token gets `aliasOf` (final target) and `aliasChain` (full path). Both reference syntaxes work, including §7.3.1 property-level component references: `$ref: '#/base/blue/$value/components/0'` resolves correctly. That is genuine 2025.10 conformance most tools lack, and it matters for unbranded-theme's semantic-aliases-onto-primitives design.
 
 **No `new Function`, no `eval`.** For a static site with a strict CSP, that is worth something.
 
@@ -513,7 +513,7 @@ It is easy to ship a broken export without noticing.
 "primary": { "$ref": "#/colors/blue/$value", "$type": "color" }
 ```
 
-No matching issue was found in the tracker. Worth filing upstream, and worth a regression test in Cambium if you rely on that form.
+No matching issue was found in the tracker. Worth filing upstream, and worth a regression test in unbranded-theme if you rely on that form.
 
 ### @terrazzo/token-tools—The Sleeper Hit
 
@@ -571,25 +571,25 @@ srgb  srgb-linear  hsl  hwb  lab  lch  oklab  oklch
 display-p3  a98-rgb  prophoto-rgb  rec2020  xyz-d65  xyz-d50
 ```
 
-**§4.2.8 OKLCH is `[L, Chroma, Hue]` where L is 0–1 (not 0–100), chroma has a minimum of 0 and in practice does not exceed 0.5, and hue runs from 0 up to but not including 360.** Hue of exactly 360 is invalid. Cambium's seed already stores OKLCH as a `[number, number, number]` tuple, so the mapping is direct—just confirm L is normalized to 0–1 and hue is wrapped below 360 before serializing.
+**§4.2.8 OKLCH is `[L, Chroma, Hue]` where L is 0–1 (not 0–100), chroma has a minimum of 0 and in practice does not exceed 0.5, and hue runs from 0 up to but not including 360.** Hue of exactly 360 is invalid. unbranded-theme's seed already stores OKLCH as a `[number, number, number]` tuple, so the mapping is direct—just confirm L is normalized to 0–1 and hue is wrapped below 360 before serializing.
 
-**Aliases, §7.** The curly-brace syntax always resolves to `$value` and can only target complete tokens. Tools **MUST** also support JSON Pointer notation via `$ref`. Aliases MAY reference other aliases, and tools MUST follow each reference to an explicit value. References MUST NOT be circular, and tools MUST detect and report that. **Property-level references require `$ref` and cannot be expressed in curly braces**—relevant if Cambium ever aliases a single OKLCH component. Token names MUST NOT contain `{`, `}`, `.`, or start with `$`.
+**Aliases, §7.** The curly-brace syntax always resolves to `$value` and can only target complete tokens. Tools **MUST** also support JSON Pointer notation via `$ref`. Aliases MAY reference other aliases, and tools MUST follow each reference to an explicit value. References MUST NOT be circular, and tools MUST detect and report that. **Property-level references require `$ref` and cannot be expressed in curly braces**—relevant if unbranded-theme ever aliases a single OKLCH component. Token names MUST NOT contain `{`, `}`, `.`, or start with `$`.
 
-**`$extensions`, §5.2.3.** Vendor-specific keys, reverse domain name notation recommended, and, critically for Cambium, "**Tools that process design token files MUST preserve any extension data they do not themselves understand.**" The requirement is *preserve*, never *ignore*. Cambium's provenance and rationale data (spec stories 29, 30, 32) belongs here under something like `com.cambium.provenance`, and any round-trip must not drop foreign keys.
+**`$extensions`, §5.2.3.** Vendor-specific keys, reverse domain name notation recommended, and, critically for unbranded-theme, "**Tools that process design token files MUST preserve any extension data they do not themselves understand.**" The requirement is *preserve*, never *ignore*. unbranded-theme's provenance and rationale data (spec stories 29, 30, 32) belongs here under something like `com.unbranded.theme.provenance`, and any round-trip must not drop foreign keys.
 
 **Also real spec features, not Terrazzo inventions:** `$deprecated` (true, a string, or false) and `$extends` (new in 2025.10, group-level only). `$type` is case-sensitive, inherits from the closest parent group, and "Tools MUST NOT attempt to guess the type… by inspecting the contents of its value."
 
-**What changed that matters here: nothing in the Color Module.** A diff between the Third Editors' Draft (2025-07-21) and 2025.10 yields only boilerplate. **Cambium's color model has been frozen since July 2025 and the 2026 Preview threatens nothing.** What changed is the reference machinery—§7 expanded into the full JSON Pointer system, §6.4 `$extends` is new, §9.1 array aliasing is new, and the Resolver Module is entirely new.
+**What changed that matters here: nothing in the Color Module.** A diff between the Third Editors' Draft (2025-07-21) and 2025.10 yields only boilerplate. **unbranded-theme's color model has been frozen since July 2025 and the 2026 Preview threatens nothing.** What changed is the reference machinery—§7 expanded into the full JSON Pointer system, §6.4 `$extends` is new, §9.1 array aliasing is new, and the Resolver Module is entirely new.
 
 ### Theming: The Resolver Module Is Worth a Look
 
-Cambium generates light and dark as a pair (spec stories 34–36), and 2025.10 has a standard shape for exactly that. Resolvers are a separate document type with their own schema: unconditional `sets` plus conditional `modifiers` (a `contexts` map with a `default`), composed via `resolutionOrder` and driven by an input like `{"theme": "dark"}`.
+unbranded-theme generates light and dark as a pair (spec stories 34–36), and 2025.10 has a standard shape for exactly that. Resolvers are a separate document type with their own schema: unconditional `sets` plus conditional `modifiers` (a `contexts` map with a `default`), composed via `resolutionOrder` and driven by an input like `{"theme": "dark"}`.
 
-The load-bearing rule is §6.3: **aliases MUST NOT be resolved until after permutation flattening.** That means an alias can point at a token whose value differs per theme—precisely Cambium's semantic-aliases-onto-per-mode-primitives model.
+The load-bearing rule is §6.3: **aliases MUST NOT be resolved until after permutation flattening.** That means an alias can point at a token whose value differs per theme—precisely unbranded-theme's semantic-aliases-onto-per-mode-primitives model.
 
 Verified working in a browser bundle: `apply({scheme:'dark'})` and `apply({scheme:'light'})` resolve to different values, and `isValidInput({scheme:'nope'})` returns false.
 
-Worth weighing against the spec note in Cambium's own issue that the Resolver feature is "sparsely implemented." That remains true of the ecosystem, but Terrazzo implements it today, and it is a cleaner target than inventing a mode convention.
+Worth weighing against the spec note in unbranded-theme's own issue that the Resolver feature is "sparsely implemented." That remains true of the ecosystem, but Terrazzo implements it today, and it is a cleaner target than inventing a mode convention.
 
 ### Recommended Stack
 
@@ -612,11 +612,11 @@ If bundle size is critical, token-tools plus the precompiled validator is **39 k
 | Resolving `{alias}` and `$ref` chains on import | `@terrazzo/parser` |
 | Light/dark as one document | the 2025.10 Resolver Module |
 
-**Remaining bespoke work: the mapping layer.** Deciding which tokens exist, what they are named, what aliases what, and what goes in `$extensions` is all Cambium's. That is the semantic contract, not serialization. The libraries handle the format; the format was never the hard part.
+**Remaining bespoke work: the mapping layer.** Deciding which tokens exist, what they are named, what aliases what, and what goes in `$extensions` is all unbranded-theme's. That is the semantic contract, not serialization. The libraries handle the format; the format was never the hard part.
 
 ## 5. Image Color Extraction
 
-Cambium wants this as a deterministic cross-check on the vision model and as a keyless fallback path (spec stories 9 and 10, the demo mode).
+unbranded-theme wants this as a deterministic cross-check on the vision model and as a keyless fallback path (spec stories 9 and 10, the demo mode).
 
 | Package | Version | Published | License | Gzip | Quantizes in | Verdict |
 |---|---|---|---|---|---|---|
@@ -632,7 +632,7 @@ Ignore what you remember about color-thief. Version 3.x is a ground-up TypeScrip
 
 **Published [2026-08-02](https://registry.npmjs.org/colorthief)**, six releases between March and August 2026, MIT with an actual LICENSE file, zero runtime dependencies, and, remarkably, **one open issue**, which is a PR. In July and August 2026 the maintainer closed a decade-old backlog including [#60](https://github.com/lokesh/color-thief/issues/60) (opened 2015) and [#176](https://github.com/lokesh/color-thief/issues/176) (opened 2019), and turned around a bundler-warning report in five days. That is the best issue responsiveness of any package in this entire survey.
 
-**It quantizes in OKLCH by default.** This is the decisive technical point and it is easy to miss. The pipeline's default `colorSpace` is `'oklch'`, not `'rgb'`: pixels are converted to OKLCH before median-cut runs and converted back after. It is the only library here doing median-cut in a perceptually uniform space, with real sRGB↔linear↔OKLab math rather than an approximation. For Cambium, whose entire seed vocabulary is OKLCH, that alignment matters.
+**It quantizes in OKLCH by default.** This is the decisive technical point and it is easy to miss. The pipeline's default `colorSpace` is `'oklch'`, not `'rgb'`: pixels are converted to OKLCH before median-cut runs and converted back after. It is the only library here doing median-cut in a perceptually uniform space, with real sRGB↔linear↔OKLab math rather than an approximation. For unbranded-theme, whose entire seed vocabulary is OKLCH, that alignment matters.
 
 The quantizer itself is a faithful MMCQ (modified median cut, Leptonica lineage): 5 significant bits, a 32³ histogram, population-fraction-driven VBox splitting.
 
@@ -649,7 +649,7 @@ const seed = sw.Vibrant ?? sw.LightVibrant ?? sw.DarkVibrant
           ?? getPaletteSync(bitmap, { colorCount: 3 })?.[0];
 ```
 
-Measured: 6.5 kB gzip for `getColorSync` + `getPaletteSync`, 7.0 kB adding `getSwatchesSync`, 8.2 kB for everything. It accepts `ImageBitmap` and `OffscreenCanvas` directly, so Cambium can run it in its own Web Worker. Note that the built-in `worker: true` option is deprecated in v3 and removed in v4: the README is honest about why: the structured clone of the pixel array cost more than it saved, and it quantized in RGB while the default path is OKLCH, so it returned different colors. Do your own worker.
+Measured: 6.5 kB gzip for `getColorSync` + `getPaletteSync`, 7.0 kB adding `getSwatchesSync`, 8.2 kB for everything. It accepts `ImageBitmap` and `OffscreenCanvas` directly, so unbranded-theme can run it in its own Web Worker. Note that the built-in `worker: true` option is deprecated in v3 and removed in v4: the README is honest about why: the structured clone of the pixel array cost more than it saved, and it quantized in RGB while the default path is OKLCH, so it returned different colors. Do your own worker.
 
 Display-P3 is supported via `gamut: 'srgb' | 'display-p3' | 'auto'`, and `region: {x, y, width, height}` in 0–1 fractions lets you sample only where a logo sits—useful for spec story 17 (link seed values to the image region they came from).
 
@@ -688,9 +688,9 @@ Running both and comparing costs about 12 kB combined. Disagreement between them
 
 **`extract-colors` 4.2.1: avoid.** Published [2025-08-04](https://registry.npmjs.org/extract-colors), thirteen months stale. The `5.0.0-beta.1` published the same day is the preview of a colour-classification feature tracked in [issue #58](https://github.com/Namide/extract-colors/issues/58); the `feature/classify` branch last saw a commit on 2025-08-04, no `v5.0.0-beta.1` tag exists, and npm has no `next` dist-tag. The maintainer did one big push that day, cut a beta and a patch, and has not returned. The 5.x line is abandoned mid-flight.
 
-Algorithmically it is also the weakest fit: a histogram with greedy merging on independent HSL thresholds, no perceptual space, no saturation targeting, no population weighting. On a photo with a large neutral background it returns precisely the muddy average Cambium is trying to avoid.
+Algorithmically it is also the weakest fit: a histogram with greedy merging on independent HSL thresholds, no perceptual space, no saturation targeting, no population weighting. On a photo with a large neutral background it returns precisely the muddy average unbranded-theme is trying to avoid.
 
-**`colorlip` 1.0.0: watch.** Conceptually the most Cambium-shaped thing found: composition-aware weighting with centre/border and edge heuristics, CIELAB ΔE merging, and a role-based API returning `dominant` / `accent` / `swatches` with OKLCH output. "Accent plus centre-weighting" is exactly the pick-the-logo-not-the-background heuristic. But the repo was created February 2026, has one star, one author, one release, and nothing since March. Prototype against it; do not depend on it.
+**`colorlip` 1.0.0: watch.** Conceptually the most unbranded-theme-shaped thing found: composition-aware weighting with centre/border and edge heuristics, CIELAB ΔE merging, and a role-based API returning `dominant` / `accent` / `swatches` with OKLCH output. "Accent plus centre-weighting" is exactly the pick-the-logo-not-the-background heuristic. But the repo was created February 2026, has one star, one author, one release, and nothing since March. Prototype against it; do not depend on it.
 
 **`rothko` 0.2.0: avoid.** `package.json` claims MIT but [the repository has no LICENSE file](https://github.com/zeakd/rothko.js) and the GitHub API reports `license: null`. Pre-1.0, one star, dormant since April 2026. An unlicensed repo with an MIT claim in a manifest is legally thin.
 
@@ -709,7 +709,7 @@ Workable sources in a static app:
 
 Note the asymmetry that catches people: setting `crossOrigin` when the server does not send CORS headers makes the image **fail to load entirely** rather than load and taint. Handle both the `error` event and the `SecurityError`.
 
-**For Cambium this is a non-issue by construction.** The app already holds the image locally as a `File` to send to the vision model, and spec story 7 explicitly records the brand URL as metadata while never fetching the page. Route extraction off that same Blob and CORS never enters the picture.
+**For unbranded-theme this is a non-issue by construction.** The app already holds the image locally as a `File` to send to the vision model, and spec story 7 explicitly records the brand URL as metadata while never fetching the page. Route extraction off that same Blob and CORS never enters the picture.
 
 ### What This Replaces
 
@@ -720,7 +720,7 @@ Note the asymmetry that catches people: setting `crossOrigin` when the server do
 | Vibrant/Muted swatch roles | `getSwatches()`, both libraries |
 | Deciding which candidate is "the brand color" | **Nothing** |
 
-**Remaining bespoke work: the judgement layer.** Both libraries return ranked candidates; neither returns a Brand Seed. Mapping candidates onto `proposedRole` (brand, accent, danger, …), deciding a neutral temperature, and detecting surface polarity are all Cambium's. The libraries replace the pixel math, which is the easy half.
+**Remaining bespoke work: the judgement layer.** Both libraries return ranked candidates; neither returns a Brand Seed. Mapping candidates onto `proposedRole` (brand, accent, danger, …), deciding a neutral temperature, and detecting surface polarity are all unbranded-theme's. The libraries replace the pixel math, which is the easy half.
 
 Treat this as a cross-check rather than a replacement for the vision call. Extraction cannot tell you that a colour is a *logo* colour rather than a photographed wall, which is the whole reason stage 1 exists.
 
@@ -794,7 +794,7 @@ Inter,,/Quality/Spacing,90
 
 The taxonomy covers `/Sans/{Geometric, Humanist, Neo Grotesque, Rounded, Glyphic}`, `/Serif/{Modern, Transitional, Old Style Garalde, Fat Face}`, `/Expressive/{Business, Sincere, Vintage, Futuristic, Wacky, Cute, Loud, Competent, …}`, plus `/Theme`, `/Purpose`, and `/Quality`—each scored 0–100, and some scores are per-weight.
 
-**For Cambium this is far more valuable than `category`.** The Brand Seed carries a `tone` of geometric / humanist / grotesque and needs three ranked font candidates with rationale (spec stories 46 and 47). `/Sans/Neo Grotesque: 100` maps onto that directly; `category: "Sans Serif"` does not. 1.3 MB raw, **154 kB gzipped**, or 101 kB gz for family-level rows only.
+**For unbranded-theme this is far more valuable than `category`.** The Brand Seed carries a `tone` of geometric / humanist / grotesque and needs three ranked font candidates with rationale (spec stories 46 and 47). `/Sans/Neo Grotesque: 100` maps onto that directly; `category: "Sans Serif"` does not. 1.3 MB raw, **154 kB gzipped**, or 101 kB gz for family-level rows only.
 
 It is also the one Google Fonts data source that genuinely works from a browser. Verified:
 
@@ -809,7 +809,7 @@ Pin a commit SHA rather than `@main` if you fetch at runtime.
 
 **The licensing flag, stated plainly.** [google/fonts](https://github.com/google/fonts) has **no root LICENSE file** and the GitHub API reports `license: null`. The README scopes its licence discussion entirely to the font binaries: "The top-level directories indicate the license of all files within them… Each font family directory contains the appropriate license file for the fonts in that directory." **Nothing states a licence for the METADATA.pb files or for `tags/all/families.csv`.**
 
-The pragmatic case is strong: these are descriptive facts (family names, category strings, numeric ranges, numeric scores), facts are generally not copyrightable, the repository exists expressly so third-party distributors can consume it, and Fontsource, Capsize, and every Google-Fonts-adjacent tool already redistribute derivatives. But there is no explicit grant. If Cambium ever ships commercially, route this past whoever handles licence review rather than letting "it's Google, it's fine" carry it. Note also that `cc-by-sa/` exists as a top-level directory, so not every font in the repo is permissively licensed either.
+The pragmatic case is strong: these are descriptive facts (family names, category strings, numeric ranges, numeric scores), facts are generally not copyrightable, the repository exists expressly so third-party distributors can consume it, and Fontsource, Capsize, and every Google-Fonts-adjacent tool already redistribute derivatives. But there is no explicit grant. If unbranded-theme ever ships commercially, route this past whoever handles licence review rather than letting "it's Google, it's fine" carry it. Note also that `cc-by-sa/` exists as a top-level directory, so not every font in the repo is permissively licensed either.
 
 ### @capsizecss/metrics—Adopt; the Only Source With X-Height
 
@@ -877,7 +877,7 @@ Build the dataset at build time, ship it as static JSON, and no key, API, or COR
 
 **Under 50 kB gzipped for the whole font-intelligence layer.** Projecting the metadata snapshot to `{family, category, stroke, classifications, axes, weights}` measures 238 kB raw and 18.2 kB gzipped for all 1,946 families.
 
-Because the metadata endpoint is undocumented, make the build step fail loudly if the shape changes and keep the last-good snapshot committed—a Google-side change can then make your data stale but can never break your build. That fits Cambium's existing fixture-script pattern (spec story 73).
+Because the metadata endpoint is undocumented, make the build step fail loudly if the shape changes and keep the last-good snapshot committed—a Google-side change can then make your data stale but can never break your build. That fits unbranded-theme's existing fixture-script pattern (spec story 73).
 
 ## 7. Browser Plumbing
 
@@ -887,7 +887,7 @@ Because the metadata endpoint is undocumented, make the build step fail loudly i
 
 The quiet release history looks like abandonment from outside. Jake Archibald answered [issue #349](https://github.com/jakearchibald/idb/issues/349) on 2025-09-23 and [issue #299](https://github.com/jakearchibald/idb/issues/299) on 2026-03-25. The library is a thin promise wrapper over a frozen platform API; there is very little left to change. Treat the silence as completion.
 
-One rough edge to plan around: transaction aborts. [Issue #166](https://github.com/jakearchibald/idb/issues/166) and [PR #338](https://github.com/jakearchibald/idb/pull/338) (open since November 2025) cover `AbortError` handling, which bites hardest on iOS when WebKit suspends and kills transactions mid-flight. Write your own error handling around aborts rather than assuming the wrapper covers it. That matters for Cambium because spec story 60 makes every generation an immutable version—a silently aborted write loses a version.
+One rough edge to plan around: transaction aborts. [Issue #166](https://github.com/jakearchibald/idb/issues/166) and [PR #338](https://github.com/jakearchibald/idb/pull/338) (open since November 2025) cover `AbortError` handling, which bites hardest on iOS when WebKit suspends and kills transactions mid-flight. Write your own error handling around aborts rather than assuming the wrapper covers it. That matters for unbranded-theme because spec story 60 makes every generation an immutable version—a silently aborted write loses a version.
 
 **`dexie` 4.4.6: avoid.** Apache-2.0, published [2026-09-10](https://registry.npmjs.org/dexie), genuinely well maintained. Two findings, one of which corrects a common assumption:
 
@@ -895,7 +895,7 @@ The 3.2 MB unpacked figure is misleading—roughly 1.43 MB of it is sourcemaps. 
 
 The Dexie Cloud question is clean. The LICENSE file is verbatim Apache-2.0 and the NOTICE is plain attribution; [Dexie Cloud](https://dexie.org/cloud/) is a separate paid product referenced only in README marketing. The one real obligation is Apache-2.0 §4(d): propagate the NOTICE file if you redistribute. A chore an MIT-only stack does not have.
 
-For Cambium's workload, brand seeds, token sets, thumbnails as Blobs, Dexie's 32 kB buys compound indexes, live queries, schema migrations, and a query DSL. Cambium has none of those problems.
+For unbranded-theme's workload, brand seeds, token sets, thumbnails as Blobs, Dexie's 32 kB buys compound indexes, live queries, schema migrations, and a query DSL. unbranded-theme has none of those problems.
 
 **Do you need IndexedDB at all?** Yes, and the Blobs decide it. `localStorage` is synchronous, string-only, and capped near 5 MB; storing thumbnails there means base64, which inflates them about a third and blocks the main thread on every read. IndexedDB stores Blobs natively. Once `idb` costs 1.5 kB, one storage layer beats two.
 
@@ -924,13 +924,13 @@ There is no platform replacement, and the negative is clean:
 
 **The republish anomaly is resolved, and it is a point in fflate's favour.** Versions 0.4.9, 0.5.4, 0.6.11, and 0.7.5 were published on 2026-07-20 within seconds of each other. They are coordinated security backports for [GHSA-px8p-9vwx-vf98](https://github.com/advisories/GHSA-px8p-9vwx-vf98) (CVE-2026-45820, medium, published 2026-07-22): `unzipSync()` enters an infinite loop on a crafted ZIP whose central directory declares the ZIP64 sentinel `compressed_size=0xFFFFFFFF` without the required `0x0001` extra field. The maintainer patched every supported release line two days *before* the advisory went public—textbook coordinated disclosure. Diffing the tarballs confirms the fix is present (`z64e` gains a length-bound parameter in 0.7.5) and that no files were injected.
 
-Cambium is almost certainly unaffected regardless: the bug is in parsing untrusted archives. Cambium emits zips (spec story 57) and imports only its own exports (story 64).
+unbranded-theme is almost certainly unaffected regardless: the bug is in parsing untrusted archives. unbranded-theme emits zips (spec story 57) and imports only its own exports (story 64).
 
 **`jszip` 3.10.2—avoid.** Published [2026-09-08](https://registry.npmjs.org/jszip) after sitting since 2022. That release is a maintenance revival, not a security fix—CI migration, Node 18+ Blob support, cross-realm type detection, missing `defaults` types. Good to see; 385 issues still open.
 
 Two corrections worth recording. The dual `(MIT OR GPL-3.0-or-later)` license is **disjunctive**—you choose MIT and the GPL arm is irrelevant. And the `readable-stream` bloat is real but *inside* the 30.3 kB rather than additive: jszip's `browser` field redirects to a prebuilt UMD bundle with those dependencies already baked in, so a bundler pulls exactly one input. The consequence is worse than the bloat—an opaque UMD blob with no `module` field and no `exports` map means **zero tree-shaking**. You pay 30.3 kB to zip three text files, against fflate's 4.6 kB.
 
-**`client-zip` 2.5.1: situational.** MIT, published [2026-09-14](https://registry.npmjs.org/client-zip), healthy repo, the smallest at 2.5 kB gzip. But its own README states it "does *not* compress the files or unzip existing archives": it writes STORE-method archives only. For Cambium's payload of JSON, CSS, and Markdown, which compresses five to ten times over, that trades a much larger download for 2 kB of JavaScript. Wrong trade.
+**`client-zip` 2.5.1: situational.** MIT, published [2026-09-14](https://registry.npmjs.org/client-zip), healthy repo, the smallest at 2.5 kB gzip. But its own README states it "does *not* compress the files or unzip existing archives": it writes STORE-method archives only. For unbranded-theme's payload of JSON, CSS, and Markdown, which compresses five to ten times over, that trades a much larger download for 2 kB of JavaScript. Wrong trade.
 
 **Can the platform do it?** No. Per the [WHATWG Compression spec](https://compression.spec.whatwg.org/#dom-compressionstream-compressionstream), `CompressionStream` accepts `gzip`, `deflate`, `deflate-raw`, `brotli`, and `zstd`. Those are compression *algorithms*; a zip file is a *container*: local headers, central directory, end-of-central-directory record, CRC-32 checksums. The platform gives you one of five parts and exposes no CRC-32. Hand-rolling the rest is exactly the class of off-by-one code that produced the advisory above.
 
@@ -976,7 +976,7 @@ Safari is not the laggard, contrary to the usual assumption—Firefox is, and on
 
 pica's README is candid that native resize quality is unspecified: its resize feature "is blocked in the default pica config… The result with `cib` enabled will depend on your browser." `resizeQuality: 'high'` is a hint, not a contract.
 
-**Verdict for Cambium: use the platform.** The consumer of these images is a vision model, not a human retina. Resampling softness at 1024px sits well below what a vision model resolves, and most vision APIs resize to their own tile grid on arrival anyway. Paying 16.6 kB plus a `wasm-unsafe-eval` CSP relaxation to win a difference the consumer cannot perceive is a bad trade.
+**Verdict for unbranded-theme: use the platform.** The consumer of these images is a vision model, not a human retina. Resampling softness at 1024px sits well below what a vision model resolves, and most vision APIs resize to their own tile grid on arrival anyway. Paying 16.6 kB plus a `wasm-unsafe-eval` CSP relaxation to win a difference the consumer cannot perceive is a bad trade.
 
 ```ts
 async function downscale(file: Blob, maxEdge = 1024): Promise<Blob> {
@@ -1040,7 +1040,7 @@ export default defineConfig({
 });
 ```
 
-**Running axe in a real browser is a correctness requirement, not a nicety.** axe-core measures *rendered* accessibility: computed color, layout, stacking, visibility. jsdom and happy-dom do no layout and no cascade resolution, so the entire `cat.color` rule family, `color-contrast` included, is unreliable or inert there. That is the root cause behind vitest-axe's DOM-implementation issues, and it is the rule family Cambium cares about most.
+**Running axe in a real browser is a correctness requirement, not a nicety.** axe-core measures *rendered* accessibility: computed color, layout, stacking, visibility. jsdom and happy-dom do no layout and no cascade resolution, so the entire `cat.color` rule family, `color-contrast` included, is unreliable or inert there. That is the root cause behind vitest-axe's DOM-implementation issues, and it is the rule family unbranded-theme cares about most.
 
 No maintained successor to `vitest-axe` has emerged, and that is informative: with browser mode stable, the wrapper package is obsolete. Call `axe.run()` and assert on the result. A ten-line local matcher replaces the dead dependency.
 
@@ -1048,7 +1048,7 @@ No maintained successor to `vitest-axe` has emerged, and that is informative: wi
 
 ### axe-core's MPL-2.0 Licence
 
-Flagging it was right; for Cambium it is a non-issue.
+Flagging it was right; for unbranded-theme it is a non-issue.
 
 MPL-2.0 is **file-level** copyleft. Obligations attach to *distribution*, and test files never ship. In `devDependencies` there is nothing to comply with. Even bundled, §3.3 lets you distribute a Larger Work under terms of your choice provided the covered files themselves stay under MPL—for axe-core that means pointing at its public repository. Your code is unaffected. This is categorically unlike the GPL arm of jszip's dual license.
 
@@ -1060,9 +1060,9 @@ This would be a category error, for three concrete reasons.
 
 **axe-core has no usable standalone contrast function.** The internals live under `axe.commons`, and axe's own [API documentation](https://github.com/dequelabs/axe-core/blob/develop/doc/API.md) states that `axe.setup()` is required to build the `VirtualNode` tree before those functions run. Asserting one token pair would mean mounting DOM nodes, styling them, and running a full rule pass—to divide two luminance numbers.
 
-**The generator is a pure function, so test it like one.** Cambium's stage 2 is explicitly deterministic and network-free. Unit tests on `wcagContrast` run in microseconds, report the exact ratio on failure, and can exhaustively check *every* declared pair against *every* background—coverage axe could never reach, because axe only sees what you rendered.
+**The generator is a pure function, so test it like one.** unbranded-theme's stage 2 is explicitly deterministic and network-free. Unit tests on `wcagContrast` run in microseconds, report the exact ratio on failure, and can exhaustively check *every* declared pair against *every* background—coverage axe could never reach, because axe only sees what you rendered.
 
-**The two tests answer different questions, and Cambium wants both.**
+**The two tests answer different questions, and unbranded-theme wants both.**
 
 | Question | Tool | Scope |
 |---|---|---|
@@ -1098,7 +1098,7 @@ Issue #21 names Zustand by name for the workspace UI store: the record that is o
 
 Published 2026-08-13, MIT, zero runtime dependencies. Confirmed against the [registry](https://registry.npmjs.org/zustand) and the [LICENSE file](https://github.com/pmndrs/zustand/blob/main/LICENSE) in the tarball. The [repository](https://github.com/pmndrs/zustand) carries two open issues against 58,700 stars, both documentation requests, and last pushed 2026-09-14. That is the healthiest maintenance signal of anything in this document.
 
-**Measured size.** The `create` entry pulls in React's `useSyncExternalStore`, so these numbers externalize `react` and `react-dom`: Cambium already ships React 19.3.0 in first load, and bundling it a second time here would price it twice. Same command as the rest of this document, with that one addition: `esbuild <entry> --bundle --minify --format=esm --platform=browser --target=es2022 --external:react --external:react-dom`, then `gzip -9`.
+**Measured size.** The `create` entry pulls in React's `useSyncExternalStore`, so these numbers externalize `react` and `react-dom`: unbranded-theme already ships React 19.3.0 in first load, and bundling it a second time here would price it twice. Same command as the rest of this document, with that one addition: `esbuild <entry> --bundle --minify --format=esm --platform=browser --target=es2022 --external:react --external:react-dom`, then `gzip -9`.
 
 | Import | Gzip |
 |---|---|
@@ -1122,7 +1122,7 @@ Published 2026-08-13, MIT, zero runtime dependencies. Confirmed against the [reg
 
 **Persistence middleware is separable, and issue #21's ask holds up.** `persist` lives in the same file as `devtools`, `subscribeWithSelector`, `combine`, and `redux`, but nothing in the core store imports it, and nothing forces a caller to. A store built from plain `create()` never touches storage; the store's own interface is what calls `idb`, matching the issue's own framing: "It calls the storage layer. It does not become the storage layer." A grep for `zustand/middleware` after the ticket lands is a real, mechanical check, and the issue already names it as the done condition.
 
-**One closed CVE report, checked and dismissed.** Zustand's issue tracker carries a closed report titled "CVE-2025-55182 (CRITICAL)." Reading it: the CVE is a React Server Components remote-code-execution bug, filed against `pmndrs/zustand` only because Zustand depends on React, not because Zustand is affected. Cambium already ships React 19.3.0, past the 19.2.1 patch line, and ships as a static export with no server functions. [OSV.dev](https://osv.dev) carries no advisory against the `zustand` package at any version.
+**One closed CVE report, checked and dismissed.** Zustand's issue tracker carries a closed report titled "CVE-2025-55182 (CRITICAL)." Reading it: the CVE is a React Server Components remote-code-execution bug, filed against `pmndrs/zustand` only because Zustand depends on React, not because Zustand is affected. unbranded-theme already ships React 19.3.0, past the 19.2.1 patch line, and ships as a static export with no server functions. [OSV.dev](https://osv.dev) carries no advisory against the `zustand` package at any version.
 
 ### The Alternative
 
@@ -1130,7 +1130,7 @@ Three options surfaced besides Zustand. None displaces it for this ticket.
 
 **Jotai** composes state bottom-up from many small atoms rather than one store object. Measured: an `atom` plus `useAtom` kit costs 3.2 kB gzipped, seven times Zustand's core. Issue #21 wants one store holding four named pieces of state that read and commit together. That shape fits a single top-down store natively; forcing it out of composed atoms works against the library's own grain.
 
-**Valtio** wraps state in a Proxy so mutation looks and feels direct. Measured: a `proxy` plus `useSnapshot` kit costs 2.5 kB gzipped. Size is not the problem here. Issue #21's acceptance criteria state that committing a generation creates a new version and never mutates an existing one, and Valtio's entire pitch is transparent in-place mutation, exactly the habit this ticket exists to prevent. Zustand's `set((s) => ({ ...s, ... }))` pattern already reads as "produce a new state" before a single line of Cambium's own code runs.
+**Valtio** wraps state in a Proxy so mutation looks and feels direct. Measured: a `proxy` plus `useSnapshot` kit costs 2.5 kB gzipped. Size is not the problem here. Issue #21's acceptance criteria state that committing a generation creates a new version and never mutates an existing one, and Valtio's entire pitch is transparent in-place mutation, exactly the habit this ticket exists to prevent. Zustand's `set((s) => ({ ...s, ... }))` pattern already reads as "produce a new state" before a single line of unbranded-theme's own code runs.
 
 **Plain React context with `useSyncExternalStore`** costs nothing to install. It is also, almost verbatim, what Zustand's vanilla core already is: a `Set` of listeners plus `setState`, `getState`, and `subscribe`, at 0.3 kB of shipped code. Writing that by hand gives up what the library already carries at that size: selector memoization, an equality-function hook (`useShallow`), and a pattern any future contributor, human or agent, already knows how to read and test.
 
@@ -1185,6 +1185,6 @@ The contrast repair loop, the thing the spec frames as hard, is about fifteen li
 
 The spec names generating a twelve-step scale that "actually hits those perceptual targets" as the principal technical risk. The research says the risk is real but differently shaped: **there are almost no published targets to hit.**
 
-Radix documents one numeric guarantee (steps 11 and 12 at Lc 60 and Lc 90 APCA against step 2), states it in APCA rather than WCAG, and its own hand-tuned scales have failed the previous WCAG-stated version of that guarantee since February 2024 without a fix. The reference implementation is therefore a **taste** target, not a correctness one, and Cambium cannot validate against it.
+Radix documents one numeric guarantee (steps 11 and 12 at Lc 60 and Lc 90 APCA against step 2), states it in APCA rather than WCAG, and its own hand-tuned scales have failed the previous WCAG-stated version of that guarantee since February 2024 without a fix. The reference implementation is therefore a **taste** target, not a correctness one, and unbranded-theme cannot validate against it.
 
-Two practical consequences. Budget the time for defining and defending a step-role target table, because that artifact does not exist anywhere and Cambium has to invent it. And be careful in the product copy: repairing to WCAG 2.2 AA is the right call—APCA appears nowhere in the [WCAG 3.0 Working Draft of 10 September 2026](https://www.w3.org/TR/wcag-3.0/), which states outright that "the contrast algorithm used in WCAG 3 is yet to be determined"—but it means Cambium implements a different guarantee from the one Radix documents. Say so rather than implying Radix compliance.
+Two practical consequences. Budget the time for defining and defending a step-role target table, because that artifact does not exist anywhere and unbranded-theme has to invent it. And be careful in the product copy: repairing to WCAG 2.2 AA is the right call—APCA appears nowhere in the [WCAG 3.0 Working Draft of 10 September 2026](https://www.w3.org/TR/wcag-3.0/), which states outright that "the contrast algorithm used in WCAG 3 is yet to be determined"—but it means unbranded-theme implements a different guarantee from the one Radix documents. Say so rather than implying Radix compliance.

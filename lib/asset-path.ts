@@ -3,7 +3,7 @@
  */
 export function assetPath(
 	path: string,
-	basePath: string = process.env.NEXT_PUBLIC_CAMBIUM_BASE_PATH ?? '',
+	basePath: string = process.env.NEXT_PUBLIC_UNBRANDED_THEME_BASE_PATH ?? '',
 ): string {
 	return `${basePath}${path}`;
 }

@@ -26,7 +26,7 @@ describe('estimateStorageUsage', () => {
 	});
 
 	// Safari did not ship `estimate()` until 17, and `fake-indexeddb` fakes the IndexedDB globals
-	// alone, so the missing-API path is the one Cambium's own tests run in.
+	// alone, so the missing-API path is the one unbranded-theme's own tests run in.
 	it('resolves null where the Storage API is unavailable', async () => {
 		expect(await estimateStorageUsage(undefined)).toBeNull();
 		expect(await estimateStorageUsage({} as StorageManager)).toBeNull();

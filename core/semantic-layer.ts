@@ -1,7 +1,7 @@
 import type { BrandSeed } from './brand-seed';
 import { deriveNonColor } from './derive-non-color';
 import { contrastFromOklch } from './oklch';
-import { CAMBIUM_NAMESPACE, inheritedFrom } from './provenance';
+import { UNBRANDED_THEME_NAMESPACE, inheritedFrom } from './provenance';
 import { BALANCED, type InterpretationParams } from './interpretation';
 import type { RampSet, SchemeName } from './scale-engine';
 import { type ContrastingPair, type SemanticAlias, SEMANTIC_MAP } from './semantic-map';
@@ -95,7 +95,7 @@ function semanticFor(ramps: RampSet): Record<string, SemanticEntry> {
  * that step.
  */
 function inherit(step: RampStep, rationale: string): TokenExtensions {
-	return inheritedFrom(step.$extensions[CAMBIUM_NAMESPACE], rationale);
+	return inheritedFrom(step.$extensions[UNBRANDED_THEME_NAMESPACE], rationale);
 }
 
 function fixedEntry(ramps: RampSet, alias: SemanticAlias): SemanticEntry {

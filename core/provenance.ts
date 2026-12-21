@@ -8,14 +8,14 @@ import type { SeedField, TokenExtensions, TokenProvenance } from './token-set';
 export type { SeedField, TokenProvenance } from './token-set';
 
 /**
- * The `$extensions` namespace every Cambium token files its provenance under.
+ * The `$extensions` namespace every unbranded-theme token files its provenance under.
  *
  * DTCG reserves `$extensions` for vendor data keyed by a namespace, and a tool walking the set
  * reads exactly one key. Seven modules attach payloads, so the string is spelled here and nowhere
  * else: a typo in any one of them ships a set that parses everywhere except at the key the whole
  * feature is read through.
  */
-export const CAMBIUM_NAMESPACE = 'com.cambium';
+export const UNBRANDED_THEME_NAMESPACE = 'com.unbranded.theme';
 
 /**
  * A value placed directly out of the seed: the brand key colour at step 9 is the colour the image
@@ -23,12 +23,12 @@ export const CAMBIUM_NAMESPACE = 'com.cambium';
  * consumer reading `observed` is being told it can point at the reference image.
  */
 export function observed(seedField: SeedField, rationale: string): TokenExtensions {
-	return { [CAMBIUM_NAMESPACE]: { provenance: 'observed', rationale, seedField } };
+	return { [UNBRANDED_THEME_NAMESPACE]: { provenance: 'observed', rationale, seedField } };
 }
 
 /** A value computed from a seed field that was stated — the curve applied to a colour the brand supplied. */
 export function derived(seedField: SeedField, rationale: string): TokenExtensions {
-	return { [CAMBIUM_NAMESPACE]: { provenance: 'derived', rationale, seedField } };
+	return { [UNBRANDED_THEME_NAMESPACE]: { provenance: 'derived', rationale, seedField } };
 }
 
 /**
@@ -37,7 +37,7 @@ export function derived(seedField: SeedField, rationale: string): TokenExtension
  * back null from a keyless read, so this is the common case rather than the edge one.
  */
 export function invented(rationale: string): TokenExtensions {
-	return { [CAMBIUM_NAMESPACE]: { provenance: 'invented', rationale, seedField: null } };
+	return { [UNBRANDED_THEME_NAMESPACE]: { provenance: 'invented', rationale, seedField: null } };
 }
 
 /**

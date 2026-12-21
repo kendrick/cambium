@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { BrandSeedSchema } from './brand-seed';
-import { CAMBIUM_NAMESPACE } from './provenance';
+import { UNBRANDED_THEME_NAMESPACE } from './provenance';
 
 /**
  * The three provenance values, ordered by distance from the brand: a value read off the seed, a
@@ -90,9 +90,9 @@ export const TokenProvenanceSchema = z.discriminatedUnion('provenance', [
  * are two ways of not preserving, and one token carrying another tool's namespace would have taken
  * the whole set down.
  *
- * Two different things were conflated here. A Cambium payload misfiled, whether as bare
+ * Two different things were conflated here. A unbranded-theme payload misfiled, whether as bare
  * `provenance` and `rationale` keys beside the value or under a near-miss spelling, is still a
- * parse error: `com.cambium` is required, and every shape around this one is still strict. Another
+ * parse error: `com.unbranded.theme` is required, and every shape around this one is still strict. Another
  * tool's namespace is not ours to judge, so it parses and comes back untouched.
  *
  * `core/provenance.test.ts` proves that preservation through `JSON.stringify` and through
@@ -100,7 +100,7 @@ export const TokenProvenanceSchema = z.discriminatedUnion('provenance', [
  * write actually takes.
  */
 export const TokenExtensionsSchema = z.looseObject({
-	[CAMBIUM_NAMESPACE]: TokenProvenanceSchema,
+	[UNBRANDED_THEME_NAMESPACE]: TokenProvenanceSchema,
 });
 
 /**
@@ -194,7 +194,7 @@ export function stepForAlias<T>(
  * A semantic entry was a bare alias string until it had to carry provenance, and a string has
  * nowhere to put it.
  *
- * The key stays `alias` rather than DTCG's `$value`. Cambium's alias is `ramp.step`, DTCG's is
+ * The key stays `alias` rather than DTCG's `$value`. unbranded-theme's alias is `ramp.step`, DTCG's is
  * `{group.token}`, and sharing the key would invite a reader to treat one as the other. The
  * borrowed key here is `$extensions` and only that.
  */
@@ -497,7 +497,7 @@ function sameValue(a: unknown, b: unknown): boolean {
 }
 
 /**
- * Of two mirrored `$extensions` objects, only Cambium's own payload has to agree.
+ * Of two mirrored `$extensions` objects, only unbranded-theme's own payload has to agree.
  *
  * Ours describes one derivation, so two copies disagreeing about it is corruption of data this
  * pipeline wrote and stays a parse error. A namespace belonging to somebody else is not compared at
@@ -507,7 +507,7 @@ function sameOwnProvenance(a: unknown, b: unknown): boolean {
 	const left = a as Record<string, unknown> | null;
 	const right = b as Record<string, unknown> | null;
 
-	return sameValue(left?.[CAMBIUM_NAMESPACE], right?.[CAMBIUM_NAMESPACE]);
+	return sameValue(left?.[UNBRANDED_THEME_NAMESPACE], right?.[UNBRANDED_THEME_NAMESPACE]);
 }
 
 /**
@@ -525,13 +525,13 @@ function sameOwnProvenance(a: unknown, b: unknown): boolean {
  *
  * A foreign `$extensions` namespace is deliberately exempt, and that line is the surprising one in
  * this file. Read the justification above before correcting it: what the mirror protects is the
- * theme a consumer renders. Values decide that and have to agree. Cambium's own payload has to
+ * theme a consumer renders. Values decide that and have to agree. unbranded-theme's own payload has to
  * agree too, because it describes one derivation and two answers would mean one of them is wrong.
  * Another tool's annotation decides nothing a consumer renders, so two copies carrying different
  * notes still emit the same light theme.
  *
  * Requiring the mirror to hold there would reject a file no conforming tool could have written.
- * Nothing announces that Cambium duplicates its light scheme at the top level, so a tool that walks
+ * Nothing announces that unbranded-theme duplicates its light scheme at the top level, so a tool that walks
  * a file and annotates the copy it found has done the only thing available to it, and failing the
  * whole set over that is the same DTCG 5.2.3 breach `TokenExtensionsSchema` exists to fix, one
  * layer further in.
@@ -574,7 +574,7 @@ function checkMirroredLayers(
  * `TokenExtensionsSchema` is the one deliberate exception and its own docblock says why: DTCG
  * requires a tool to preserve extension data it does not understand, and refusing a foreign
  * namespace fails that requirement the same way silently dropping one would. Strictness here
- * protects data Cambium wrote; looseness there protects data somebody else wrote.
+ * protects data unbranded-theme wrote; looseness there protects data somebody else wrote.
  *
  * The nine non-colour categories are siblings of the colour layers rather than one `nonColor`
  * block, because an export adapter asks for a category by name and reads `tokenSet.radius`, and

@@ -30,7 +30,7 @@ import type { Ramp, RampStep, TokenExtensions } from './token-set';
  * Persisted on every version as `scaleEngine`, because the same seed under a different engine
  * produces different ramps and a stored token set has to say which one made it.
  *
- * `-2`, not `-1`: `cambium-oklch-1` named the engine from #62 on, and #79 and #97 both changed its
+ * `-2`, not `-1`: `unbranded-theme-oklch-1` named the engine from #62 on, and #79 and #97 both changed its
  * ramps without moving it, so a record stamped `-1` can't say which of those outputs it had. The
  * digest pin starts here, under an id that has only ever meant one output. Records stamped `-1` keep
  * their stamp, which is honest about them: they came from some earlier engine.
@@ -40,7 +40,7 @@ import type { Ramp, RampStep, TokenExtensions } from './token-set';
  * shares `-2`'s digest. Tokens are never stored, so a version stamped `-2` re-derives under the new
  * rule.
  */
-export const OKLCH_SCALE_ENGINE_ID = 'cambium-oklch-3';
+export const OKLCH_SCALE_ENGINE_ID = 'unbranded-theme-oklch-3';
 
 /**
  * Lightness per step, measured as the median across the sixty-two solid Radix scales and rounded.
@@ -420,7 +420,7 @@ function clearOfReservedHues(preferred: number, reserved: readonly number[]): nu
  * same family at different angles rather than as two unrelated colours.
  *
  * An observed accent is never moved. It is a colour that exists in the brand, and nudging it away
- * from a status hue Cambium chose would be the tool overruling the evidence.
+ * from a status hue unbranded-theme chose would be the tool overruling the evidence.
  */
 function accentAnchor(
 	accentKey: KeyColor | undefined,
@@ -614,7 +614,7 @@ export function createOklchScaleEngine(): ScaleEngine {
 		generate(seed: BrandSeed, params: InterpretationParams): ScaleEngineResult {
 			const keyColors = seed.keyColors ?? [];
 			// A seed with no colour at all has no brand to build from, and inventing one would make
-			// the output a palette Cambium chose rather than an interpretation of the image.
+			// the output a palette unbranded-theme chose rather than an interpretation of the image.
 			const source = pickKeyColor(keyColors, 'brand') ?? keyColors[0];
 
 			if (!source) return { ok: false, error: { kind: 'no-key-colors' } };

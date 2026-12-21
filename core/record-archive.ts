@@ -129,7 +129,7 @@ export function deserializeRecord(bytes: Uint8Array): DeserializeResult {
 	if (directory.unpackedBytes > MAX_UNPACKED_BYTES) {
 		return fail(
 			'too-large',
-			`This archive would unpack to more than ${MAX_UNPACKED_BYTES / (1024 * 1024)} MiB, the most Cambium will open.`,
+			`This archive would unpack to more than ${MAX_UNPACKED_BYTES / (1024 * 1024)} MiB, the most unbranded-theme will open.`,
 		);
 	}
 
@@ -204,7 +204,7 @@ export function deserializeRecord(bytes: Uint8Array): DeserializeResult {
 
 		return fail(
 			'invalid-record',
-			`The record in this archive is not one this version of Cambium can read: ${path}: ${issue?.message ?? 'invalid'}.`,
+			`The record in this archive is not one this version of unbranded-theme can read: ${path}: ${issue?.message ?? 'invalid'}.`,
 		);
 	}
 

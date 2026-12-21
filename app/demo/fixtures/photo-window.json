@@ -67,10 +67,10 @@
 			"model": "gpt-5.6-terra",
 			"promptVersion": "seed-v4",
 			"rawResponse": "{\"keyColors\":[{\"oklch\":[0.58,0.035,225],\"proposedRole\":\"brand\",\"sourceImageId\":\"df9fc4c6-adfa-45da-8f7a-d15da03de0cf\",\"sourceRegion\":null}],\"neutralTemperature\":{\"hue\":225,\"chroma\":0.012},\"radiusCharacter\":null,\"shadowCharacter\":{\"spread\":\"diffuse\",\"tintFromSurface\":true},\"trackingFeel\":null,\"typeClassification\":null,\"suggestedPairing\":null,\"typeScaleRatio\":null,\"imageClassifications\":[{\"imageId\":\"df9fc4c6-adfa-45da-8f7a-d15da03de0cf\",\"detected\":\"photo\"}],\"expressive\":[{\"axis\":\"Calm\",\"score\":91},{\"axis\":\"Artistic\",\"score\":83},{\"axis\":\"Sophisticated\",\"score\":72},{\"axis\":\"Sincere\",\"score\":63}]}",
-			"scaleEngine": "cambium-oklch-1",
+			"scaleEngine": "unbranded-theme-oklch-1",
 			"fontTable": {
 				"source": "in-repo",
-				"version": "cambium-curated-1"
+				"version": "unbranded-theme-curated-1"
 			},
 			"interpretation": "balanced",
 			"overrides": [],

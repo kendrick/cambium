@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { BrandRecordSchema, SCHEMA_VERSION } from './brand-record';
 import { BrandSeedSchema } from './brand-seed';
-import { CAMBIUM_NAMESPACE, derived, invented, observed } from './provenance';
+import { UNBRANDED_THEME_NAMESPACE, derived, invented, observed } from './provenance';
 import { NON_COLOR_FIXTURE, SHADOW_FIXTURE } from './token-set.fixture';
 import { TokenOverrideSchema } from './token-overrides';
 import { TokenSetSchema } from './token-set';
@@ -73,8 +73,8 @@ const record = {
 			model: 'claude-opus-5',
 			promptVersion: 'seed-v4',
 			rawResponse: '{"keyColors":[{"proposedRole":"brand"}]}',
-			scaleEngine: 'cambium-oklch-1',
-			fontTable: { source: 'in-repo', version: 'cambium-curated-1' },
+			scaleEngine: 'unbranded-theme-oklch-1',
+			fontTable: { source: 'in-repo', version: 'unbranded-theme-curated-1' },
 			interpretation: 'balanced',
 			overrides: [{ kind: 'value', category: 'radius', path: ['lg', 'value'], value: 1 }],
 			pins: ['keyColors.0'],
@@ -120,7 +120,7 @@ describe('schema strictness', () => {
 
 	it('rejects a payload filed under a namespace nobody reads', () => {
 		const mistyped = patchedStep({
-			$extensions: { 'com.example': stepPayload[CAMBIUM_NAMESPACE] },
+			$extensions: { 'com.example': stepPayload[UNBRANDED_THEME_NAMESPACE] },
 		});
 
 		expect(TokenSetSchema.safeParse(mistyped).success).toBe(false);
@@ -136,25 +136,31 @@ describe('schema strictness', () => {
 		[
 			'an invented token pointing at a seed field',
 			{
-				...invented('nothing in the seed reached this')[CAMBIUM_NAMESPACE],
+				...invented('nothing in the seed reached this')[UNBRANDED_THEME_NAMESPACE],
 				seedField: 'keyColors',
 			},
 		],
 		[
 			'an observed token pointing at no seed field',
-			{ ...observed('keyColors', 'places the brand colour')[CAMBIUM_NAMESPACE], seedField: null },
+			{
+				...observed('keyColors', 'places the brand colour')[UNBRANDED_THEME_NAMESPACE],
+				seedField: null,
+			},
 		],
 		[
 			'a token tracing to a field no seed declares',
-			{ ...stepPayload[CAMBIUM_NAMESPACE], seedField: 'vibes' },
+			{ ...stepPayload[UNBRANDED_THEME_NAMESPACE], seedField: 'vibes' },
 		],
 		[
 			'a rationale running to a second sentence',
-			{ ...stepPayload[CAMBIUM_NAMESPACE], rationale: 'Takes the brand hue. Then solves it.' },
+			{
+				...stepPayload[UNBRANDED_THEME_NAMESPACE],
+				rationale: 'Takes the brand hue. Then solves it.',
+			},
 		],
-		['an empty rationale', { ...stepPayload[CAMBIUM_NAMESPACE], rationale: '' }],
+		['an empty rationale', { ...stepPayload[UNBRANDED_THEME_NAMESPACE], rationale: '' }],
 	])('rejects %s', (_name, payload) => {
-		const patched = patchedStep({ $extensions: { [CAMBIUM_NAMESPACE]: payload } });
+		const patched = patchedStep({ $extensions: { [UNBRANDED_THEME_NAMESPACE]: payload } });
 
 		expect(TokenSetSchema.safeParse(patched).success).toBe(false);
 	});

@@ -49,7 +49,7 @@ const GUIDANCE_COPY: Record<GuidanceKey, string> = {
 	empty:
 		'Start with whatever carries the brand: a logo, a product screenshot, a poster, a photograph. One image is enough.',
 	untagged:
-		'Automatic is fine, and the model classifies each image itself. Tag them and Cambium can say what the set is still missing.',
+		'Automatic is fine, and the model classifies each image itself. Tag them and unbranded-theme can say what the set is still missing.',
 	'needs-mark':
 		'Nothing here states the brand colour outright. A logo settles which colour is the brand and which is only the background.',
 	'needs-surfaces':
@@ -108,7 +108,7 @@ function sizeLabel(bytes: number): string {
  */
 function rejectionNotice(name: string, detected: string | null): string {
 	return detected
-		? `${name} looks like ${detected}. Cambium reads PNG, JPEG, and WebP.`
+		? `${name} looks like ${detected}. unbranded-theme reads PNG, JPEG, and WebP.`
 		: `${name} is not a PNG, JPEG, or WebP.`;
 }
 
@@ -508,7 +508,7 @@ export function UploadForm({ onSaved }: UploadFormProps) {
 				    `BrandRecordSchema.brandUrl` stores it as plain text for exactly that reason (#77): a
 				    field that is never parsed or requested cannot fail on the domains-without-scheme people
 				    actually type. */}
-				<p className="text-muted-foreground text-sm">Cambium never opens it.</p>
+				<p className="text-muted-foreground text-sm">unbranded-theme never opens it.</p>
 			</div>
 
 			{/* `busy` is `aria-disabled` for the same reason as the file input: `disabled` would drop the

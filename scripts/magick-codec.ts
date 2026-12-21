@@ -119,7 +119,7 @@ async function writeTempFile(dir: string, name: string, blob: Blob): Promise<str
 export function createMagickCodec(): ImageCodec {
 	return {
 		async decode(blob, resize): Promise<DecodedImage> {
-			const dir = await mkdtemp(join(tmpdir(), 'cambium-magick-'));
+			const dir = await mkdtemp(join(tmpdir(), 'unbranded-theme-magick-'));
 
 			try {
 				const input = await writeTempFile(dir, 'input', blob);
@@ -137,7 +137,7 @@ export function createMagickCodec(): ImageCodec {
 		},
 
 		async encode(source, size): Promise<Blob> {
-			const dir = await mkdtemp(join(tmpdir(), 'cambium-magick-'));
+			const dir = await mkdtemp(join(tmpdir(), 'unbranded-theme-magick-'));
 
 			try {
 				const input = await writeTempFile(dir, 'input', source);

@@ -20,9 +20,9 @@ export type UnbrandedDsTokens = Record<string, Record<string, string>>;
 export type UnbrandedDsTheme = { name: string; displayName: string; tokens: UnbrandedDsTokens };
 
 export type UnbrandedDsReport = {
-	/** Target keys Cambium has no source for, filled with the vendored default. */
+	/** Target keys unbranded-theme has no source for, filled with the vendored default. */
 	defaulted: string[];
-	/** Cambium tokens the target declares no key for, so they reach neither output. */
+	/** unbranded-theme tokens the target declares no key for, so they reach neither output. */
 	unmapped: string[];
 	/** Foregrounds moved so a vendored contrast pair clears the target's own measurement. */
 	adjusted: UnbrandedDsAdjustment[];
@@ -57,7 +57,7 @@ const MAX_ADJUSTMENT_PASSES = 8;
 
 /**
  * One DTCG leaf the way the target's own source files write it: a string `$value` even for a
- * number or a weight, and no `$extensions`. That differs from Cambium's `DtcgToken`, whose values
+ * number or a weight, and no `$extensions`. That differs from unbranded-theme's `DtcgToken`, whose values
  * are typed, so this document doesn't reuse `DtcgDocument`.
  */
 export type UnbrandedDsSourceToken = { $value: string; $type: string };
@@ -100,12 +100,12 @@ export type UnbrandedDsMappingRow =
 	| { target: string; contrastAgainst: string; candidates: readonly string[] };
 
 /**
- * Target key → Cambium token path, or for one key a contrast pick between two colours. Both
+ * Target key → unbranded-theme token path, or for one key a contrast pick between two colours. Both
  * adapters and {@link unbrandedDsReport} read this one table: `defaulted` is every vendored key with
- * no row, `unmapped` is every Cambium path no row reads. So the report can't disagree with what was
+ * no row, `unmapped` is every unbranded-theme path no row reads. So the report can't disagree with what was
  * emitted, and adding a row is the only way to move a key off either list.
  *
- * Cambium paths follow `TokenSet`'s own field names, except that semantic colours sit under
+ * unbranded-theme paths follow `TokenSet`'s own field names, except that semantic colours sit under
  * `color.` since that's the name both vocabularies share.
  *
  * Exported for the test that checks every `target` is a key the target declares. The adapters only
@@ -113,9 +113,9 @@ export type UnbrandedDsMappingRow =
  */
 export const UNBRANDED_DS_MAPPING: readonly UnbrandedDsMappingRow[] = [
 	...COLOR_KEYS.map((key) => ({ target: `color.${key}`, source: `color.${key}` })),
-	// Cambium has no destructive-foreground, and no fixed default fits both schemes. The target's
+	// unbranded-theme has no destructive-foreground, and no fixed default fits both schemes. The target's
 	// own dark scheme keeps `destructive` dark (L 0.577), so its near-white default works there.
-	// Cambium's repaired dark `destructive` can be light (L 0.785 in the seed fixture), and the same
+	// unbranded-theme's repaired dark `destructive` can be light (L 0.785 in the seed fixture), and the same
 	// near-white measures 1.98:1 against it. So each scheme takes whichever of its own foreground and
 	// background reads better on its own `destructive`.
 	{
@@ -189,12 +189,12 @@ const THEME_IDENTITY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
  * own `name` and switch `data-theme` between them.
  *
  * Every foreground in the target's contrast pairs clears its threshold in the target's own
- * arithmetic, which is unrounded WCAG 2. Cambium's repair gates on 8-bit-rounded contrast and can
+ * arithmetic, which is unrounded WCAG 2. unbranded-theme's repair gates on 8-bit-rounded contrast and can
  * leave a pair at 4.49 there, so a failing foreground's lightness moves the minimum distance away
  * from its background. `report.adjusted` lists each move.
  *
  * Every key the target requires is present, so the document doesn't depend on the target merging it
- * onto its defaults, and `report.defaulted` names each value Cambium didn't supply. The same report
+ * onto its defaults, and `report.defaulted` names each value unbranded-theme didn't supply. The same report
  * is available for both schemes from {@link unbrandedDsReport}.
  *
  * Pass the contrast-repaired set, `withContrastRepairs(...).tokenSet`, which is what the app
@@ -240,7 +240,7 @@ export function toUnbrandedDsTheme(
 /**
  * The build-time theme source: one DTCG file per scheme at the path unbranded-ds's Style Dictionary
  * config walks, `themes/theme/<identity>/<scheme>.json`. Same values as {@link toUnbrandedDsTheme},
- * and the same contrast-repaired input. Which keys defaulted and which Cambium tokens have no key
+ * and the same contrast-repaired input. Which keys defaulted and which unbranded-theme tokens have no key
  * comes from {@link unbrandedDsReport}.
  *
  * Motion nests here where the runtime document flattens it. The build merges a theme file onto
@@ -303,14 +303,14 @@ export function toUnbrandedDsSource(
 /**
  * Every target key's value for one scheme, and the two report lists, all off
  * {@link UNBRANDED_DS_MAPPING}. A row
- * whose Cambium source this set happens not to hold falls back to the default and is reported
+ * whose unbranded-theme source this set happens not to hold falls back to the default and is reported
  * defaulted, so a sparse hand-built set can't leave a hole the target fills silently.
  */
 function mapScheme(
 	tokenSet: TokenSet,
 	scheme: UnbrandedDsScheme,
 ): { values: Map<string, string>; report: UnbrandedDsReport } {
-	const cambium = cambiumLeaves(tokenSet, scheme);
+	const ours = unbrandedThemeLeaves(tokenSet, scheme);
 	const resolved = resolveScheme(tokenSet.schemes[scheme]);
 	const values = new Map<string, string>();
 	const consumed = new Set<string>();
@@ -320,7 +320,7 @@ function mapScheme(
 		for (const [key, lightDefault] of Object.entries(keys)) {
 			const target = `${category}.${key}`;
 			const row = UNBRANDED_DS_MAPPING.find((entry) => entry.target === target);
-			const mapped = row ? readRow(row, cambium, resolved) : undefined;
+			const mapped = row ? readRow(row, ours, resolved) : undefined;
 
 			if (mapped) {
 				values.set(target, mapped.value);
@@ -333,7 +333,7 @@ function mapScheme(
 		}
 	}
 
-	const unmapped = [...cambium.keys()].filter((path) => !consumed.has(path));
+	const unmapped = [...ours.keys()].filter((path) => !consumed.has(path));
 	const adjusted = clearContrastPairs(values);
 
 	return { values, report: { defaulted, unmapped, adjusted } };
@@ -430,14 +430,14 @@ function cssContrast(foreground: string, background: string): number {
 	return contrastFromOklch(readOklch(foreground), readOklch(background));
 }
 
-/** One row's value for this scheme and the Cambium paths it read, or undefined if a source is absent. */
+/** One row's value for this scheme and the unbranded-theme paths it read, or undefined if a source is absent. */
 function readRow(
 	row: UnbrandedDsMappingRow,
-	cambium: Map<string, string>,
+	ours: Map<string, string>,
 	resolved: Record<string, Oklch>,
 ): { value: string; sources: string[] } | undefined {
 	if ('source' in row) {
-		const value = cambium.get(row.source);
+		const value = ours.get(row.source);
 
 		return value === undefined ? undefined : { value, sources: [row.source] };
 	}
@@ -461,11 +461,11 @@ function readRow(
 }
 
 /**
- * Every token Cambium generates for one scheme, keyed by path and already formatted as the CSS
+ * Every token unbranded-theme generates for one scheme, keyed by path and already formatted as the CSS
  * literal the target stores. Enumerated from the set rather than from {@link UNBRANDED_DS_MAPPING}, so a token
  * no row reads still shows up, and lands in `unmapped`.
  */
-function cambiumLeaves(tokenSet: TokenSet, scheme: UnbrandedDsScheme): Map<string, string> {
+function unbrandedThemeLeaves(tokenSet: TokenSet, scheme: UnbrandedDsScheme): Map<string, string> {
 	const colorScheme = tokenSet.schemes[scheme];
 	const { size, weight, lineHeight } = tokenSet.typography.values;
 	const leaves = new Map<string, string>();

@@ -1,5 +1,5 @@
 /**
- * How far Cambium strays from the seed, in Cambium's own terms.
+ * How far unbranded-theme strays from the seed, in unbranded-theme's own terms.
  *
  * These sit apart from any engine deliberately. A second scale engine translates them into its
  * native settings rather than replacing them, which is what keeps a preset meaning the same thing
@@ -8,7 +8,7 @@
  */
 
 /**
- * Cambium's own knobs, stated in Cambium's terms rather than any engine's.
+ * unbranded-theme's own knobs, stated in unbranded-theme's terms rather than any engine's.
  *
  * Two modules read a field off these: `core/oklch-scale-engine.ts` takes the four colour knobs, and
  * `shadowScale` takes `surfaceTinting`. `radiusScale`, `trackingScale` and `typeScale` take a seed
@@ -79,7 +79,7 @@ export const BALANCED: InterpretationParams = {
 };
 
 /**
- * The preset that trusts the seed over any opinion of Cambium's. `chromaSpread` and `harmonization`
+ * The preset that trusts the seed over any opinion of unbranded-theme's. `chromaSpread` and `harmonization`
  * hold Balanced's values rather than moving toward some more neutral setting, because damping the
  * chroma curve or pulling status hues toward the brand would already be a stance, and Faithful's
  * whole job is not taking one. `accentRotation` stays at Balanced's third-of-circle too: rotation

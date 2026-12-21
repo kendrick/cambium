@@ -31,12 +31,12 @@ import type { RampName } from './scale-engine';
  * shadcn ranks the three only in dark, where `--input` sits at white 15% against `--border`'s 10%
  * and `--ring` runs well past either. Its light defaults give `--border` and `--input` the same
  * value, so what shadcn supplies is a floor rather than a full ordering: `--input` never sits below
- * `--border`. Cambium separates the two by one step where shadcn left them tied, which is what
+ * `--border`. unbranded-theme separates the two by one step where shadcn left them tied, which is what
  * having a separate token for the role is for. Splitting a tie shadcn never broke is a judgement
  * rather than a reading of the contract, and it is the weakest joint in this argument.
  *
  * Reading the shipped values instead would argue for neither step. shadcn's light `--border`
- * measures 1.26:1 against its page background, under Cambium's step 6 at 1.51:1. Those greys are a
+ * measures 1.26:1 against its page background, under unbranded-theme's step 6 at 1.51:1. Those greys are a
  * taste choice, so they set the ordering here and leave the contrast to the step roles.
  *
  * `border` and `input` sit below 3:1 against the page deliberately: 1.51:1 and 1.80:1 in the light

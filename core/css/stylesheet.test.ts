@@ -44,7 +44,7 @@ import { toStylesheet } from './stylesheet';
 import { toThemeBlock } from './theme-block';
 
 /**
- * A consumer's stylesheet: Tailwind, then whatever Cambium generated, pasted in as a consumer would
+ * A consumer's stylesheet: Tailwind, then whatever unbranded-theme generated, pasted in as a consumer would
  * paste it. The candidate list stands in for the markup a real project would be scanned for.
  */
 async function compile(generated: string, candidates: readonly string[]): Promise<string> {
@@ -374,7 +374,7 @@ describe('toStylesheet', () => {
 	/*
 	 * The names #13's reviews showed breaking a consumer, each run the way the cases above run:
 	 * whatever the adapter hands back is compiled first, and the utility the name would have broken
-	 * has to come out reading Cambium's property. So with the whitelist gone, the first five cases
+	 * has to come out reading unbranded-theme's property. So with the whitelist gone, the first five cases
 	 * fail on what Tailwind made of the stylesheet, not only on a missing refusal.
 	 *
 	 * `tw-shadow` is the exception. `.shadow-md` compiles to the same bytes either way, because the
@@ -487,7 +487,7 @@ describe('toStylesheet', () => {
 	/*
 	 * The whitelist is only as sound as the vocabulary it admits. This compiles the generator's own
 	 * output, every name in every category, and checks each utility a consumer would write for it
-	 * reads Cambium's property and nothing Tailwind owns. A name added to the generator that
+	 * reads unbranded-theme's property and nothing Tailwind owns. A name added to the generator that
 	 * collides the way `base` or `mono` did fails here.
 	 */
 	it('compiles every name the generator emits onto the property this stylesheet declares', async () => {
@@ -537,7 +537,7 @@ describe('toStylesheet', () => {
 			if (!declared.has(property)) miswired.push(`${candidate}: ${property} is not declared`);
 
 			// Anything else a utility reads is Tailwind's, and the one expected case is a size's
-			// line-height companion from the stock theme, which Cambium doesn't set.
+			// line-height companion from the stock theme, which unbranded-theme doesn't set.
 			const companion = `--${candidate}--line-height`;
 			for (const other of read.filter((each) => !declared.has(each))) {
 				if (!(candidate.startsWith('text-') && other === companion)) {

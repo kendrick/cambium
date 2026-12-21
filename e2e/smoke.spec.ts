@@ -17,7 +17,7 @@ import { expect, test } from './fixtures';
 test('the landing route serves the upload form from the static export', async ({ page }) => {
 	await page.goto('/');
 
-	await expect(page.getByRole('heading', { level: 1, name: 'Cambium' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: 'unbranded-theme' })).toBeVisible();
 
 	await expect(page.getByLabel('Reference images')).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Save these references' })).toBeVisible();

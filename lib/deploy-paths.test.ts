@@ -8,16 +8,16 @@ describe('resolveDeployPaths', () => {
 	});
 
 	it('prefixes both basePath and assetPrefix when the flag is set', () => {
-		expect(resolveDeployPaths({ [BASE_PATH_ENV]: '/cambium' })).toEqual({
-			basePath: '/cambium',
-			assetPrefix: '/cambium',
+		expect(resolveDeployPaths({ [BASE_PATH_ENV]: '/unbranded-theme' })).toEqual({
+			basePath: '/unbranded-theme',
+			assetPrefix: '/unbranded-theme',
 		});
 	});
 
 	it('normalises a flag written without a leading slash or with a trailing one', () => {
-		expect(resolveDeployPaths({ [BASE_PATH_ENV]: 'cambium/' })).toEqual({
-			basePath: '/cambium',
-			assetPrefix: '/cambium',
+		expect(resolveDeployPaths({ [BASE_PATH_ENV]: 'unbranded-theme/' })).toEqual({
+			basePath: '/unbranded-theme',
+			assetPrefix: '/unbranded-theme',
 		});
 	});
 

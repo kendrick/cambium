@@ -2,7 +2,7 @@
  * Only `toSrgbHex` is covered here, and deliberately so. The rest of `core/oklch.ts` is exercised
  * through the engines that call it, where a wrong answer shows up as a ramp that misses its step
  * role or a pair that misses its floor. `toSrgbHex` has no such downstream: it writes a value
- * straight into a DTCG document for a tool Cambium never heard of, so nothing but a test here
+ * straight into a DTCG document for a tool unbranded-theme never heard of, so nothing but a test here
  * stands between a rounding bug and the artifact a user keeps.
  *
  * culori's `formatHex` is the ruler throughout, and the test has to reach for it because the

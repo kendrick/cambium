@@ -183,8 +183,8 @@ export function RecordLibrary({ firstRun }: { firstRun?: ReactNode }) {
 			</output>
 			{listing.kind === 'unavailable' ? (
 				<p className="text-sm">
-					Cambium couldn&apos;t read the brands saved in this browser. Blocked site data and private
-					browsing are the usual causes.
+					unbranded-theme couldn&apos;t read the brands saved in this browser. Blocked site data and
+					private browsing are the usual causes.
 				</p>
 			) : listing.items.length === 0 ? (
 				<div className="flex flex-col gap-3" data-library-first-run>
@@ -211,15 +211,15 @@ function UsageLine({ usage }: { usage: StorageUsage | null }) {
 	if (!usage) {
 		return (
 			<p className="text-muted-foreground text-xs" data-storage-usage="unknown">
-				This browser doesn&apos;t report how much storage Cambium is using.
+				This browser doesn&apos;t report how much storage unbranded-theme is using.
 			</p>
 		);
 	}
 
 	return (
 		<p className="text-muted-foreground text-xs" data-storage-usage={usage.usedBytes}>
-			Cambium is using {formatBytes(usage.usedBytes)} of the {formatBytes(usage.quotaBytes)} this
-			browser allows it.
+			unbranded-theme is using {formatBytes(usage.usedBytes)} of the {formatBytes(usage.quotaBytes)}{' '}
+			this browser allows it.
 		</p>
 	);
 }

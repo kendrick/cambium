@@ -104,7 +104,7 @@ const HAND_EDITED = 'hand-edited';
 
 function handEditedProvenance(active: BrandVersion): CommitProvenance {
 	return {
-		provider: 'cambium-workspace',
+		provider: 'unbranded-theme-workspace',
 		model: HAND_EDITED,
 		promptVersion: HAND_EDITED,
 		rawResponse: null,

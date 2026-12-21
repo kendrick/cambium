@@ -232,7 +232,12 @@ describe('applyOverrides', () => {
 			['a path to a whole token', { kind: 'value', category: 'radius', path: ['lg'], value: 1 }],
 			[
 				'a path into provenance',
-				{ kind: 'value', category: 'radius', path: ['lg', '$extensions', 'com.cambium'], value: 1 },
+				{
+					kind: 'value',
+					category: 'radius',
+					path: ['lg', '$extensions', 'com.unbranded.theme'],
+					value: 1,
+				},
 			],
 			[
 				'a blur the dark shadow cannot take',

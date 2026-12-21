@@ -1,7 +1,7 @@
 import type { BrandSeed } from '../brand-seed';
 import type { RepairEntry } from '../contrast/repair';
 import { toOklchCss } from '../css/oklch-css';
-import { CAMBIUM_NAMESPACE, type TokenProvenance } from '../provenance';
+import { UNBRANDED_THEME_NAMESPACE, type TokenProvenance } from '../provenance';
 import { RAMP_NAMES, type SchemeName } from '../scale-engine';
 import { VALUE_CATEGORIES } from '../token-overrides';
 import type { ColorScheme, TokenSet } from '../token-set';
@@ -52,9 +52,9 @@ function table(headers: readonly string[], rows: readonly (readonly string[])[])
 }
 
 export function extensionsOf(holder: {
-	$extensions: { [CAMBIUM_NAMESPACE]: TokenProvenance };
+	$extensions: { [UNBRANDED_THEME_NAMESPACE]: TokenProvenance };
 }): TokenProvenance {
-	return holder.$extensions[CAMBIUM_NAMESPACE];
+	return holder.$extensions[UNBRANDED_THEME_NAMESPACE];
 }
 
 /** The path a row prints, scheme-qualified the way `contrast/repair.ts`'s `PinKey` already spells one. */
@@ -175,7 +175,7 @@ function semanticEntries(tokens: TokenSet): ColourEntry[] {
 
 function recordEntries(
 	prefix: string,
-	values: Record<string, { $extensions: { [CAMBIUM_NAMESPACE]: TokenProvenance } }>,
+	values: Record<string, { $extensions: { [UNBRANDED_THEME_NAMESPACE]: TokenProvenance } }>,
 ): TokenEntry[] {
 	return Object.entries(values).map(([key, value]) => ({
 		path: `${prefix}.${key}`,
@@ -201,13 +201,15 @@ function shadowEntries(tokens: TokenSet): TokenEntry[] {
 /** The one shape `valueEntries`' walk bottoms out on; anything else found along the way is nesting. */
 function isValueHolder(
 	node: unknown,
-): node is { $extensions: { [CAMBIUM_NAMESPACE]: TokenProvenance } } {
+): node is { $extensions: { [UNBRANDED_THEME_NAMESPACE]: TokenProvenance } } {
 	if (typeof node !== 'object' || node === null || !Object.hasOwn(node, '$extensions'))
 		return false;
 
 	const extensions = (node as { $extensions: unknown }).$extensions;
 
-	return typeof extensions === 'object' && extensions !== null && CAMBIUM_NAMESPACE in extensions;
+	return (
+		typeof extensions === 'object' && extensions !== null && UNBRANDED_THEME_NAMESPACE in extensions
+	);
 }
 
 function walkValues(node: unknown, path: string, out: TokenEntry[]): void {

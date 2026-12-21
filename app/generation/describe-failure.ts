@@ -62,9 +62,9 @@ const REPAIRABLE: Record<'not-json' | 'schema' | 'record-schema', RepairableCopy
 		empty: 'Anthropic sent back an empty seed. Try again.',
 	},
 	schema: {
-		first: "Anthropic's seed had fields Cambium can't use. Ask it to fix them.",
+		first: "Anthropic's seed had fields unbranded-theme can't use. Ask it to fix them.",
 		afterRepair:
-			"Anthropic's fixed seed still had fields Cambium can't use. Try again from the start.",
+			"Anthropic's fixed seed still had fields unbranded-theme can't use. Try again from the start.",
 		empty: 'Anthropic sent back an empty seed. Try again.',
 	},
 	'record-schema': {
@@ -117,7 +117,7 @@ function describeRepairable(
 
 /**
  * The single source for what the landing page says and offers after a failed generation. Every
- * message names what to do next and nothing about how Cambium works inside. None of them says the
+ * message names what to do next and nothing about how unbranded-theme works inside. None of them says the
  * key was cleared, because it never is: a rejected key stays loaded so the person can check it.
  */
 export function describeFailure(
@@ -150,7 +150,7 @@ export function describeFailure(
 			return {
 				kind: failure.kind,
 				message:
-					"Cambium couldn't load its font list, so nothing was sent to Anthropic. Try again.",
+					"unbranded-theme couldn't load its font list, so nothing was sent to Anthropic. Try again.",
 				recovery: 'manual-retry',
 			};
 		case 'storage-quota-exceeded':
@@ -211,7 +211,7 @@ function describeReaderFailure({ kind, error }: ReaderFailure): FailureDescripto
 			return {
 				kind,
 				message: body
-					? "Anthropic's answer had nothing Cambium could read. Try again."
+					? "Anthropic's answer had nothing unbranded-theme could read. Try again."
 					: 'Anthropic sent back an empty answer. Try again.',
 				recovery: 'manual-retry',
 				...(body ? { raw: body } : {}),
@@ -276,7 +276,7 @@ function describeReaderFailure({ kind, error }: ReaderFailure): FailureDescripto
 			};
 		case 'cancelled':
 			// Anthropic may have started work, and billing, before the abort reached it. Saying nothing
-			// was charged would be a promise Cambium can't keep. A cancel after the response arrived
+			// was charged would be a promise unbranded-theme can't keep. A cancel after the response arrived
 			// carries its request id, which is what support needs to look that charge up.
 			return {
 				kind,

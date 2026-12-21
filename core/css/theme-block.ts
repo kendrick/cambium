@@ -127,15 +127,15 @@ export function toThemeBlock(argument: TokenSet, naming: CssNaming): string {
  *
  * `:where()` because of `<html class="dark">`, the way shadcn switches schemes. There this rule and
  * Tailwind's `:root` rule land on the same element in the same layer, and a consumer's own `@theme`
- * override of a Cambium entry is part of that `:root` rule. At `.dark`'s specificity this rule would
+ * override of a unbranded-theme entry is part of that `:root` rule. At `.dark`'s specificity this rule would
  * beat it, and the consumer's colour would hold in light and lose in dark, named utilities
- * included. At zero specificity `:root` wins on that element. Cambium's dark value still reaches
+ * included. At zero specificity `:root` wins on that element. unbranded-theme's dark value still reaches
  * the root through the entry's own `var()`, since that `var()` is what `:root` holds when nobody
  * overrides it. The spec measures the override on the root.
  *
  * Under a nested `.dark` a root override still loses, whatever the selector. The wrapper's own
  * declaration beats the value it would inherit from `:root`, unlayered consumer CSS on `:root`
- * included. A consumer who overrides a Cambium entry and nests `.dark` has to override it under
+ * included. A consumer who overrides a unbranded-theme entry and nests `.dark` has to override it under
  * `.dark` as well. The same holds going the other way: a light island inside dark that resets the
  * raw `--cmb-*` values, or a semantic property such as `--primary`, has to reset these entries too,
  * or a named utility and its arbitrary twin paint different colours.

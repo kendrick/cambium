@@ -5,7 +5,7 @@ import { STEP_NUMBERS, stepNumberName } from './step-numbers';
 /**
  * The conventional name a Tailwind (and shadcn) user expects for a twelve-step ramp, settled
  * independently of `step-numbers.ts` rather than read off it: Tailwind's own default palette
- * stops at eleven names, 50 through 950, one short of Cambium's twelve steps. Untitled UI's
+ * stops at eleven names, 50 through 950, one short of unbranded-theme's twelve steps. Untitled UI's
  * design tokens are the well-known extension that closes that gap, by adding 25 beneath 50 rather
  * than inventing a name Tailwind has never shipped, and that 25-through-950 scale is what a
  * Tailwind or shadcn consumer already recognises from other twelve-step palettes. Asserting

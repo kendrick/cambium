@@ -27,7 +27,7 @@ const EMPTY_RAIL_NAME = 'Seed, first version and tokens';
  * `window`, so finding it afterwards shows the seed arrived in the same document. URL equality
  * alone would pass a `location.reload()`.
  */
-const NO_RELOAD_MARK = '__cambiumNoReloadMark';
+const NO_RELOAD_MARK = '__unbrandedThemeNoReloadMark';
 
 type MarkedWindow = Window & Record<string, boolean | undefined>;
 

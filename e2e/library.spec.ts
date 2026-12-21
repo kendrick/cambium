@@ -176,7 +176,7 @@ test('the library shows the storage figure the browser reports', async ({ page }
 
 	const usage = library(page).locator('[data-storage-usage]');
 	await expect(usage).toHaveText(
-		/^Cambium is using [\d.,]+ (bytes?|kB|MB|GB) of the [\d.,]+ (kB|MB|GB) this browser allows it\.$/,
+		/^unbranded-theme is using [\d.,]+ (bytes?|kB|MB|GB) of the [\d.,]+ (kB|MB|GB) this browser allows it\.$/,
 	);
 
 	// Nothing writes between the listing and this read, so the two figures agree.

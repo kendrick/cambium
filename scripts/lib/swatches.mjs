@@ -83,7 +83,7 @@ export function measureRamp(colors, stepRoles) {
 	);
 }
 
-// measureRamp takes anything culori parses; a Cambium ramp step is `{ step, l, c, h }`, one field
+// measureRamp takes anything culori parses; a unbranded-theme ramp step is `{ step, l, c, h }`, one field
 // short of the `{ mode, l, c, h }` shape culori actually wants. Exported here rather than
 // redefined at each call site, since this module already owns the shape measureRamp expects.
 export const asCulori = (step) => ({ mode: 'oklch', l: step.l, c: step.c, h: step.h });
@@ -168,7 +168,7 @@ const STYLE = `
  * ramps look right", and that question is answered by looking. Dark ground throughout: judging a
  * light ramp against a light page hides exactly the step 1 and 2 separation that matters most.
  */
-export function renderSwatchPage(groups, title = 'Cambium ramp swatches') {
+export function renderSwatchPage(groups, title = 'unbranded-theme ramp swatches') {
 	return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>${title}</title><style>${STYLE}</style></head>
 <body><h1>${title}</h1>

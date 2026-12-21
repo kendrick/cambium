@@ -240,7 +240,7 @@ export const FIXTURE_RAMPS = ['brand', 'neutral', 'danger'];
  * one literal three suites read is still independent of the implementation. Deriving it here would
  * lose that independence for all three at once, which is why this stays a list of strings.
  *
- * 25 sits below 50 because Tailwind's own palette has eleven stops and a Cambium ramp has twelve.
+ * 25 sits below 50 because Tailwind's own palette has eleven stops and a unbranded-theme ramp has twelve.
  * `core/css/step-numbers.ts` argues that choice; the list here only states what a consumer gets.
  */
 export const CONVENTIONAL_NUMBERS = [

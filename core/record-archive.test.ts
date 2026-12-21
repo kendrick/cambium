@@ -113,8 +113,8 @@ const record: BrandRecord = BrandRecordSchema.parse({
 			model: 'claude-opus-5',
 			promptVersion: 'seed-v4',
 			rawResponse: '{"keyColors":[{"proposedRole":"brand"}]}',
-			scaleEngine: 'cambium-oklch-1',
-			fontTable: { source: 'in-repo', version: 'cambium-curated-1' },
+			scaleEngine: 'unbranded-theme-oklch-1',
+			fontTable: { source: 'in-repo', version: 'unbranded-theme-curated-1' },
 			interpretation: 'balanced',
 			overrides: [],
 			pins: [],
@@ -128,7 +128,7 @@ const record: BrandRecord = BrandRecordSchema.parse({
 			model: 'gpt-6-luna',
 			promptVersion: 'seed-v4',
 			rawResponse: null,
-			scaleEngine: 'cambium-oklch-1',
+			scaleEngine: 'unbranded-theme-oklch-1',
 			fontTable: { source: 'google-fonts', version: '2026-09-01' },
 			interpretation: 'expressive',
 			overrides: [edit],
@@ -656,7 +656,7 @@ describe('deserializeRecord', () => {
 	it.skipIf(spawnSync('zip', ['-v']).status !== 0)(
 		'reads an archive unpacked and re-zipped with Info-ZIP zip -X -r',
 		() => {
-			const dir = mkdtempSync(join(tmpdir(), 'cambium-archive-'));
+			const dir = mkdtempSync(join(tmpdir(), 'unbranded-theme-archive-'));
 
 			try {
 				for (const [name, contents] of Object.entries(unzipSync(serializeRecord(record)))) {

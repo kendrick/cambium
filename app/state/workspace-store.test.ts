@@ -126,8 +126,8 @@ function makeVersion(overrides: Partial<BrandVersion> = {}): BrandVersion {
 		model: 'claude-opus-5',
 		promptVersion: 'seed-v4',
 		rawResponse: '{"keyColors":[]}',
-		scaleEngine: 'cambium-oklch-1',
-		fontTable: { source: 'in-repo', version: 'cambium-curated-1' },
+		scaleEngine: 'unbranded-theme-oklch-1',
+		fontTable: { source: 'in-repo', version: 'unbranded-theme-curated-1' },
 		interpretation: 'balanced',
 		overrides: [],
 		pins: seed ? defaultSeedPins(seed) : [],
@@ -523,7 +523,7 @@ describe('the workspace store', () => {
 			provider: 'anthropic',
 			model: 'claude-opus-5',
 			promptVersion: 'seed-v4',
-			fontTable: { source: 'in-repo', version: 'cambium-curated-1' },
+			fontTable: { source: 'in-repo', version: 'unbranded-theme-curated-1' },
 			// Null exactly because no model call produced this version, which is what the schema's own
 			// comment says null there means.
 			rawResponse: null,
