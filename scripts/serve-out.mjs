@@ -309,10 +309,12 @@ async function handle(request, response) {
 	stream.pipe(response);
 }
 
-const port = Number(process.argv[2] ?? process.env.CAMBIUM_SERVE_PORT ?? process.env.PORT ?? 4173);
+const port = Number(
+	process.argv[2] ?? process.env.UNBRANDED_THEME_SERVE_PORT ?? process.env.PORT ?? 4173,
+);
 
 if (!Number.isInteger(port) || port < 0 || port > 65535) {
-	console.error(`invalid port: ${process.argv[2] ?? process.env.CAMBIUM_SERVE_PORT ?? ''}`);
+	console.error(`invalid port: ${process.argv[2] ?? process.env.UNBRANDED_THEME_SERVE_PORT ?? ''}`);
 	process.exit(1);
 }
 

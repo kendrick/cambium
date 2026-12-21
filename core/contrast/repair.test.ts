@@ -6,7 +6,7 @@ import { toOklchCss } from '../css/oklch-css';
 import { BALANCED } from '../interpretation';
 import { createOklchScaleEngine } from '../oklch-scale-engine';
 import { isInSrgb, type Oklch, renderedContrast } from '../oklch';
-import { CAMBIUM_NAMESPACE } from '../provenance';
+import { UNBRANDED_THEME_NAMESPACE } from '../provenance';
 import { resolveScheme } from '../resolve-scheme';
 import { SCHEME_NAMES, type SchemeName } from '../scale-engine';
 import { repairPinsFor, type SeedPinPath } from '../seed-pins';
@@ -119,7 +119,7 @@ function observedSteps(tokenSet: TokenSet): Set<PinKey> {
 	for (const scheme of SCHEME_NAMES) {
 		for (const [ramp, steps] of Object.entries(tokenSet.schemes[scheme].primitives)) {
 			for (const step of steps) {
-				if (step.$extensions[CAMBIUM_NAMESPACE].provenance === 'observed') {
+				if (step.$extensions[UNBRANDED_THEME_NAMESPACE].provenance === 'observed') {
 					keys.add(`${scheme}:${ramp}.${step.step}`);
 				}
 			}
@@ -149,7 +149,7 @@ function editLightStep(
 
 function markObserved(entry: TokenSet['primitives'][string][number]) {
 	entry.$extensions = {
-		[CAMBIUM_NAMESPACE]: {
+		[UNBRANDED_THEME_NAMESPACE]: {
 			provenance: 'observed',
 			rationale: 'fixture step marked as read from an image',
 			seedField: 'keyColors',
@@ -159,7 +159,7 @@ function markObserved(entry: TokenSet['primitives'][string][number]) {
 
 function markDerived(entry: TokenSet['primitives'][string][number]) {
 	entry.$extensions = {
-		[CAMBIUM_NAMESPACE]: {
+		[UNBRANDED_THEME_NAMESPACE]: {
 			provenance: 'derived',
 			rationale: 'fixture step marked as curved from the key colour',
 			seedField: 'keyColors',

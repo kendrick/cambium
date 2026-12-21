@@ -73,7 +73,7 @@ const GZIPPED_CEILING_BYTES = 5_000;
  * empty pool, monospace included. That is the table's only job, and eighty excellent sans families
  * with no serif among them would fail it.
  *
- * One thing no test here can check is that the rows are Cambium's own rather than copied from
+ * One thing no test here can check is that the rows are unbranded-theme's own rather than copied from
  * Google's `tags/all/families.csv`. That file is not in the repo and fetching it inside a test
  * would break the offline rule ADR-0001 rests on. Two things stand in for the test: the ten-point
  * score grid, coarse enough that recall would show up as suspiciously exact agreement with
@@ -172,7 +172,10 @@ describe('the in-repo fallback font table', () => {
 	// already spell it this way.
 	it('carries the identity a version records', () => {
 		expect(FontTableRefSchema.safeParse(FALLBACK_FONT_TABLE_REF).success).toBe(true);
-		expect(FALLBACK_FONT_TABLE_REF).toEqual({ source: 'in-repo', version: 'cambium-curated-1' });
+		expect(FALLBACK_FONT_TABLE_REF).toEqual({
+			source: 'in-repo',
+			version: 'unbranded-theme-curated-1',
+		});
 	});
 
 	// Level 9 to match lib/bundle-size.ts, so this figure and the budget's are comparable. This

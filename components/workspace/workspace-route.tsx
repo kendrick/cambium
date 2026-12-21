@@ -34,8 +34,8 @@ const MESSAGES = {
 	unreadable: (
 		<>
 			<p className="text-sm">
-				A record is stored under that id, but this version of Cambium could not read it. The usual
-				cause is that a different version saved it.
+				A record is stored under that id, but this version of unbranded-theme could not read it. The
+				usual cause is that a different version saved it.
 			</p>
 			<p className="text-muted-foreground text-sm">
 				It is still in this browser. Clearing your browsing data is what would lose it.
@@ -45,8 +45,8 @@ const MESSAGES = {
 	unavailable: (
 		<>
 			<p className="text-sm">
-				Cambium could not look that record up, so this page cannot say whether it exists. Blocked
-				site data, private browsing, and a dropped connection are the usual causes.
+				unbranded-theme could not look that record up, so this page cannot say whether it exists.
+				Blocked site data, private browsing, and a dropped connection are the usual causes.
 			</p>
 			<p className="text-muted-foreground text-sm">Reloading is worth a try.</p>
 		</>

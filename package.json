@@ -1,18 +1,18 @@
 {
-  "name": "cambium",
+  "name": "unbranded-theme",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Turn a reference image into an accessible, semantic design token set in W3C DTCG format.",
   "license": "MIT",
   "author": "Kendrick Arnett <kmarnett@gmail.com>",
-  "homepage": "https://github.com/kendrick/cambium#readme",
+  "homepage": "https://github.com/kendrick/unbranded-theme#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kendrick/cambium.git"
+    "url": "git+https://github.com/kendrick/unbranded-theme.git"
   },
   "bugs": {
-    "url": "https://github.com/kendrick/cambium/issues"
+    "url": "https://github.com/kendrick/unbranded-theme/issues"
   },
   "keywords": [
     "a11y",

@@ -12,7 +12,7 @@
  */
 
 /** Namespaced so a dev tools inspection of the tab's storage says what the entry is. */
-export const SESSION_KEY_STORAGE_KEY = 'cambium.anthropic-api-key';
+export const SESSION_KEY_STORAGE_KEY = 'unbranded-theme.anthropic-api-key';
 
 /**
  * The accessor sits inside each caller's try, because some browsers throw from `sessionStorage`

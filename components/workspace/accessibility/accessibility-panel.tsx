@@ -302,9 +302,9 @@ export function AccessibilityPanel({
 				<h3 className={HEADING}>All pairs</h3>
 				<p>
 					APCA is advisory. The AA verdict reads the WCAG 2 ratio alone, so an APCA figure never
-					changes it. Cambium measures each ratio on its own 8-bit sRGB conversion, which can land
-					one byte off the browser’s. A pair right at its target can then paint just under it (issue
-					#190).
+					changes it. unbranded-theme measures each ratio on its own 8-bit sRGB conversion, which
+					can land one byte off the browser’s. A pair right at its target can then paint just under
+					it (issue #190).
 				</p>
 				{SCHEME_NAMES.map((scheme) => (
 					<Table key={scheme} className="caption-top">

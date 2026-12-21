@@ -11,7 +11,7 @@ export type StorageUsage = {
 };
 
 /**
- * The figure covers the whole origin rather than Cambium's records alone. IndexedDB, Cache
+ * The figure covers the whole origin rather than unbranded-theme's records alone. IndexedDB, Cache
  * Storage, and the rest share one budget, and the platform reports the sum.
  *
  * Resolves null wherever the browser declines to answer. `estimate()` did not reach Safari until

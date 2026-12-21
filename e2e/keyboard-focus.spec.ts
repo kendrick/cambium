@@ -17,7 +17,7 @@ import {
 const TEST_KEY = 'sk-ant-test-not-a-real-key';
 
 type FocusWatch = { armed: boolean; bodySamples: number; seen: string[] };
-type WatchedWindow = Window & { cambiumFocusWatch: FocusWatch };
+type WatchedWindow = Window & { unbrandedThemeFocusWatch: FocusWatch };
 
 /**
  * Samples `document.activeElement` on every animation frame and on a zero-delay timer while armed,
@@ -29,7 +29,7 @@ type WatchedWindow = Window & { cambiumFocusWatch: FocusWatch };
 async function installFocusWatch(page: Page): Promise<void> {
 	await page.addInitScript(() => {
 		const watch: FocusWatch = { armed: false, bodySamples: 0, seen: [] };
-		(window as unknown as WatchedWindow).cambiumFocusWatch = watch;
+		(window as unknown as WatchedWindow).unbrandedThemeFocusWatch = watch;
 
 		// Everything the script uses lives inside it: Playwright serializes this function into the page,
 		// so a helper hoisted to module scope wouldn't exist there.
@@ -57,7 +57,7 @@ async function installFocusWatch(page: Page): Promise<void> {
 
 async function arm(page: Page): Promise<void> {
 	await page.evaluate(() => {
-		const watch = (window as unknown as WatchedWindow).cambiumFocusWatch;
+		const watch = (window as unknown as WatchedWindow).unbrandedThemeFocusWatch;
 		watch.armed = true;
 		watch.bodySamples = 0;
 		watch.seen = [];
@@ -68,7 +68,7 @@ async function arm(page: Page): Promise<void> {
 async function disarm(page: Page): Promise<{ bodySamples: number; seen: string[] }> {
 	return page.evaluate(async () => {
 		await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-		const watch = (window as unknown as WatchedWindow).cambiumFocusWatch;
+		const watch = (window as unknown as WatchedWindow).unbrandedThemeFocusWatch;
 		watch.armed = false;
 		return { bodySamples: watch.bodySamples, seen: watch.seen };
 	});

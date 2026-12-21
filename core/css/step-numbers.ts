@@ -1,5 +1,5 @@
 /**
- * Cambium's ramps number their steps 1 through 12 (`core/step-roles.ts`). The ecosystem the CSS
+ * unbranded-theme's ramps number their steps 1 through 12 (`core/step-roles.ts`). The ecosystem the CSS
  * adapters export into numbers them by a different, older convention: Tailwind's own default
  * palette stops at eleven names, 50 through 950, one short of what a twelve-step ramp needs.
  * Untitled UI's design tokens are the well-known way Tailwind-adjacent systems close that gap —
@@ -14,7 +14,7 @@
  * formatter buried inside either of them — is the contract they code against.
  */
 export type StepNumberEntry = {
-	/** Cambium's own ramp step, 1 through 12 (`core/step-roles.ts`). */
+	/** unbranded-theme's own ramp step, 1 through 12 (`core/step-roles.ts`). */
 	readonly step: number;
 	/** The conventional Tailwind/Untitled UI numeric name for that step. */
 	readonly name: string;

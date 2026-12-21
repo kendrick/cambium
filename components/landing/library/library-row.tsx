@@ -68,7 +68,7 @@ export function LibraryRow({ item, onRename, onDelete }: LibraryRowProps) {
 				data-library-row={item.id}
 			>
 				<div className="flex min-w-0 flex-1 flex-col gap-1">
-					<p className="text-sm">A brand this version of Cambium can&apos;t read</p>
+					<p className="text-sm">A brand this version of unbranded-theme can&apos;t read</p>
 					<p className="text-muted-foreground text-xs">
 						It is still stored in this browser. The usual cause is that a different version saved
 						it.

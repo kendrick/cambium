@@ -245,7 +245,7 @@ describe.skipIf(!hasUnzip)('the archive as Info-ZIP reads it', () => {
 	let file: string;
 
 	beforeAll(() => {
-		dir = mkdtempSync(join(tmpdir(), 'cambium-export-archive-'));
+		dir = mkdtempSync(join(tmpdir(), 'unbranded-theme-export-archive-'));
 		file = join(dir, 'export.zip');
 		writeFileSync(file, buildExportArchive(input));
 	});

@@ -23,7 +23,7 @@ import vendored from './unbranded-ds.vendor.json';
  * unbranded-ds's contrast arithmetic, transcribed from `packages/tokens/src/color.ts` at the
  * vendored SHA: `parseOklch`, `oklchToOklab`, `oklabToLinearRgb`, `relativeLuminance` and
  * `contrastRatio`, with no 8-bit rounding and no gamut clamp. Transcribing it keeps each contrast
- * assertion here in the units `validateTheme` measures. Importing Cambium's colour math would let
+ * assertion here in the units `validateTheme` measures. Importing unbranded-theme's colour math would let
  * the test agree with the adapter by sharing its code.
  */
 function targetContrast(foreground: string, background: string): number {
@@ -72,7 +72,7 @@ const optionalCategories = new Set<string>(vendored.optionalCategories);
  * A mirror of unbranded-ds's `themeSchema` (`packages/tokens/src/schema.ts`) built from the vendored
  * key list, but strict where the original is lenient. The target merges a partial theme onto its
  * defaults before validating, so a missing key there passes silently by inheriting; here it fails,
- * which is the only way to see whether Cambium actually supplied it. Strict also fails a document
+ * which is the only way to see whether unbranded-theme actually supplied it. Strict also fails a document
  * carrying a key the target never declared. A mapping row naming such a key never reaches the
  * document at all, so the test over `UNBRANDED_DS_MAPPING` below covers that case.
  */
@@ -102,9 +102,9 @@ const TARGET_OKLCH =
 	/^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+(?:deg)?)\s*(?:\/\s*[\d.]+%?\s*)?\)$/i;
 
 /**
- * Required keys Cambium has no source for, from the #12 decision
- * (https://github.com/kendrick/cambium/issues/12#issuecomment-5858594179). That list also names
- * `color.destructive-foreground`, which the adapter now maps from Cambium instead: no fixed default
+ * Required keys unbranded-theme has no source for, from the #12 decision
+ * (https://github.com/kendrick/unbranded-theme/issues/12#issuecomment-5858594179). That list also names
+ * `color.destructive-foreground`, which the adapter now maps from unbranded-theme instead: no fixed default
  * clears contrast in both schemes. The `UNBRANDED_DS_MAPPING` row for it records why.
  */
 const DECIDED_DEFAULTS = [
@@ -148,7 +148,7 @@ describe('toUnbrandedDsTheme', () => {
 		'emits a %s document carrying every key the target declares, and nothing else',
 		(_, result) => {
 			expect(() => StrictThemeMirror.parse(result.theme)).not.toThrow();
-			// Optional categories too: both have a Cambium source, and #12 asks for every declared token.
+			// Optional categories too: both have a unbranded-theme source, and #12 asks for every declared token.
 			expect(sorted(Object.keys(result.theme.tokens))).toEqual(sorted(Object.keys(vendoredTokens)));
 		},
 	);
@@ -216,7 +216,7 @@ describe('toUnbrandedDsTheme', () => {
 		['light', light],
 		['dark', dark],
 	])(
-		'maps %s destructive-foreground to a Cambium colour that clears AA on destructive',
+		'maps %s destructive-foreground to a unbranded-theme colour that clears AA on destructive',
 		(_, result) => {
 			const { color } = result.theme.tokens;
 			const picked = color!['destructive-foreground']!;
@@ -230,7 +230,7 @@ describe('toUnbrandedDsTheme', () => {
 		},
 	);
 
-	it('reports Cambium tokens the target has no key for', () => {
+	it('reports unbranded-theme tokens the target has no key for', () => {
 		expect(light.report.unmapped).toEqual(
 			expect.arrayContaining([
 				'color.card',
@@ -477,7 +477,7 @@ describe('toUnbrandedDsSource', () => {
 
 /**
  * A deterministic grid of brand colours, run the way the app runs them: generate, build, repair,
- * export. Cambium's repair gates on 8-bit-rounded contrast and the target validates unrounded, so a
+ * export. unbranded-theme's repair gates on 8-bit-rounded contrast and the target validates unrounded, so a
  * repaired pair can land at 4.49 in the target's units. A 648-seed grid like this one shipped 364
  * documents the target rejected before the adapter adjusted for it.
  */

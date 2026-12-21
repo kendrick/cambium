@@ -1,12 +1,12 @@
 # Fetch Google Fonts Tag Data at Runtime Rather Than Vendoring It
 
-Cambium ranks font candidates against `tags/all/families.csv` from `google/fonts`, which classifies 1,941 families on a taxonomy that matches the Brand Seed's tone vocabulary exactly (`/Sans/Geometric`, `/Sans/Humanist`, `/Sans/Neo Grotesque`) and scores each family 0 to 100. That file carries no licence. Google agreed in [google/fonts#9347](https://github.com/google/fonts/issues/9347) in June 2025 that it should be Apache-2.0, and has not moved it in the fifteen months since. So Cambium never hosts a copy: the browser fetches it from jsDelivr at a pinned commit, and a small table Cambium authors itself answers whenever that fetch fails.
+unbranded-theme ranks font candidates against `tags/all/families.csv` from `google/fonts`, which classifies 1,941 families on a taxonomy that matches the Brand Seed's tone vocabulary exactly (`/Sans/Geometric`, `/Sans/Humanist`, `/Sans/Neo Grotesque`) and scores each family 0 to 100. That file carries no licence. Google agreed in [google/fonts#9347](https://github.com/google/fonts/issues/9347) in June 2025 that it should be Apache-2.0, and has not moved it in the fifteen months since. So unbranded-theme never hosts a copy: the browser fetches it from jsDelivr at a pinned commit, and a small table unbranded-theme authors itself answers whenever that fetch fails.
 
 ## Considered Options
 
 ### Vendor the CSV
 
-The best data and the simplest code. It also makes Cambium a redistributor of a file nobody has licensed for redistribution.
+The best data and the simplest code. It also makes unbranded-theme a redistributor of a file nobody has licensed for redistribution.
 
 ### Author Our Own Table and Nothing Else
 
@@ -24,6 +24,6 @@ Reproducibility follows the pattern the spec already uses, which is to achieve i
 
 Pin a commit SHA rather than `main`. jsDelivr serves a pinned path as immutable for a year, where `raw.githubusercontent.com` caches the same file for 300 seconds. Pinning removes drift within one source. The recorded identity is what covers drift between the two.
 
-Attribution obligations attach to what Cambium ships, never to what it generates. Naming Inter and calling it a neo-grotesque is a fact about a typeface, so the token sets Cambium produces carry no obligation into the repos they land in.
+Attribution obligations attach to what unbranded-theme ships, never to what it generates. Naming Inter and calling it a neo-grotesque is a fact about a typeface, so the token sets unbranded-theme produces carry no obligation into the repos they land in.
 
 If `tags/` ever moves under `apache/`, the work is to swap the implementation behind the seam, not the seam itself. Do not vendor the file before that happens.

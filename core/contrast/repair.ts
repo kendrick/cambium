@@ -1,7 +1,7 @@
 import { converter } from 'culori/fn';
 
 import { type Oklch, quantizeToSrgb, renderedContrast, toSrgbHex } from '../oklch';
-import { CAMBIUM_NAMESPACE } from '../provenance';
+import { UNBRANDED_THEME_NAMESPACE } from '../provenance';
 import { resolveScheme } from '../resolve-scheme';
 import { SCHEME_NAMES, type SchemeName } from '../scale-engine';
 import { BRAND_STEP } from '../step-roles';
@@ -28,7 +28,7 @@ export function defaultPins(tokenSet: TokenSet): Set<PinKey> {
 	for (const scheme of SCHEME_NAMES) {
 		for (const [ramp, steps] of Object.entries(tokenSet.schemes[scheme].primitives)) {
 			for (const step of steps) {
-				if (step.$extensions[CAMBIUM_NAMESPACE].provenance === 'observed') {
+				if (step.$extensions[UNBRANDED_THEME_NAMESPACE].provenance === 'observed') {
 					pins.add(pinKey(scheme, ramp, step.step));
 				}
 			}

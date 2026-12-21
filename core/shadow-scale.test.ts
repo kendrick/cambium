@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { type BrandSeed, BrandSeedSchema } from './brand-seed';
 import { compositeOver, isInSrgb, type Oklch } from './oklch';
 import { BALANCED } from './interpretation';
-import { CAMBIUM_NAMESPACE, type SeedField } from './provenance';
+import { UNBRANDED_THEME_NAMESPACE, type SeedField } from './provenance';
 import {
 	MIN_RENDERED_DARKENING,
 	MIN_VISIBLE_SURFACE_LIGHTNESS,
@@ -278,7 +278,7 @@ describe('shadowScale', () => {
 	 */
 	it('carries one derived payload on the shadow, and none on its four dimensions', () => {
 		const shadow = shadowScale(PAGE_LIGHT, tinted, BALANCED).values.md!;
-		const payload = shadow.$extensions[CAMBIUM_NAMESPACE];
+		const payload = shadow.$extensions[UNBRANDED_THEME_NAMESPACE];
 
 		expect(payload.provenance).toBe('derived');
 		expect(payload.seedField).toBe('shadowCharacter');
@@ -306,7 +306,7 @@ describe('shadowScale', () => {
 		'inherits the surface provenance when no character is stated, tracing to %s',
 		(field, expected) => {
 			const payload = shadowScale(pageSurface(PAGE_LIGHT.color, field), null, BALANCED).values.md!
-				.$extensions[CAMBIUM_NAMESPACE];
+				.$extensions[UNBRANDED_THEME_NAMESPACE];
 
 			expect(payload.provenance).toBe('derived');
 			expect(payload.seedField).toBe(expected);
@@ -326,7 +326,9 @@ describe('shadowScale', () => {
 			color: PAGE_LIGHT.color,
 			provenance: { provenance: 'invented', seedField: null, rationale: 'nothing reached this' },
 		};
-		const payload = shadowScale(orphan, null, BALANCED).values.md!.$extensions[CAMBIUM_NAMESPACE];
+		const payload = shadowScale(orphan, null, BALANCED).values.md!.$extensions[
+			UNBRANDED_THEME_NAMESPACE
+		];
 
 		expect(payload.provenance).toBe('invented');
 		expect(payload.seedField).toBeNull();

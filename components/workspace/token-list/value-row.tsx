@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { CAMBIUM_NAMESPACE } from '../../../core/provenance';
+import { UNBRANDED_THEME_NAMESPACE } from '../../../core/provenance';
 import type {
 	OverrideIssue,
 	SchemeName,
@@ -38,7 +38,7 @@ export function ValueRow({
 	onReset: (key: string) => void;
 }) {
 	const id = `${category}.${token.path.join('.')}`;
-	const provenance = token.extensions[CAMBIUM_NAMESPACE];
+	const provenance = token.extensions[UNBRANDED_THEME_NAMESPACE];
 
 	const overrideFor = (suffix: ValuePath, value: number): TokenOverride =>
 		category === 'shadow'

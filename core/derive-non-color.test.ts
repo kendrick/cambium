@@ -4,7 +4,7 @@ import { type BrandSeed, BrandSeedSchema } from './brand-seed';
 import { deriveNonColor } from './derive-non-color';
 import { compositeOver, isInSrgb } from './oklch';
 import { createOklchScaleEngine } from './oklch-scale-engine';
-import { CAMBIUM_NAMESPACE, invented } from './provenance';
+import { UNBRANDED_THEME_NAMESPACE, invented } from './provenance';
 import { resolveScheme } from './resolve-scheme';
 import { type SchemeName } from './scale-engine';
 import { BALANCED } from './interpretation';
@@ -140,7 +140,7 @@ describe('deriveNonColor', () => {
 		for (const leaves of Object.values(leavesByCategory)) {
 			expect(leaves.length).toBeGreaterThan(0);
 
-			const payloads = leaves.map((leaf) => leaf.$extensions[CAMBIUM_NAMESPACE]);
+			const payloads = leaves.map((leaf) => leaf.$extensions[UNBRANDED_THEME_NAMESPACE]);
 
 			expect(payloads.every((p) => p.provenance === 'invented' && p.seedField === null)).toBe(true);
 			// One rationale per category, not one per leaf: every leaf in a category shares it.

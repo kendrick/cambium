@@ -1,4 +1,4 @@
-# Cambium
+# unbranded-theme
 
 Brand reference images in, semantic DTCG design tokens out. A static, bring-your-own-key web prototype. The full design lives in issue #1.
 

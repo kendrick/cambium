@@ -5,12 +5,12 @@ import { describe, expect, it } from 'vitest';
 
 import { BrandSeedSchema } from '../brand-seed';
 import { createOklchScaleEngine } from '../oklch-scale-engine';
-import { CAMBIUM_NAMESPACE } from '../provenance';
+import { UNBRANDED_THEME_NAMESPACE } from '../provenance';
 import { BALANCED } from './../interpretation';
 import { buildTokenSet } from '../semantic-layer';
 import { type TokenSet, TokenSetSchema } from '../token-set';
 import {
-	CAMBIUM_DTCG_NAMESPACE,
+	UNBRANDED_THEME_DTCG_NAMESPACE,
 	DTCG_ALIAS_PATTERN,
 	DTCG_FAMILY_TYPES,
 	fromDtcgAlias,
@@ -211,12 +211,14 @@ describe('serializeDtcg', () => {
 		}
 	});
 
-	it('carries the com.cambium payload on every token in both documents', () => {
+	it('carries the com.unbranded.theme payload on every token in both documents', () => {
 		for (const scheme of ['light', 'dark'] as const) {
 			const unpayloaded = walkTokens(seedDocuments[scheme])
 				.filter((walked) => {
 					const extensions = walked.token.$extensions as Record<string, unknown> | undefined;
-					const payload = extensions?.[CAMBIUM_NAMESPACE] as { rationale?: unknown } | undefined;
+					const payload = extensions?.[UNBRANDED_THEME_NAMESPACE] as
+						| { rationale?: unknown }
+						| undefined;
 
 					return typeof payload?.rationale !== 'string';
 				})
@@ -267,7 +269,9 @@ describe('serializeDtcg', () => {
 		for (const [name, token] of Object.entries(tracking)) {
 			expect(token.$type).toBe('number');
 			expect(token.$value).toBe(seedTokenSet.tracking.values[name].value);
-			expect((token.$extensions as Record<string, unknown>)[CAMBIUM_DTCG_NAMESPACE]).toEqual({
+			expect(
+				(token.$extensions as Record<string, unknown>)[UNBRANDED_THEME_DTCG_NAMESPACE],
+			).toEqual({
 				unit: 'em',
 			});
 		}
@@ -329,8 +333,8 @@ describe('serializeDtcg', () => {
 		const step = nodeAt(light, ['color', 'primitive', 'brand', '1']) as Record<string, unknown>;
 
 		expect((step.$extensions as Record<string, unknown>)['com.example']).toEqual(annotation);
-		expect((step.$extensions as Record<string, unknown>)[CAMBIUM_NAMESPACE]).toEqual(
-			set.primitives.brand[0].$extensions[CAMBIUM_NAMESPACE],
+		expect((step.$extensions as Record<string, unknown>)[UNBRANDED_THEME_NAMESPACE]).toEqual(
+			set.primitives.brand[0].$extensions[UNBRANDED_THEME_NAMESPACE],
 		);
 	});
 
@@ -377,7 +381,7 @@ describe('serializeDtcg', () => {
 	});
 
 	/**
-	 * The plan's rule is that `com.cambium.dtcg` never appears in a `TokenSet`, because
+	 * The plan's rule is that `com.unbranded.theme.dtcg` never appears in a `TokenSet`, because
 	 * serialization invents it and the deserializer strips it again. A set carrying one is malformed
 	 * by that rule, and overwriting it in `trackingToken` would lose the original payload silently:
 	 * the round trip would come back deep-unequal with nothing naming the token that lost data.
@@ -385,12 +389,14 @@ describe('serializeDtcg', () => {
 	it('refuses a token set that already carries the reserved transport namespace', () => {
 		const set = structuredClone(SPEC_TOKEN_SET) as TokenSet;
 
-		(set.tracking.values.tight.$extensions as Record<string, unknown>)[CAMBIUM_DTCG_NAMESPACE] = {
+		(set.tracking.values.tight.$extensions as Record<string, unknown>)[
+			UNBRANDED_THEME_DTCG_NAMESPACE
+		] = {
 			unit: 'em',
 		};
 
 		expect(TokenSetSchema.safeParse(set).success).toBe(true);
-		expect(() => serializeDtcg(set)).toThrow(/tracking.*com\.cambium\.dtcg/);
+		expect(() => serializeDtcg(set)).toThrow(/tracking.*com\.unbranded\.theme\.dtcg/);
 	});
 
 	it('is deterministic: the same token set serializes to the same bytes', () => {
@@ -436,7 +442,7 @@ describe('serializeDtcg', () => {
 	 * fixture has to be annotated first.
 	 *
 	 * The mutations below go through the document, deep, at the places that aliased: inside a
-	 * foreign payload, inside Cambium's own payload, and into an easing tuple. The assertion is on
+	 * foreign payload, inside unbranded-theme's own payload, and into an easing tuple. The assertion is on
 	 * the token set, because that is what must not have moved.
 	 */
 	it('returns documents that share no object with the token set', () => {
@@ -460,7 +466,7 @@ describe('serializeDtcg', () => {
 
 		(extensions['com.acme'] as { audit: { reviewer: string } }).audit.reviewer =
 			'edited through the document';
-		(extensions[CAMBIUM_NAMESPACE] as { rationale: string }).rationale = 'edited';
+		(extensions[UNBRANDED_THEME_NAMESPACE] as { rationale: string }).rationale = 'edited';
 		(nodeAt(light, ['motion', 'easing', 'standard']) as { $value: number[] }).$value[0] = 99;
 
 		expect(JSON.stringify(set)).toBe(before);

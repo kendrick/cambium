@@ -153,7 +153,7 @@ test("a workspace reached by the keyed flow's client-side push keeps a title nam
 
 	await expect(page).toHaveTitle(/ceramics\.example/);
 	// Next applies the route's metadata title on a client-side navigation too, and on its own
-	// schedule. A late write would replace the record's name with the static `Workspace · Cambium`,
+	// schedule. A late write would replace the record's name with the static `Workspace · unbranded-theme`,
 	// so read again once that has had time to land.
 	await page.waitForTimeout(1000);
 	expect(await page.title()).toMatch(/ceramics\.example/);

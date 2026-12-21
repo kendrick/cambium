@@ -16,7 +16,7 @@ export default function Home() {
 	return (
 		<main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-start justify-center gap-8 p-8">
 			<div className="flex flex-col gap-2">
-				<h1 className="text-3xl font-semibold tracking-tight">Cambium</h1>
+				<h1 className="text-3xl font-semibold tracking-tight">unbranded-theme</h1>
 				<p className="text-muted-foreground">
 					Brand reference images in, semantic DTCG design tokens out.
 				</p>

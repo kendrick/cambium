@@ -441,7 +441,7 @@ export function Shell({ store }: { store: StoreApi<WorkspaceState> }) {
 					className="flex min-h-0 flex-col gap-4"
 				>
 					<h1 tabIndex={-1} className="text-2xl font-semibold tracking-tight">
-						Cambium
+						unbranded-theme
 					</h1>
 					{seedColumn}
 					{tokensColumn}
@@ -483,7 +483,7 @@ export function Shell({ store }: { store: StoreApi<WorkspaceState> }) {
 		<main ref={mainRoot} className="flex min-h-dvh flex-col gap-4 pb-4">
 			<SkipLinks onSkip={skipTo} />
 			<h1 tabIndex={-1} className="px-4 pt-4 text-2xl font-semibold tracking-tight">
-				Cambium
+				unbranded-theme
 			</h1>
 			{/* The skip links' `href="#output"` names this element, as it names the desktop section.
 			    `onSkip` does the navigating, but the link shouldn't point at nothing. Only one layout

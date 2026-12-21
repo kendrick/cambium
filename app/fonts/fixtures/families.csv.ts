@@ -6,7 +6,7 @@
  * What this fixture proves is that the parser handles the upstream *format*, not that it matches
  * upstream *content*. It carries the four things `font-table-provider.test.ts` needs a table for:
  * a quoted field with a comma inside it, a populated axis-position row that must be dropped, a
- * tag namespace outside Cambium's closed `TagName` union (proving tags pass through unchanged),
+ * tag namespace outside unbranded-theme's closed `TagName` union (proving tags pass through unchanged),
  * and enough families and tags to be a usable table.
  */
 export const VALID_FAMILIES_CSV = [

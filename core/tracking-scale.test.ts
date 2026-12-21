@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { CAMBIUM_NAMESPACE } from './provenance';
+import { UNBRANDED_THEME_NAMESPACE } from './provenance';
 import { trackingScale } from './tracking-scale';
 
 const STEPS = ['tighter', 'tight', 'normal', 'wide', 'wider'] as const;
@@ -76,7 +76,7 @@ describe('trackingScale', () => {
 			const { values } = trackingScale(feel);
 
 			STEPS.forEach((step) => {
-				expect(values[step]!.$extensions[CAMBIUM_NAMESPACE]).toMatchObject({
+				expect(values[step]!.$extensions[UNBRANDED_THEME_NAMESPACE]).toMatchObject({
 					provenance: 'derived',
 					seedField: 'trackingFeel',
 				});
@@ -88,7 +88,7 @@ describe('trackingScale', () => {
 		const { values } = trackingScale(null);
 
 		STEPS.forEach((step) => {
-			expect(values[step]!.$extensions[CAMBIUM_NAMESPACE]).toMatchObject({
+			expect(values[step]!.$extensions[UNBRANDED_THEME_NAMESPACE]).toMatchObject({
 				provenance: 'invented',
 				seedField: null,
 			});

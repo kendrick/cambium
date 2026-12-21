@@ -11,8 +11,8 @@ describe('assetPath', () => {
 	});
 
 	it('prefixes the base path a subpath deploy serves the export under', () => {
-		expect(assetPath('/demo/fixtures/photo-window.json', '/cambium')).toBe(
-			'/cambium/demo/fixtures/photo-window.json',
+		expect(assetPath('/demo/fixtures/photo-window.json', '/unbranded-theme')).toBe(
+			'/unbranded-theme/demo/fixtures/photo-window.json',
 		);
 	});
 });
@@ -25,12 +25,12 @@ describe('next.config', () => {
 	});
 
 	it('hands client code the same base path Next routes under', async () => {
-		vi.stubEnv(BASE_PATH_ENV, 'cambium/');
+		vi.stubEnv(BASE_PATH_ENV, 'unbranded-theme/');
 
 		const { default: config } = await import('../next.config');
 
-		expect(config.basePath).toBe('/cambium');
-		expect(config.env?.NEXT_PUBLIC_CAMBIUM_BASE_PATH).toBe(config.basePath);
+		expect(config.basePath).toBe('/unbranded-theme');
+		expect(config.env?.NEXT_PUBLIC_UNBRANDED_THEME_BASE_PATH).toBe(config.basePath);
 	});
 
 	it('hands client code an empty prefix when the deploy has none', async () => {
@@ -39,6 +39,6 @@ describe('next.config', () => {
 		const { default: config } = await import('../next.config');
 
 		expect(config.basePath).toBeUndefined();
-		expect(config.env?.NEXT_PUBLIC_CAMBIUM_BASE_PATH).toBe('');
+		expect(config.env?.NEXT_PUBLIC_UNBRANDED_THEME_BASE_PATH).toBe('');
 	});
 });

@@ -18,7 +18,7 @@ import type { TokenExtensions } from '../token-set';
 
 /**
  * The 13 `$type` values the vendored 2025.10 schema accepts
- * (`core/dtcg/format.2025.10.json`, `tokenType.json`). Cambium's own document only ever emits
+ * (`core/dtcg/format.2025.10.json`, `tokenType.json`). unbranded-theme's own document only ever emits
  * seven of them — see `DTCG_FAMILY_TYPES` below — but a consumer validating or reading an
  * arbitrary DTCG document (the round trip's hand-authored fixture, for one) needs the full set,
  * not just the subset this project happens to produce.
@@ -81,17 +81,17 @@ export type DtcgGroupName = (typeof DTCG_GROUP)[keyof typeof DTCG_GROUP];
  * copied from the internal model — today, only tracking's `em` unit, which DTCG's `dimension`
  * type has no slot for (`core/tracking-scale.ts:12-16`; the plan's decision 4).
  *
- * Distinct from `com.cambium` (`CAMBIUM_NAMESPACE`, `core/provenance.ts:18`), which is a closed
+ * Distinct from `com.unbranded.theme` (`UNBRANDED_THEME_NAMESPACE`, `core/provenance.ts:18`), which is a closed
  * discriminated union with nowhere to hang a unit and which is *not* invented here — it is copied
  * over verbatim, foreign namespaces included. The serializer adds this namespace; the
  * deserializer strips it back off; a `TokenSet` never carries it, because nothing internal
  * produced it. A document that kept it through a round trip would hand back a `TokenSet`
  * carrying a namespace the original never had.
  */
-export const CAMBIUM_DTCG_NAMESPACE = 'com.cambium.dtcg';
+export const UNBRANDED_THEME_DTCG_NAMESPACE = 'com.unbranded.theme.dtcg';
 
 /**
- * The one documented `com.cambium.dtcg` payload: tracking's unit, recorded beside the plain
+ * The one documented `com.unbranded.theme.dtcg` payload: tracking's unit, recorded beside the plain
  * number DTCG's `number` type holds so the deserializer knows to rebuild an `em` dimension rather
  * than guess at the unit the number came from.
  */
@@ -106,7 +106,7 @@ export type DtcgTransportExtension = { unit: 'em' };
  * guarantee forward into the document.
  */
 export type DtcgExtensions = TokenExtensions &
-	Partial<Record<typeof CAMBIUM_DTCG_NAMESPACE, DtcgTransportExtension>>;
+	Partial<Record<typeof UNBRANDED_THEME_DTCG_NAMESPACE, DtcgTransportExtension>>;
 
 /**
  * A single name segment, legal wherever a group or token name appears. Copied from the vendored
@@ -169,7 +169,7 @@ export function fromDtcgAlias(alias: string): string[] {
  * claim a space nothing here can compute.
  *
  * `hex` is optional in the type because the schema treats it as an optional fallback, even though
- * the plan's decision 3 has Cambium emit it on every color token unconditionally: the type
+ * the plan's decision 3 has unbranded-theme emit it on every color token unconditionally: the type
  * describes what a legal DTCG color value may hold, not this project's stricter habit of always
  * filling the optional field in.
  */

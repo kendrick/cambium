@@ -80,10 +80,10 @@
 			"model": "gpt-5.6-terra",
 			"promptVersion": "seed-v4",
 			"rawResponse": "{\"keyColors\":[{\"oklch\":[0.48,0.08,210],\"proposedRole\":\"brand\",\"sourceImageId\":\"0004ae09-2c7c-4ba6-8360-c071c731f98e\",\"sourceRegion\":{\"x\":0.37,\"y\":0.62,\"width\":0.2,\"height\":0.12}},{\"oklch\":[0.64,0.13,72],\"proposedRole\":\"accent\",\"sourceImageId\":\"0004ae09-2c7c-4ba6-8360-c071c731f98e\",\"sourceRegion\":{\"x\":0.02,\"y\":0.08,\"width\":0.68,\"height\":0.1}}],\"neutralTemperature\":{\"hue\":65,\"chroma\":0.025},\"radiusCharacter\":null,\"shadowCharacter\":null,\"trackingFeel\":null,\"typeClassification\":null,\"suggestedPairing\":null,\"typeScaleRatio\":null,\"imageClassifications\":[{\"imageId\":\"0004ae09-2c7c-4ba6-8360-c071c731f98e\",\"detected\":\"photo\"}],\"expressive\":[{\"axis\":\"Artistic\",\"score\":90},{\"axis\":\"Rugged\",\"score\":82},{\"axis\":\"Sophisticated\",\"score\":70},{\"axis\":\"Calm\",\"score\":68}]}",
-			"scaleEngine": "cambium-oklch-1",
+			"scaleEngine": "unbranded-theme-oklch-1",
 			"fontTable": {
 				"source": "in-repo",
-				"version": "cambium-curated-1"
+				"version": "unbranded-theme-curated-1"
 			},
 			"interpretation": "balanced",
 			"overrides": [],

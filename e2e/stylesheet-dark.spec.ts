@@ -113,13 +113,13 @@ test('a nested .dark repaints arbitrary theme-entry values and named utilities a
 });
 
 /**
- * A project that overrides one of Cambium's colours in its own `@theme` has to keep that colour on
+ * A project that overrides one of unbranded-theme's colours in its own `@theme` has to keep that colour on
  * `<html class="dark">`, the way shadcn toggles the scheme. The layered dark rule redeclares every
  * colour entry. Tailwind writes the consumer's entry on `:root` in the same layer, so the layered
  * rule has to sit at zero specificity. At `.dark`'s, it would win on the root, and the named
- * utility and the arbitrary value would both take Cambium's dark colour.
+ * utility and the arbitrary value would both take unbranded-theme's dark colour.
  */
-test('a consumer\'s @theme override of a Cambium colour holds on <html class="dark">', async ({
+test('a consumer\'s @theme override of a unbranded-theme colour holds on <html class="dark">', async ({
 	page,
 }) => {
 	const override = 'oklch(0.6 0.25 29)';

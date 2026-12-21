@@ -1,4 +1,4 @@
-import { CAMBIUM_NAMESPACE } from '../../../core/provenance';
+import { UNBRANDED_THEME_NAMESPACE } from '../../../core/provenance';
 import { STEP_ROLES } from '../../../core/step-roles';
 import type { OverrideIssue } from '../../../core/token-overrides';
 import type { SemanticEntry } from '../../../core/token-set';
@@ -41,7 +41,7 @@ export function SemanticRow({
 	return (
 		<TokenRow
 			id={`semantic.${token}`}
-			provenance={entry.$extensions[CAMBIUM_NAMESPACE]}
+			provenance={entry.$extensions[UNBRANDED_THEME_NAMESPACE]}
 			resolvesTo={entry.alias}
 			stepRole={role}
 			swatch={swatch}

@@ -1,3 +1,3 @@
-# Cambium
+# unbranded-theme
 
 @AGENTS.md

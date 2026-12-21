@@ -9,7 +9,7 @@ import { BALANCED } from './../interpretation';
 import { buildTokenSet } from '../semantic-layer';
 import { TokenSetSchema } from '../token-set';
 import { deserializeDtcg } from './deserialize';
-import { CAMBIUM_DTCG_NAMESPACE } from './dtcg-types';
+import { UNBRANDED_THEME_DTCG_NAMESPACE } from './dtcg-types';
 import { SPEC_DARK_DOCUMENT, SPEC_LIGHT_DOCUMENT, SPEC_TOKEN_SET } from './dtcg.fixture';
 import { serializeDtcg } from './serialize';
 import { validateDtcg } from './validate';
@@ -93,7 +93,7 @@ const ROOT_TOKEN = {
 	$type: 'dimension',
 	$value: { value: 9, unit: 'rem' },
 	$extensions: {
-		'com.cambium': { provenance: 'invented', rationale: 'a root token', seedField: null },
+		'com.unbranded.theme': { provenance: 'invented', rationale: 'a root token', seedField: null },
 	},
 };
 
@@ -101,7 +101,7 @@ const RAMP_ROOT_TOKEN = {
 	$type: 'color',
 	$value: { colorSpace: 'oklch', components: [0.5, 0, 0] },
 	$extensions: {
-		'com.cambium': { provenance: 'invented', rationale: 'a root token', seedField: null },
+		'com.unbranded.theme': { provenance: 'invented', rationale: 'a root token', seedField: null },
 	},
 };
 
@@ -186,7 +186,7 @@ describe('deserializeDtcg', () => {
 
 		expect(tokenSet.tracking.values.tight.unit).toBe('em');
 		expect(tokenSet.tracking.values.tight.value).toBe(-0.01);
-		expect(namespacesIn(tokenSet)).not.toContain(CAMBIUM_DTCG_NAMESPACE);
+		expect(namespacesIn(tokenSet)).not.toContain(UNBRANDED_THEME_DTCG_NAMESPACE);
 	});
 
 	/**
@@ -201,7 +201,7 @@ describe('deserializeDtcg', () => {
 
 		for (const document of [light, dark]) {
 			delete (document.tracking.tight.$extensions as Record<string, unknown>)[
-				CAMBIUM_DTCG_NAMESPACE
+				UNBRANDED_THEME_DTCG_NAMESPACE
 			];
 		}
 
@@ -269,7 +269,7 @@ describe('deserializeDtcg', () => {
 	/**
 	 * The refusal above is right about an unmodelled token group and wrong about a `$` name, which is
 	 * the distinction the cases below pin. DTCG reserves the `$` prefix, so `$schema` and
-	 * `$description` can never be a family this deserializer failed to model, and a document Cambium
+	 * `$description` can never be a family this deserializer failed to model, and a document unbranded-theme
 	 * wrote can pick one up from any editor that stamps a schema pointer on save.
 	 *
 	 * Each case asserts through `validateDtcg` that the doctored document is still schema-valid
@@ -278,7 +278,7 @@ describe('deserializeDtcg', () => {
 	 *
 	 * The metadata itself is read past rather than carried: a `TokenSet` has nowhere to put it. So
 	 * the assertion is that the token set is the one the undoctored pair denotes, which is what the
-	 * round trip of a real Cambium document needs and all the internal model can represent.
+	 * round trip of a real unbranded-theme document needs and all the internal model can represent.
 	 *
 	 * Every placement runs three times, and the one-sided runs are the ones that bite. Stamping both
 	 * documents leaves the two nodes equal, so the light-versus-dark comparison never sees the key
@@ -352,9 +352,10 @@ describe('deserializeDtcg', () => {
 		{
 			what: 'two provenance rationales for one token',
 			inLight: (extensions) => {
-				(extensions['com.cambium'] as { rationale: string }).rationale = 'a different reason';
+				(extensions['com.unbranded.theme'] as { rationale: string }).rationale =
+					'a different reason';
 			},
-			names: 'radius.md.$extensions.com.cambium.rationale',
+			names: 'radius.md.$extensions.com.unbranded.theme.rationale',
 		},
 		{
 			what: 'a foreign payload differing only at a $-prefixed key',
@@ -407,14 +408,14 @@ describe('deserializeDtcg', () => {
 			names: 'radius.md.$extensions.com.example',
 		},
 		{
-			what: 'a com.cambium payload differing at a $-prefixed key',
+			what: 'a com.unbranded.theme payload differing at a $-prefixed key',
 			inLight: (extensions) => {
-				(extensions['com.cambium'] as Extensions).$note = 'a';
+				(extensions['com.unbranded.theme'] as Extensions).$note = 'a';
 			},
 			inDark: (extensions) => {
-				(extensions['com.cambium'] as Extensions).$note = 'b';
+				(extensions['com.unbranded.theme'] as Extensions).$note = 'b';
 			},
-			names: 'radius.md.$extensions.com.cambium.$note',
+			names: 'radius.md.$extensions.com.unbranded.theme.$note',
 		},
 		{
 			what: 'an $extensions namespace that is itself $-prefixed',
@@ -449,7 +450,7 @@ describe('deserializeDtcg', () => {
 	 *
 	 * The refusals assert the feature by name as well as the token, because a message that says only
 	 * "cannot read this" sends a reader to the wrong place. The acceptances assert what was kept, so
-	 * an over-eager refusal would fail here rather than quietly narrowing what Cambium can import.
+	 * an over-eager refusal would fail here rather than quietly narrowing what unbranded-theme can import.
 	 * Every case checks both documents through `violationLines` first: each of these is a conforming
 	 * DTCG document, and a test that let the schema reject one would prove nothing about the rule.
 	 *
@@ -562,12 +563,14 @@ describe('deserializeDtcg', () => {
 		{
 			what: 'a transport payload carrying more than the unit it exists to carry',
 			spoil: (document) => {
-				(document.tracking.tight.$extensions as Record<string, unknown>)['com.cambium.dtcg'] = {
+				(document.tracking.tight.$extensions as Record<string, unknown>)[
+					'com.unbranded.theme.dtcg'
+				] = {
 					unit: 'em',
 					note: 'written by some other tool',
 				};
 			},
-			names: ['com.cambium.dtcg', 'note'],
+			names: ['com.unbranded.theme.dtcg', 'note'],
 		},
 		{
 			what: 'a layered shadow rather than keeping one layer of it',

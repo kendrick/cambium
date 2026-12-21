@@ -3,7 +3,7 @@ import type { ExpressiveAxis, TypeClassification } from './brand-seed';
 
 /**
  * A row in whichever font table resolved. Both land in this shape: the taxonomy fetched from
- * jsDelivr at runtime and the small table Cambium authors itself for when that fetch fails.
+ * jsDelivr at runtime and the small table unbranded-theme authors itself for when that fetch fails.
  * #42 ranks over one of them without knowing which, so nothing here can be a fact about only
  * one source.
  *
@@ -37,7 +37,7 @@ export interface ResolvedFontTable {
 type ExpressiveTag = `/Expressive/${ExpressiveAxis}`;
 
 /**
- * Cambium's subset of the tag vocabulary, not a mirror of Google's taxonomy. The file this
+ * unbranded-theme's subset of the tag vocabulary, not a mirror of Google's taxonomy. The file this
  * resembles is the one ADR-0001 forbids copying, and every name below is here because the Brand
  * Seed's `typeClassification` can reach it.
  *

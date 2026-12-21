@@ -15,6 +15,8 @@ test('a deliberate console.error fails the scenario', async ({ page }) => {
 	await page.goto('/');
 
 	await page.evaluate(() => {
-		console.error('cambium harness: deliberate console.error to prove the console gate fires');
+		console.error(
+			'unbranded-theme harness: deliberate console.error to prove the console gate fires',
+		);
 	});
 });

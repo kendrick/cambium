@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { CAMBIUM_NAMESPACE } from '../../../core/provenance';
+import { UNBRANDED_THEME_NAMESPACE } from '../../../core/provenance';
 import type { OverrideIssue, SchemeName, TokenOverride } from '../../../core/token-overrides';
 import { overrideKey } from '../../../core/token-overrides';
 import type { RampStep } from '../../../core/token-set';
@@ -74,7 +74,7 @@ export function PrimitiveChip({
 	return (
 		<TokenEditor
 			id={id}
-			provenance={step.$extensions[CAMBIUM_NAMESPACE]}
+			provenance={step.$extensions[UNBRANDED_THEME_NAMESPACE]}
 			overridden={overridden}
 			onReset={
 				overridden

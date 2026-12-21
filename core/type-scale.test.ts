@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { CAMBIUM_NAMESPACE } from './provenance';
+import { UNBRANDED_THEME_NAMESPACE } from './provenance';
 import { typeScale } from './type-scale';
 
 /** Tailwind's own names, because the vendored theme resolves `--text-lg` and an invented name reaches nothing. */
@@ -112,7 +112,7 @@ describe('typeScale', () => {
 		const { size } = typeScale(1.25).values;
 
 		STEPS.filter((step) => step !== 'base').forEach((step) => {
-			expect(size[step]!.$extensions[CAMBIUM_NAMESPACE]).toMatchObject({
+			expect(size[step]!.$extensions[UNBRANDED_THEME_NAMESPACE]).toMatchObject({
 				provenance: 'derived',
 				seedField: 'typeScaleRatio',
 			});
@@ -129,7 +129,7 @@ describe('typeScale', () => {
 		const wider = typeScale(1.6).values.size.base!;
 
 		expect(stated.value).toBe(wider.value);
-		expect(stated.$extensions[CAMBIUM_NAMESPACE]).toMatchObject({
+		expect(stated.$extensions[UNBRANDED_THEME_NAMESPACE]).toMatchObject({
 			provenance: 'invented',
 			seedField: null,
 		});
@@ -139,7 +139,7 @@ describe('typeScale', () => {
 		const { size } = typeScale(null).values;
 
 		STEPS.forEach((step) => {
-			expect(size[step]!.$extensions[CAMBIUM_NAMESPACE]).toMatchObject({
+			expect(size[step]!.$extensions[UNBRANDED_THEME_NAMESPACE]).toMatchObject({
 				provenance: 'invented',
 				seedField: null,
 			});
@@ -157,13 +157,13 @@ describe('typeScale', () => {
 			const { weight, lineHeight } = typeScale(ratio).values;
 
 			Object.values(weight).forEach((w) => {
-				expect(w.$extensions[CAMBIUM_NAMESPACE]).toMatchObject({
+				expect(w.$extensions[UNBRANDED_THEME_NAMESPACE]).toMatchObject({
 					provenance: 'invented',
 					seedField: null,
 				});
 			});
 			Object.values(lineHeight).forEach((h) => {
-				expect(h.$extensions[CAMBIUM_NAMESPACE]).toMatchObject({
+				expect(h.$extensions[UNBRANDED_THEME_NAMESPACE]).toMatchObject({
 					provenance: 'invented',
 					seedField: null,
 				});

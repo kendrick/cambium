@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { type BrandSeed, BrandSeedSchema } from './brand-seed';
 import { createOklchScaleEngine } from './oklch-scale-engine';
 import { contrastFromOklch } from './oklch';
-import { CAMBIUM_NAMESPACE, invented } from './provenance';
+import { UNBRANDED_THEME_NAMESPACE, invented } from './provenance';
 import { RAMP_NAMES, SCHEME_NAMES } from './scale-engine';
 import { BALANCED } from './interpretation';
 import { resolveScheme } from './resolve-scheme';
@@ -266,7 +266,7 @@ describe('foregrounds that sit on a solid fill', () => {
 	 * full-opacity value against the page is the number that has to clear.
 	 *
 	 * Step 8 is where Radix puts a focus ring and where this map started. It measures 2.22:1 to
-	 * 2.49:1 against the page in the light scheme for every seed tried, because Cambium's step 8 is
+	 * 2.49:1 against the page in the light scheme for every seed tried, because unbranded-theme's step 8 is
 	 * a border against step 2 rather than against step 1.
 	 */
 	it.each(['ring', 'sidebar-ring'])('%s clears 3:1 against the page on every seed', (token) => {
@@ -293,7 +293,7 @@ describe('foregrounds that sit on a solid fill', () => {
 	 *
 	 * Step 9 is the danger ramp's solid fill, and against the page in the light scheme it reaches
 	 * 3.85:1, the same figure for every seed. Stock shadcn's own `--destructive` clears AA at 4.91:1 against
-	 * white, so this is Cambium falling short of the contract rather than the contract being
+	 * white, so this is unbranded-theme falling short of the contract rather than the contract being
 	 * unreachable.
 	 */
 	it('gives destructive a colour that works as body text on the page', () => {
@@ -345,8 +345,8 @@ describe('semantic provenance', () => {
 		const drifted: string[] = [];
 
 		for (const [token, entry] of Object.entries(built.semantic)) {
-			const taken = entry.$extensions[CAMBIUM_NAMESPACE];
-			const step = stepOf(built, entry.alias).$extensions[CAMBIUM_NAMESPACE];
+			const taken = entry.$extensions[UNBRANDED_THEME_NAMESPACE];
+			const step = stepOf(built, entry.alias).$extensions[UNBRANDED_THEME_NAMESPACE];
 
 			if (taken.provenance !== step.provenance || taken.seedField !== step.seedField)
 				drifted.push(`${token} -> ${entry.alias}`);
@@ -362,7 +362,7 @@ describe('semantic provenance', () => {
 	 */
 	it('does not hand the whole layer one provenance value', () => {
 		const taken = Object.values(build(blue).semantic).map(
-			(entry) => entry.$extensions[CAMBIUM_NAMESPACE].provenance,
+			(entry) => entry.$extensions[UNBRANDED_THEME_NAMESPACE].provenance,
 		);
 
 		expect(new Set(taken).size).toBeGreaterThan(1);
@@ -379,10 +379,10 @@ describe('semantic provenance', () => {
 
 		// Word-bounded, because a bare substring check for `brand.1` also passes on `brand.12` and
 		// would call the rationale complete when it named only the winner.
-		expect(entry.$extensions[CAMBIUM_NAMESPACE].rationale).toMatch(
+		expect(entry.$extensions[UNBRANDED_THEME_NAMESPACE].rationale).toMatch(
 			new RegExp(`\\b${beaten.replace('.', '\\.')}\\b`),
 		);
-		expect(entry.$extensions[CAMBIUM_NAMESPACE].rationale).toMatch(
+		expect(entry.$extensions[UNBRANDED_THEME_NAMESPACE].rationale).toMatch(
 			new RegExp(`\\b${pair.on.replace('.', '\\.')}\\b`),
 		);
 	});

@@ -1,7 +1,7 @@
 import { type Oklch, toSrgbHex } from '../oklch';
 import { type TokenSet, TokenSetSchema } from '../token-set';
 import {
-	CAMBIUM_DTCG_NAMESPACE,
+	UNBRANDED_THEME_DTCG_NAMESPACE,
 	DTCG_ALIAS_PATTERN,
 	DTCG_GROUP,
 	type DtcgType,
@@ -207,7 +207,7 @@ function groupAt(doc: Doc, path: readonly string[]): Node {
  * What this costs is honest and small, and it is the rule's case 3: metadata has nowhere to live on
  * a `TokenSet`, so a `$description` or a `$deprecated` an editor stamped is read past and does not
  * come back on re-serialization. Both annotate a token or a group whose own value still round-trips
- * exactly, which is what separates them from `$root`. A document Cambium wrote carries none of
+ * exactly, which is what separates them from `$root`. A document unbranded-theme wrote carries none of
  * these keys, so its own round trip is exact.
  *
  * `$type` is the one reserved name that also does work elsewhere: `groupAt` uses it to tell a token
@@ -392,7 +392,7 @@ function mapGroup<T>(
  * namespace the serializer invented, which must never reach a `TokenSet`: a round trip that kept it
  * would hand back a token set carrying a namespace the original never had.
  *
- * Everything else, `com.cambium` and any foreign namespace alike, comes back preserved in content.
+ * Everything else, `com.unbranded.theme` and any foreign namespace alike, comes back preserved in content.
  * DTCG 5.2.3 requires preserving extension data a tool does not understand, and
  * `TokenExtensionsSchema` is the one loose object in the internal model so that it can.
  *
@@ -417,7 +417,7 @@ function extensionsOf(
 		...path,
 		'$extensions',
 	]);
-	const { [CAMBIUM_DTCG_NAMESPACE]: transport, ...carried } = extensions;
+	const { [UNBRANDED_THEME_DTCG_NAMESPACE]: transport, ...carried } = extensions;
 	let own: Node;
 
 	try {
@@ -432,7 +432,7 @@ function extensionsOf(
 
 	return {
 		own,
-		transport: asNode(transport, doc, [...path, '$extensions', CAMBIUM_DTCG_NAMESPACE]),
+		transport: asNode(transport, doc, [...path, '$extensions', UNBRANDED_THEME_DTCG_NAMESPACE]),
 	};
 }
 
@@ -447,7 +447,7 @@ function ownExtensions(token: Node, doc: Doc, path: readonly string[]): Node {
 
 	if (transport !== undefined) {
 		throw new Error(
-			`${label(doc, path)} carries ${CAMBIUM_DTCG_NAMESPACE}, which only a tracking token has anywhere to put`,
+			`${label(doc, path)} carries ${UNBRANDED_THEME_DTCG_NAMESPACE}, which only a tracking token has anywhere to put`,
 		);
 	}
 
@@ -631,7 +631,7 @@ function numberScale(doc: Doc, path: readonly string[], type: 'fontWeight' | 'nu
  * on the way in and any other key would go with it. That check was left out once on the grounds
  * that `DtcgTransportExtension` declares one field and the serializer writes one, so no document
  * could hold a second. `serialize.ts:179-182` has since made that reasoning false in the useful
- * direction: it now refuses a token set that already carries `com.cambium.dtcg`, so this pipeline
+ * direction: it now refuses a token set that already carries `com.unbranded.theme.dtcg`, so this pipeline
  * cannot be the source of one, and a payload in a document arriving here was written by some other
  * tool, which is exactly the case where a second field is likely and dropping it is the rule's
  * case 2.
@@ -645,7 +645,7 @@ function trackingScale(doc: Doc) {
 
 		if (transport?.unit !== 'em') {
 			throw new Error(
-				`${label(doc, tokenPath)} carries no ${CAMBIUM_DTCG_NAMESPACE} em unit, so nothing says what its number measures`,
+				`${label(doc, tokenPath)} carries no ${UNBRANDED_THEME_DTCG_NAMESPACE} em unit, so nothing says what its number measures`,
 			);
 		}
 
@@ -653,7 +653,7 @@ function trackingScale(doc: Doc) {
 
 		if (beyondUnit.length > 0) {
 			throw new Error(
-				`${label(doc, tokenPath)} carries ${beyondUnit.join(', ')} in ${CAMBIUM_DTCG_NAMESPACE}, which holds a unit and nothing else, and the namespace is stripped on the way in`,
+				`${label(doc, tokenPath)} carries ${beyondUnit.join(', ')} in ${UNBRANDED_THEME_DTCG_NAMESPACE}, which holds a unit and nothing else, and the namespace is stripped on the way in`,
 			);
 		}
 
@@ -810,7 +810,7 @@ function rampOf(node: unknown, doc: Doc, path: readonly string[]) {
 }
 
 /**
- * Cambium's alias is `ramp.step` and DTCG's is `{color.primitive.ramp.step}`, so this is a
+ * unbranded-theme's alias is `ramp.step` and DTCG's is `{color.primitive.ramp.step}`, so this is a
  * translation rather than a copy—the mirror image of `aliasToken` in `serialize.ts`.
  *
  * The pattern is tested here and again inside `fromDtcgAlias`, which is one check more than the
@@ -1006,7 +1006,7 @@ function checkDocumentsAgree(light: Doc, dark: Doc): void {
  * document's shape stated a second time, free to drift from the tree the walk is actually standing
  * in. `atGroupNode` is computed from that tree on the way down and cannot disagree with it.
  *
- * So a token's own keys stay compared, `$extensions` above all: the `com.cambium` payload is data
+ * So a token's own keys stay compared, `$extensions` above all: the `com.unbranded.theme` payload is data
  * the token set keeps in a slot it keeps once, and two documents claiming different provenance for
  * one token is a real disagreement with no honest answer. Everything inside that payload, to any
  * depth and through any array, is compared with it.

@@ -179,8 +179,9 @@ const NO_KEY_COLORS_SEED: BrandSeed = seedWith([0.6, 0.15, 200], { keyColors: nu
  * mirrored here in the same change that ships it, as the "keeps every pinned digest" case demands.
  */
 const PINNED_DIGESTS: Readonly<Record<string, string>> = {
-	'cambium-oklch-2': '5c33f508696b0466ada2a2eefa6d7134a7053cfb9d1f429a43bcefef27833711',
-	'cambium-oklch-3': '5c33f508696b0466ada2a2eefa6d7134a7053cfb9d1f429a43bcefef27833711',
+	// Re-pinned once at the cambium → unbranded-theme rename: the result carries renamed strings, so every digest moved with no engine change.
+	'unbranded-theme-oklch-2': '551e2f887968bb90f1c42edee8b689a9417c1bf651f138e2ce69a182b3658b8f',
+	'unbranded-theme-oklch-3': '551e2f887968bb90f1c42edee8b689a9417c1bf651f138e2ce69a182b3658b8f',
 };
 
 export function testScaleEngineContract(createEngine: () => ScaleEngine) {

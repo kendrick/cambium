@@ -20,9 +20,9 @@
  * update, not a collision.
  */
 export const ENGINE_DIGESTS: Readonly<Record<string, string>> = {
-	// The first id the pin covers. `cambium-oklch-1` gets no entry, because it named several outputs
+	// The first id the pin covers. `unbranded-theme-oklch-1` gets no entry, because it named several outputs
 	// (see `OKLCH_SCALE_ENGINE_ID`), so no single digest describes it.
-	'cambium-oklch-2': '5c33f508696b0466ada2a2eefa6d7134a7053cfb9d1f429a43bcefef27833711',
+	'unbranded-theme-oklch-2': '551e2f887968bb90f1c42edee8b689a9417c1bf651f138e2ce69a182b3658b8f',
 	// Same digest on purpose: #146 changed repair, not the engine result this sample hashes.
-	'cambium-oklch-3': '5c33f508696b0466ada2a2eefa6d7134a7053cfb9d1f429a43bcefef27833711',
+	'unbranded-theme-oklch-3': '551e2f887968bb90f1c42edee8b689a9417c1bf651f138e2ce69a182b3658b8f',
 };

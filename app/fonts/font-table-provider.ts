@@ -123,7 +123,7 @@ function parseRows(csv: string): string[][] {
  * wins—so only the default instance, the rows where that column is empty, survives.
  *
  * `tag` is copied through untouched rather than checked against `TagName`. That union is
- * Cambium's own curated subset (see `core/font-table.ts`), and narrowing here would silently drop
+ * unbranded-theme's own curated subset (see `core/font-table.ts`), and narrowing here would silently drop
  * whatever upstream tag the ranker's `/Theme/` exclusion is supposed to see.
  */
 function toFontTable(rows: readonly string[][]): FontTable {

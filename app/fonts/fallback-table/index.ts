@@ -7,7 +7,7 @@ import { SERIF_ROWS } from './serif';
 import { SLAB_ROWS } from './slab';
 
 /**
- * The table Cambium authors itself, split one module per category so four people can curate
+ * The table unbranded-theme authors itself, split one module per category so four people can curate
  * without colliding.
  *
  * ADR-0001 keeps any copy of Google's `tags/all/families.csv` out of this repo, so these rows are
@@ -33,5 +33,5 @@ export const FALLBACK_FONT_TABLE: FontTable = [
  */
 export const FALLBACK_FONT_TABLE_REF: FontTableRef = {
 	source: 'in-repo',
-	version: 'cambium-curated-1',
+	version: 'unbranded-theme-curated-1',
 };

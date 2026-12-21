@@ -24,7 +24,7 @@ import { systemConstants } from './system-constants';
 import { trackingScale } from './tracking-scale';
 import { typeScale } from './type-scale';
 import { parseSeed } from './parse-seed';
-import { CAMBIUM_NAMESPACE, derived, invented, observed } from './provenance';
+import { UNBRANDED_THEME_NAMESPACE, derived, invented, observed } from './provenance';
 import { rankFonts } from './rank-fonts';
 import { deserializeRecord, serializeRecord } from './record-archive';
 import { defaultSeedPins, repairPinsFor } from './seed-pins';
@@ -145,8 +145,8 @@ const record = {
 			model: 'claude-opus-5',
 			promptVersion: 'seed-v4',
 			rawResponse: '{"keyColors":[{"proposedRole":"brand"}]}',
-			scaleEngine: 'cambium-oklch-1',
-			fontTable: { source: 'in-repo', version: 'cambium-curated-1' },
+			scaleEngine: 'unbranded-theme-oklch-1',
+			fontTable: { source: 'in-repo', version: 'unbranded-theme-curated-1' },
 			interpretation: 'balanced',
 			overrides: [],
 			pins: ['keyColors.0'],
@@ -271,11 +271,12 @@ describe('core purity', () => {
 		[
 			'the provenance builders',
 			() =>
-				observed('keyColors', 'places the brand key colour')[CAMBIUM_NAMESPACE].provenance ===
-					'observed' &&
-				derived('trackingFeel', 'shifts the tracking scale by the stated feel')[CAMBIUM_NAMESPACE]
-					.provenance === 'derived' &&
-				invented('no seed field speaks to this slot')[CAMBIUM_NAMESPACE].seedField === null,
+				observed('keyColors', 'places the brand key colour')[UNBRANDED_THEME_NAMESPACE]
+					.provenance === 'observed' &&
+				derived('trackingFeel', 'shifts the tracking scale by the stated feel')[
+					UNBRANDED_THEME_NAMESPACE
+				].provenance === 'derived' &&
+				invented('no seed field speaks to this slot')[UNBRANDED_THEME_NAMESPACE].seedField === null,
 		],
 		[
 			'the non-colour derivation',
@@ -318,7 +319,7 @@ describe('core purity', () => {
 				// two different colours the fixture pins.
 				return (
 					background?.$value === '{color.primitive.brand.1}' &&
-					background?.$extensions[CAMBIUM_NAMESPACE]?.seedField === 'keyColors' &&
+					background?.$extensions[UNBRANDED_THEME_NAMESPACE]?.seedField === 'keyColors' &&
 					lightStep1?.$value.hex === '#f6f9fc' &&
 					darkStep1?.$value.hex === '#060d1a'
 				);
@@ -336,7 +337,7 @@ describe('core purity', () => {
 				return (
 					roundTripped.schemes.light.semantic.border.alias === 'brand.6' &&
 					roundTripped.schemes.dark.primitives.brand.length === 12 &&
-					roundTripped.schemes.light.primitives.brand[0]?.$extensions[CAMBIUM_NAMESPACE]
+					roundTripped.schemes.light.primitives.brand[0]?.$extensions[UNBRANDED_THEME_NAMESPACE]
 						.seedField === 'keyColors'
 				);
 			},

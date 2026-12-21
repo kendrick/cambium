@@ -5,7 +5,7 @@ import { repairContrast } from '../contrast/repair';
 import { toOklchCss } from '../css/oklch-css';
 import { BALANCED } from '../interpretation';
 import { createOklchScaleEngine } from '../oklch-scale-engine';
-import { CAMBIUM_NAMESPACE, type TokenProvenance } from '../provenance';
+import { UNBRANDED_THEME_NAMESPACE, type TokenProvenance } from '../provenance';
 import { SCHEME_NAMES, type SchemeName } from '../scale-engine';
 import { buildTokenSet } from '../semantic-layer';
 import { applyOverrides } from '../token-overrides';
@@ -209,15 +209,17 @@ describe('designDoc purity', () => {
 /** One `$extensions` payload this walk found, at the path it found it, plus a colour if it had one. */
 type Observed = { path: string; extensions: TokenProvenance; value?: string };
 
-function isCambiumHolder(
+function isUnbrandedThemeHolder(
 	node: unknown,
-): node is { $extensions: { [CAMBIUM_NAMESPACE]: TokenProvenance } } {
+): node is { $extensions: { [UNBRANDED_THEME_NAMESPACE]: TokenProvenance } } {
 	if (typeof node !== 'object' || node === null || !Object.hasOwn(node, '$extensions'))
 		return false;
 
 	const extensions = (node as { $extensions: unknown }).$extensions;
 
-	return typeof extensions === 'object' && extensions !== null && CAMBIUM_NAMESPACE in extensions;
+	return (
+		typeof extensions === 'object' && extensions !== null && UNBRANDED_THEME_NAMESPACE in extensions
+	);
 }
 
 /** A primitive ramp step is the one `$extensions` holder that also carries its own OKLCH channels. */
@@ -250,7 +252,7 @@ function colourValueOf(node: Record<string, unknown>): string | undefined {
  * (`RampSchema` pins a ramp to steps 1 through 12, each exactly once, in order).
  */
 function walkGeneric(node: unknown, path: string, out: Observed[]): void {
-	if (isCambiumHolder(node)) {
+	if (isUnbrandedThemeHolder(node)) {
 		out.push({ path, extensions: extensionsOf(node), value: colourValueOf(node) });
 		return;
 	}
@@ -448,7 +450,7 @@ describe('designDoc scheme handling', () => {
 						...tokens.schemes.dark.semantic,
 						'dark-only-token': {
 							alias: 'brand.9',
-							$extensions: { [CAMBIUM_NAMESPACE]: darkOnlyExtensions },
+							$extensions: { [UNBRANDED_THEME_NAMESPACE]: darkOnlyExtensions },
 						},
 					},
 				},
@@ -837,7 +839,10 @@ function withRationale(base: TokenSet, ramp: string, step: number, rationale: st
 						...s,
 						$extensions: {
 							...s.$extensions,
-							[CAMBIUM_NAMESPACE]: { ...s.$extensions[CAMBIUM_NAMESPACE], rationale },
+							[UNBRANDED_THEME_NAMESPACE]: {
+								...s.$extensions[UNBRANDED_THEME_NAMESPACE],
+								rationale,
+							},
 						},
 					}
 				: s,

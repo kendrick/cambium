@@ -18,7 +18,7 @@ export type DeployPaths = {
  */
 export type EnvSource = Readonly<Record<string, string | undefined>>;
 
-export const BASE_PATH_ENV = 'CAMBIUM_BASE_PATH';
+export const BASE_PATH_ENV = 'UNBRANDED_THEME_BASE_PATH';
 
 /**
  * Next rejects a `basePath` that is empty, that lacks a leading slash, or that carries

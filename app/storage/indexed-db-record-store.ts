@@ -11,14 +11,14 @@ import { type BrandRecord, BrandRecordSchema } from '../../core/brand-record';
 import { type RecordStore, nextCommit } from './record-store';
 import { toStorageWriteError } from './storage-estimate';
 
-interface CambiumDatabase extends DBSchema {
+interface UnbrandedThemeDatabase extends DBSchema {
 	records: {
 		key: string;
 		value: BrandRecord;
 	};
 }
 
-export const DATABASE_NAME = 'cambium';
+export const DATABASE_NAME = 'unbranded-theme';
 
 /**
  * The database version says what object stores exist. A record's `schemaVersion` says what shape a
@@ -27,16 +27,16 @@ export const DATABASE_NAME = 'cambium';
  */
 const DATABASE_VERSION = 1;
 
-export const RECORD_STORE_NAME: StoreNames<CambiumDatabase> = 'records';
+export const RECORD_STORE_NAME: StoreNames<UnbrandedThemeDatabase> = 'records';
 
 type RecordWriteStore = IDBPObjectStore<
-	CambiumDatabase,
+	UnbrandedThemeDatabase,
 	[typeof RECORD_STORE_NAME],
 	typeof RECORD_STORE_NAME,
 	'readwrite'
 >;
 
-const openConnections = new WeakMap<RecordStore, IDBPDatabase<CambiumDatabase>>();
+const openConnections = new WeakMap<RecordStore, IDBPDatabase<UnbrandedThemeDatabase>>();
 
 /**
  * A `RecordStore` over IndexedDB, which is here for the quota. Three downscaled reference images
@@ -59,7 +59,7 @@ const openConnections = new WeakMap<RecordStore, IDBPDatabase<CambiumDatabase>>(
  * Opening is async, so the factory is too. The contract suite already accepts a promised store.
  */
 export async function createIndexedDbRecordStore(): Promise<RecordStore> {
-	const database = await openDB<CambiumDatabase>(DATABASE_NAME, DATABASE_VERSION, {
+	const database = await openDB<UnbrandedThemeDatabase>(DATABASE_NAME, DATABASE_VERSION, {
 		upgrade(created) {
 			// Keyed in-line on the record's own id, so a put cannot file a record under a key that
 			// disagrees with it.

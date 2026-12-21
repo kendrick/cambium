@@ -1,6 +1,6 @@
 /**
  * culori 4.0.2 publishes no TypeScript declarations for any of its entry points, and no
- * `@types/culori` is installed. Declaring the surface Cambium actually uses keeps the dependency
+ * `@types/culori` is installed. Declaring the surface unbranded-theme actually uses keeps the dependency
  * count where ADR-0002 left it and doubles as a list of what the registration in `core/oklch.ts`
  * has to cover: a function added here without its mode registered there fails at runtime.
  *

@@ -58,7 +58,7 @@ const tailwindRows = TAILWIND_SAMPLE.filter((name) => isColorScale(tailwindColor
 	}),
 );
 
-const CAMBIUM_NOTE =
+const UNBRANDED_THEME_NOTE =
 	'Steps 9 and 10 carry the seed colour itself rather than a curve value, so they are exempt ' +
 	'from the monotonic lightness chain and can land lighter than step 8 for a light brand like ' +
 	'yellow. That is deliberate: Radix does the same for its own yellow, amber, lime, mint and ' +
@@ -66,7 +66,7 @@ const CAMBIUM_NOTE =
 
 // Four seeds spanning the hue wheel, and more usefully spanning lightness: yellow sits at 0.795
 // and crimson at 0.586, which is the spread that makes the step 9 and 10 carve-out visible.
-const CAMBIUM_SEEDS = [
+const UNBRANDED_THEME_SEEDS = [
 	{ name: 'blue', oklch: [0.6231, 0.188, 259.8] },
 	{ name: 'yellow', oklch: [0.7952, 0.1617, 86.0] },
 	{ name: 'crimson', oklch: [0.5858, 0.222, 17.6] },
@@ -92,7 +92,7 @@ function seedFrom(oklch) {
 
 const oklchEngine = createOklchScaleEngine();
 
-const cambiumSeeds = CAMBIUM_SEEDS.map(({ name, oklch }) => {
+const unbrandedThemeSeeds = UNBRANDED_THEME_SEEDS.map(({ name, oklch }) => {
 	const result = oklchEngine.generate(seedFrom(oklch), BALANCED);
 
 	if (!result.ok) throw new Error(`scale engine rejected the ${name} seed: ${result.error.kind}`);
@@ -100,8 +100,8 @@ const cambiumSeeds = CAMBIUM_SEEDS.map(({ name, oklch }) => {
 	return { name, schemes: result.schemes };
 });
 
-function cambiumRows(scheme) {
-	return cambiumSeeds.flatMap(({ name, schemes }) =>
+function unbrandedThemeRows(scheme) {
+	return unbrandedThemeSeeds.flatMap(({ name, schemes }) =>
 		RAMP_NAMES.map((rampName) => ({
 			label: `${name} / ${rampName}`,
 			steps: measureRamp(schemes[scheme][rampName].map(asCulori)),
@@ -109,21 +109,31 @@ function cambiumRows(scheme) {
 	);
 }
 
-const blueCambium = cambiumSeeds.find((seed) => seed.name === 'blue');
+const blueUnbrandedTheme = unbrandedThemeSeeds.find((seed) => seed.name === 'blue');
 
-// Radix's blue is the closest published scale to Cambium's blue seed, so it is the one worth
+// Radix's blue is the closest published scale to unbranded-theme's blue seed, so it is the one worth
 // laying curve-against-curve rather than picking a scale that would flatter either side.
 const comparisonRows = [
-	{ label: 'cambium / light', steps: measureRamp(blueCambium.schemes.light.brand.map(asCulori)) },
+	{
+		label: 'unbranded-theme / light',
+		steps: measureRamp(blueUnbrandedTheme.schemes.light.brand.map(asCulori)),
+	},
 	{ label: 'radix / light', steps: measureRamp(Object.values(radixColors.blue)) },
-	{ label: 'cambium / dark', steps: measureRamp(blueCambium.schemes.dark.brand.map(asCulori)) },
+	{
+		label: 'unbranded-theme / dark',
+		steps: measureRamp(blueUnbrandedTheme.schemes.dark.brand.map(asCulori)),
+	},
 	{ label: 'radix / dark', steps: measureRamp(Object.values(radixColors.blueDark)) },
 ];
 
 const groups = [
-	{ title: 'Cambium light', note: CAMBIUM_NOTE, rows: cambiumRows('light') },
-	{ title: 'Cambium dark', note: CAMBIUM_NOTE, rows: cambiumRows('dark') },
-	{ title: 'Cambium against Radix, blue brand ramp', note: CAMBIUM_NOTE, rows: comparisonRows },
+	{ title: 'unbranded-theme light', note: UNBRANDED_THEME_NOTE, rows: unbrandedThemeRows('light') },
+	{ title: 'unbranded-theme dark', note: UNBRANDED_THEME_NOTE, rows: unbrandedThemeRows('dark') },
+	{
+		title: 'unbranded-theme against Radix, blue brand ramp',
+		note: UNBRANDED_THEME_NOTE,
+		rows: comparisonRows,
+	},
 	{ title: 'Radix light, chromatic', note: RADIX_NOTE, rows: chromaticLightNames.map(radixRow) },
 	{ title: 'Radix light, neutrals', note: RADIX_NOTE, rows: neutralLightNames.map(radixRow) },
 	{ title: 'Radix dark, chromatic', note: RADIX_NOTE, rows: chromaticDarkNames.map(radixRow) },

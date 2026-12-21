@@ -186,7 +186,7 @@ function extractThreadId(stdout: string): string | undefined {
 export function createCodexReader(config: CodexReaderConfig = {}) {
 	const reader = {
 		async read(images: ReferenceImage[], _options: ReadOptions) {
-			const tmpDir = await mkdtemp(join(tmpdir(), 'cambium-codex-'));
+			const tmpDir = await mkdtemp(join(tmpdir(), 'unbranded-theme-codex-'));
 
 			try {
 				const schemaPath = join(tmpDir, 'schema.json');

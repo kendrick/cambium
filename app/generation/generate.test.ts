@@ -134,7 +134,7 @@ function version(overrides: Partial<BrandVersion> = {}): BrandVersion {
 		promptVersion: 'seed-v4',
 		rawResponse: '{"earlier":true}',
 		scaleEngine: engine.id,
-		fontTable: { source: 'in-repo', version: 'cambium-curated-1' },
+		fontTable: { source: 'in-repo', version: 'unbranded-theme-curated-1' },
 		interpretation: 'balanced',
 		overrides: [],
 		pins: [],

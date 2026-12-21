@@ -1,17 +1,17 @@
 /**
- * Cambium's step-role target table.
+ * unbranded-theme's step-role target table.
  *
  * Radix publishes exactly one numeric guarantee across all twelve steps, stated in APCA against
  * step 2, and `radix-ui/colors#42` has reported several of its own scales missing the guarantee the
  * documentation used to state in WCAG terms since February 2024. So the Radix scales are a taste
- * reference and never a correctness oracle, and this table is Cambium's own work rather than an
+ * reference and never a correctness oracle, and this table is unbranded-theme's own work rather than an
  * inheritance. Every floor below was measured off the installed `@radix-ui/colors` package with
  * `scripts/swatches.mjs`, taking the minimum across all sixty-two solid scales in both schemes and
  * leaving the curve some room underneath.
  *
  * Two floors deliberately sit above what Radix achieves. Step 11 is set at the WCAG AA threshold of
  * 4.5, where Radix's own light scales bottom out at 4.25, because Radix targets APCA there and
- * Cambium gates on WCAG. Step 12 is set at 7, the AAA threshold, which Radix clears comfortably.
+ * unbranded-theme gates on WCAG. Step 12 is set at 7, the AAA threshold, which Radix clears comfortably.
  *
  * Tailwind was rendered alongside as a familiarity check while the curves were tuned. It publishes
  * no step roles and eleven positional stops rather than twelve, so it contributed nothing here.
