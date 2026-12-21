@@ -32,9 +32,14 @@
  * the landing and the workspace each lazy-load the panel. The merged build has about 16.6 kB of
  * headroom under 530 kB. First-load stays at 200 kB.
  *
+ * First-load rose from 200 kB to 205 kB after #197 (ADR-0012). That bump took Next to 16.4.2 and
+ * React to 19.3.1, and the shared runtime grew: `/` went from 199.4 kB to 200.3 kB with no app
+ * code moving, and the framework-only `/404` grew 1.7 kB. Total fell from 520.8 kB to 436.0 kB in
+ * the same bump and stays at 530 kB.
+ *
  * These live in TypeScript rather than JSON so they are typechecked, greppable, and can carry
  * this comment.
  */
-export const FIRST_LOAD_BUDGET_BYTES = 200_000;
+export const FIRST_LOAD_BUDGET_BYTES = 205_000;
 
 export const TOTAL_JS_BUDGET_BYTES = 530_000;
